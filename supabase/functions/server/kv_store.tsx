@@ -1,48 +1,81 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const DATA_DIR = path.resolve(process.cwd(), ".data");
-const DATA_FILE = path.join(DATA_DIR, "kv_store.json");
+const PRIMARY_DIR = path.resolve(process.cwd(), ".data");
+const PRIMARY_FILE = path.join(PRIMARY_DIR, "kv_store.json");
+const FALLBACK_DIR = path.join("/tmp", ".data");
+const FALLBACK_FILE = path.join(FALLBACK_DIR, "kv_store.json");
 
 const store = new Map<string, any>();
 let loaded = false;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let useFallbackDir = false;
 
-function ensureLoaded() {
-  if (loaded) return;
-  loaded = true;
+function readFileIntoStore(filePath: string): boolean {
   try {
-    if (fs.existsSync(DATA_FILE)) {
-      const raw = fs.readFileSync(DATA_FILE, "utf-8");
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") {
-        for (const [k, v] of Object.entries(parsed)) {
-          store.set(k, v);
-        }
+    if (!fs.existsSync(filePath)) return false;
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      for (const [k, v] of Object.entries(parsed)) {
+        store.set(k, v);
       }
+      return true;
     }
   } catch (e) {
     console.log("kv_store load warning:", String(e));
   }
+  return false;
+}
+
+function ensureLoaded() {
+  if (loaded) return;
+  loaded = true;
+  readFileIntoStore(PRIMARY_FILE);
+  // Overlay runtime fallback snapshot if it is newer or primary did not exist
+  try {
+    if (fs.existsSync(FALLBACK_FILE)) {
+      const fbMtime = fs.statSync(FALLBACK_FILE).mtimeMs;
+      const primMtime = fs.existsSync(PRIMARY_FILE) ? fs.statSync(PRIMARY_FILE).mtimeMs : 0;
+      if (fbMtime >= primMtime) {
+        readFileIntoStore(FALLBACK_FILE);
+      }
+    }
+  } catch {
+    // ignore stat errors
+  }
+}
+
+function writeSnapshotTo(dir: string, file: string) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const obj: Record<string, any> = {};
+  for (const [k, v] of store.entries()) {
+    obj[k] = v;
+  }
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(obj), "utf-8");
+  fs.renameSync(tmp, file);
 }
 
 function scheduleFlush() {
   if (flushTimer) return;
   flushTimer = setTimeout(() => {
     flushTimer = null;
+    if (!useFallbackDir) {
+      try {
+        writeSnapshotTo(PRIMARY_DIR, PRIMARY_FILE);
+        return;
+      } catch (e) {
+        useFallbackDir = true;
+        console.log("kv_store primary flush fallback to /tmp:", String(e));
+      }
+    }
     try {
-      if (!fs.existsSync(DATA_DIR)) {
-        fs.mkdirSync(DATA_DIR, { recursive: true });
-      }
-      const obj: Record<string, any> = {};
-      for (const [k, v] of store.entries()) {
-        obj[k] = v;
-      }
-      const tmp = `${DATA_FILE}.tmp`;
-      fs.writeFileSync(tmp, JSON.stringify(obj), "utf-8");
-      fs.renameSync(tmp, DATA_FILE);
+      writeSnapshotTo(FALLBACK_DIR, FALLBACK_FILE);
     } catch (e) {
-      console.log("kv_store flush warning:", String(e));
+      console.log("kv_store fallback flush warning:", String(e));
     }
   }, 150);
 }

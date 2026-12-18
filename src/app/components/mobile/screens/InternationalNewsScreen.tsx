@@ -31,11 +31,22 @@ function looksNonPersian(s: string): boolean {
   return latin >= 3 && fa < latin;
 }
 
+function safeFeedHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function normFeedUrl(url: string): string {
+  return String(url || "").trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "");
+}
+
 /**
- * Mobile "International News" screen. Pulls the curated feed list from
- * internationalFeeds.ts (derived from the bundled CSV), imports them into the
- * backend on first visit so the server can fetch + parse RSS, then shows
- * translated Persian headlines alongside the original.
+ * Mobile "International News" screen. Pulls the verified curated feed list
+ * from internationalFeeds.ts, ensures missing entries exist on the server, and
+ * shows translated Persian headlines alongside the original.
  */
 export function InternationalNewsScreen({ embedded = false, onClose, onOpenArticle }: Props) {
   const haptic = useHaptics();
@@ -44,6 +55,7 @@ export function InternationalNewsScreen({ embedded = false, onClose, onOpenArtic
   const [loading, setLoading] = useState(false);
   const [importing, setImporting] = useState(false);
   const [showFa, setShowFa] = useState(true);
+  const [region, setRegion] = useState<string>(ALL);
   const [country, setCountry] = useState<string>(ALL);
   const [cat, setCat] = useState<string>(ALL);
   // Real AI translations of headlines, cached by original title (seeded from the
@@ -88,13 +100,25 @@ export function InternationalNewsScreen({ embedded = false, onClose, onOpenArtic
     }
   };
 
-  const intlByName = useMemo(() => {
-    const m = new Map<string, IntlFeed>();
+  const { intlByName, intlByHost } = useMemo(() => {
+    const byName = new Map<string, IntlFeed>();
+    const byHost = new Map<string, IntlFeed>();
     for (const f of INTL_FEEDS) {
-      if (f.name && !m.has(f.name)) m.set(f.name, f);
-      if (f.nameFa && !m.has(f.nameFa)) m.set(f.nameFa, f);
+      if (f.name && !byName.has(f.name)) byName.set(f.name, f);
+      if (f.nameFa && !byName.has(f.nameFa)) byName.set(f.nameFa, f);
+      const h = safeFeedHost(f.website || f.url);
+      if (h && !byHost.has(h)) byHost.set(h, f);
     }
-    return m;
+    return { intlByName: byName, intlByHost: byHost };
+  }, []);
+
+  const regions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const f of INTL_FEEDS) {
+      const r = f.region || "بین‌المللی";
+      counts.set(r, (counts.get(r) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, []);
 
   const countries = useMemo(() => {
@@ -113,40 +137,26 @@ export function InternationalNewsScreen({ embedded = false, onClose, onOpenArtic
     return [...set.entries()];
   }, []);
 
-  // Self-healing reconcile: adds any international feeds missing on the server
-  // AND removes stale international feeds that were imported previously but have
-  // since been dropped from INTL_FEEDS (e.g. dead links, or removed African /
-  // human-rights sources). Idempotent — only touches the server on a diff.
+  // Idempotent sync: adds any verified international feeds missing on the server
+  // without issuing sequential DELETE requests on mount.
   const syncFeeds = async () => {
     try {
-      const validUrls = new Set(INTL_FEEDS.map((f) => f.url));
       const server = await api.listFeeds();
-      const serverUrls = new Set(server.map((f) => f.url));
+      const serverNorms = new Set(server.map((f) => normFeedUrl(f.url)));
 
       const toAdd = INTL_FEEDS
-        .filter((f) => !serverUrls.has(f.url))
+        .filter((f) => !serverNorms.has(normFeedUrl(f.url)))
         .map((f) => ({
           url: f.url,
           name: f.nameFa || f.name,
           icon: f.flag,
-          category: `بین‌الملل · ${f.countryName} · ${f.categoryFa}`,
+          category: `بین‌الملل · ${f.region || "بین‌المللی"}`,
         }));
 
-      // Only prune feeds we own (international ones), never user-added feeds.
-      const toRemove = server.filter(
-        (f) => typeof f.category === "string" && f.category.startsWith("بین‌الملل") && !validUrls.has(f.url),
-      );
-
-      if (toAdd.length === 0 && toRemove.length === 0) return;
+      if (toAdd.length === 0) return;
       setImporting(true);
-      if (toAdd.length > 0) await api.bulkAdd(toAdd);
-      for (const f of toRemove) {
-        try { await api.removeFeed(f.id); } catch (e) { console.log("intl remove stale feed failed:", f.url, e); }
-      }
-      const parts: string[] = [];
-      if (toAdd.length) parts.push(`${faNum(toAdd.length)} منبع افزوده شد`);
-      if (toRemove.length) parts.push(`${faNum(toRemove.length)} منبع حذف شد`);
-      if (parts.length) toast({ kind: "success", message: parts.join(" · ") });
+      await api.bulkAdd(toAdd);
+      toast({ kind: "success", message: `${faNum(toAdd.length)} منبع افزوده شد` });
       try { localStorage.setItem(KEY_IMPORTED, "1"); } catch {}
     } catch (e) {
       console.log("intl syncFeeds failed:", e);
@@ -194,9 +204,13 @@ export function InternationalNewsScreen({ embedded = false, onClose, onOpenArtic
 
   const enriched = useMemo(() => {
     return articles.map((a) => {
-      const f = intlByName.get(a.source);
+      const f = intlByName.get(a.source) || intlByHost.get(safeFeedHost(a.link || ""));
+      const catRegion = typeof a.category === "string" && a.category.startsWith("بین‌الملل · ")
+        ? a.category.replace("بین‌الملل · ", "").trim()
+        : "";
       return {
         article: a,
+        region: f?.region ?? (catRegion || "بین‌المللی"),
         country: f?.country ?? "",
         countryName: f?.countryName ?? "",
         flag: f?.flag ?? "🌐",
@@ -204,14 +218,15 @@ export function InternationalNewsScreen({ embedded = false, onClose, onOpenArtic
         categoryFa: f?.categoryFa ?? "",
       };
     });
-  }, [articles, intlByName]);
+  }, [articles, intlByName, intlByHost]);
 
   const filtered = useMemo(() => {
     return enriched
+      .filter((e) => region === ALL || e.region === region)
       .filter((e) => country === ALL || e.country === country)
       .filter((e) => cat === ALL || e.category === cat)
       .sort((a, b) => +new Date(b.article.date) - +new Date(a.article.date));
-  }, [enriched, country, cat]);
+  }, [enriched, region, country, cat]);
 
   // When Persian view is on, translate visible headlines with the real LLM
   // (batched + server-cached), falling back to the offline heuristic instantly.
@@ -305,8 +320,20 @@ export function InternationalNewsScreen({ embedded = false, onClose, onOpenArtic
           </div>
         </div>
 
-        {/* Filter chips */}
+        {/* Filter chips: Regions, Countries, Categories */}
         <div className="mt-3 px-3 flex items-center gap-1.5 overflow-x-auto scrollbar-none whitespace-nowrap">
+          <Chip on={region === ALL} onClick={() => setRegion(ALL)} label="همه مناطق" icon={<Globe2 className="size-3" />} />
+          {regions.map(([name, count]) => (
+            <Chip
+              key={name}
+              on={region === name}
+              onClick={() => setRegion(region === name ? ALL : name)}
+              label={name}
+              count={count}
+            />
+          ))}
+        </div>
+        <div className="mt-2 px-3 flex items-center gap-1.5 overflow-x-auto scrollbar-none whitespace-nowrap">
           <Chip on={country === ALL} onClick={() => setCountry(ALL)} label="همه کشورها" icon={<Filter className="size-3" />} />
           {countries.map(([code, { meta, n }]) => (
             <Chip

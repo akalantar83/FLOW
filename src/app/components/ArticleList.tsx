@@ -217,16 +217,33 @@ export function ArticleList({
     </motion.button>
   );
 
+  const formatCardDate = (raw: string | undefined, ms: number | undefined, compact: boolean): string => {
+    const s = (raw || "").trim();
+    if (!s && !ms) return "";
+    // If raw is an ISO timestamp (or numeric), render clean Persian Shamsi date/time instead of raw 2026-12-18T...Z
+    if (/^\d{4}-\d{2}-\d{2}T/.test(s) || (!s && ms)) {
+      const ts = ms || Date.parse(s);
+      if (Number.isFinite(ts) && ts > 0) {
+        try {
+          return compact
+            ? new Date(ts).toLocaleDateString("fa-IR")
+            : new Date(ts).toLocaleString("fa-IR", { dateStyle: "short", timeStyle: "short" });
+        } catch { /* fallback below */ }
+      }
+    }
+    return compact ? s.split(/[،,]/)[0]?.trim() || s : s;
+  };
+
   const InlineMeta = ({ a, compact = false }: { a: Article; compact?: boolean }) => {
-    const shortDate = a.date ? a.date.split(/[،,]/)[0]?.trim() : "";
+    const formattedDate = formatCardDate(a.date, a.dateMs, compact);
     return (
       <div className="flex items-center gap-1.5 text-[11.5px] text-[var(--foreground-subtle)] tabular-nums min-w-0 overflow-hidden">
         <span aria-hidden="true" className="shrink-0 text-xs">{a.sourceIcon}</span>
         <span className="font-medium text-[var(--foreground-muted)] truncate max-w-[160px] shrink-0">{a.source}</span>
-        {shortDate && (
+        {formattedDate && (
           <>
             <span aria-hidden="true" className="shrink-0">·</span>
-            <span className="shrink-0 whitespace-nowrap">{compact ? shortDate : a.date}</span>
+            <span className="shrink-0 whitespace-nowrap">{formattedDate}</span>
           </>
         )}
         {a.readTime && (

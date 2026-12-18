@@ -30,15 +30,33 @@ const COUNTRY_ORDER: string[] = (() => {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
 })();
 
+const REGION_ORDER: { name: string; count: number }[] = (() => {
+  const counts = new Map<string, number>();
+  for (const f of INTL_FEEDS) {
+    const r = f.region || "بین‌المللی";
+    counts.set(r, (counts.get(r) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count }));
+})();
+
 const CAT_META: Record<string, { name: string }> = (() => {
   const m: Record<string, { name: string }> = {};
   for (const f of INTL_FEEDS) if (!m[f.category]) m[f.category] = { name: f.categoryFa };
   return m;
 })();
 
+function safeFeedHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
 export function InternationalView({ onSelectArticle, selectedId, onToggleStar, onMarkAllRead }: Props) {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(false);
+  const [region, setRegion] = useState<string>("all");
   const [country, setCountry] = useState<string>("all");
   const [cat, setCat] = useState<string>("all");
   const [hideRead, setHideRead] = useState(false);
@@ -46,6 +64,7 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
   const [sortMode, setSortMode] = useState<SortMode>("newest");
   const [importing, setImporting] = useState(false);
   const [importedCount, setImportedCount] = useState<number | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
   const [registeredCount, setRegisteredCount] = useState(0);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [activeTab, setActiveTab] = useState<"feeds" | "gdelt">("feeds");
@@ -83,13 +102,16 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
     }
   }, [articles]);
 
-  const intlByName = useMemo(() => {
-    const m = new Map<string, IntlFeed>();
+  const { intlByName, intlByHost } = useMemo(() => {
+    const byName = new Map<string, IntlFeed>();
+    const byHost = new Map<string, IntlFeed>();
     for (const f of INTL_FEEDS) {
-      if (f.name && !m.has(f.name)) m.set(f.name, f);
-      if (f.nameFa && !m.has(f.nameFa)) m.set(f.nameFa, f);
+      if (f.name && !byName.has(f.name)) byName.set(f.name, f);
+      if (f.nameFa && !byName.has(f.nameFa)) byName.set(f.nameFa, f);
+      const h = safeFeedHost(f.website || f.url);
+      if (h && !byHost.has(h)) byHost.set(h, f);
     }
-    return m;
+    return { intlByName: byName, intlByHost: byHost };
   }, []);
   const allIntlNames = useMemo(() => {
     const s = new Set<string>();
@@ -111,7 +133,8 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
   const loadIntl = async () => {
     setLoading(true);
     setProgress({ done: 0, total: 0 });
-    const PAGE = 40;
+    const PAGE = 150;
+    const MAX_INTL = 300;
     const seen = new Map<string, Article>();
     const pushAll = (arr: any[]) => {
       for (const a of arr) {
@@ -127,7 +150,7 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
     try {
       const first = await api.listArticlesPage({ category: "بین‌الملل", limit: PAGE, offset: 0 });
       pushAll(first.articles as any);
-      total = first.total || 0;
+      total = Math.min(first.total || 0, MAX_INTL);
       offset = PAGE;
       setArticles(Array.from(seen.values()));
       setProgress({ done: Math.min(offset, total), total });
@@ -165,31 +188,9 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
     }
   };
 
-  // Remove international feeds previously imported but since dropped from
-  // INTL_FEEDS (dead links, or removed African / human-rights sources). Only
-  // touches feeds we own (category prefixed "بین‌الملل"), never user feeds.
-  const pruneStaleIntl = async () => {
-    try {
-      const validUrls = new Set(INTL_FEEDS.map(f => f.url));
-      const server = await api.listFeeds();
-      const stale = server.filter(
-        f => typeof f.category === "string" && f.category.startsWith("بین‌الملل") && !validUrls.has(f.url),
-      );
-      if (stale.length === 0) return;
-      for (const f of stale) {
-        try { await api.removeFeed(f.id); } catch (e) { console.log("intl remove stale feed failed:", f.url, e); }
-      }
-      await refreshRegistered();
-      await loadIntl();
-    } catch (e) {
-      console.log("intl pruneStaleIntl failed:", e);
-    }
-  };
-
   useEffect(() => {
     loadIntl();
     refreshRegistered();
-    pruneStaleIntl();
   }, []);
 
   const scrollTo = (where: "top" | "bottom") => {
@@ -202,22 +203,24 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
 
   const intlFeedsFiltered = useMemo(() => {
     return INTL_FEEDS
+      .filter(f => region === "all" || (f.region || "بین‌المللی") === region)
       .filter(f => country === "all" || f.country === country)
       .filter(f => cat === "all" || f.category === cat);
-  }, [country, cat]);
+  }, [region, country, cat]);
 
   const importIntlFeeds = async (subset: IntlFeed[]) => {
     if (importing) return;
     setImporting(true);
+    setImportError(null);
     try {
       const existing = new Set((await api.listFeeds()).map(f => f.url));
       const payload = subset
         .filter(f => !existing.has(f.url))
         .map(f => ({
           url: f.url,
-          name: f.name,
+          name: f.nameFa || f.name,
           icon: f.flag,
-          category: `بین‌الملل · ${f.categoryFa}`,
+          category: `بین‌الملل · ${f.region || "بین‌المللی"}`,
         }));
       if (payload.length === 0) {
         setImportedCount(0);
@@ -229,7 +232,7 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
       await loadIntl();
     } catch (e) {
       console.log("intl bulkAdd failed:", e);
-      alert(`خطا در افزودن منابع بین‌المللی: ${e}`);
+      setImportError("افزودن منابع بین‌المللی با خطا مواجه شد");
     } finally {
       setImporting(false);
       setTimeout(() => setImportedCount(null), 4000);
@@ -238,27 +241,38 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
 
   const enriched = useMemo(() => {
     return articles.map(a => {
-      const f = intlByName.get(a.source);
-      return { article: a, feedCountry: f?.country || "", feedCategory: f?.category || "" };
+      const f = intlByName.get(a.source) || intlByHost.get(safeFeedHost(a.link || ""));
+      const catRegion = typeof a.category === "string" && a.category.startsWith("بین‌الملل · ")
+        ? a.category.replace("بین‌الملل · ", "").trim()
+        : "";
+      return {
+        article: a,
+        feedRegion: f?.region || catRegion || "بین‌المللی",
+        feedCountry: f?.country || "",
+        feedCategory: f?.category || "",
+      };
     });
-  }, [articles, intlByName]);
+  }, [articles, intlByName, intlByHost]);
 
   const filteredArticles = useMemo(() => {
     return enriched
+      .filter(e => region === "all" || e.feedRegion === region)
       .filter(e => country === "all" || e.feedCountry === country)
       .filter(e => cat === "all" || e.feedCategory === cat)
       .filter(e => !hideRead || !e.article.read)
       .map(e => e.article);
-  }, [enriched, country, cat, hideRead]);
+  }, [enriched, region, country, cat, hideRead]);
 
   const stats = useMemo(() => {
+    const byRegion = new Map<string, number>();
     const byCountry = new Map<string, number>();
     const byCat = new Map<string, number>();
     for (const e of enriched) {
+      byRegion.set(e.feedRegion, (byRegion.get(e.feedRegion) || 0) + 1);
       byCountry.set(e.feedCountry, (byCountry.get(e.feedCountry) || 0) + 1);
       byCat.set(e.feedCategory, (byCat.get(e.feedCategory) || 0) + 1);
     }
-    return { byCountry, byCat };
+    return { byRegion, byCountry, byCat };
   }, [enriched]);
 
   useEffect(() => {
@@ -283,7 +297,7 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
     return () => { el.removeEventListener("scroll", update); ro.disconnect(); };
   }, [filteredArticles.length]);
 
-  const totalAvailable = allIntlNames.size;
+  const totalAvailable = INTL_FEEDS.length;
   const onboardingNeeded = registeredCount === 0 && articles.length === 0 && !loading;
 
   if (onboardingNeeded) {
@@ -294,19 +308,20 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
             <Globe2 className="w-12 h-12 mx-auto text-cyan-500 mb-3" />
             <h3 className="text-base mb-2">به اخبار بین‌الملل خوش آمدید</h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-              {totalAvailable.toLocaleString("fa-IR")} منبع معتبر از ۵ کشور (آمریکا، بریتانیا، کانادا، استرالیا، هند) در سه دستهٔ عمومی، اقتصادی و سیاسی آمادهٔ افزودن است.
+              {totalAvailable.toLocaleString("fa-IR")} منبع فعال و راستی‌آزمایی‌شده از {COUNTRY_ORDER.length.toLocaleString("fa-IR")} کشور و {REGION_ORDER.length.toLocaleString("fa-IR")} منطقه و حوزهٔ تخصصی آمادهٔ افزودن است.
             </p>
             <div className="flex flex-wrap gap-2 justify-center">
-              <button onClick={() => importIntlFeeds(INTL_FEEDS.slice(0, 30))} disabled={importing}
+              <button onClick={() => importIntlFeeds(INTL_FEEDS.slice(0, 40))} disabled={importing}
                 className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg text-sm shadow-sm disabled:opacity-50 flex items-center gap-2">
                 {importing && <Loader2 className="w-4 h-4 animate-spin" />}
-                افزودن ۳۰ منبع پرکاربرد
+                افزودن ۴۰ منبع منتخب
               </button>
               <button onClick={() => importIntlFeeds(INTL_FEEDS)} disabled={importing}
                 className="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-cyan-400 rounded-lg text-sm flex items-center gap-2 disabled:opacity-50">
                 افزودن همه ({totalAvailable.toLocaleString("fa-IR")})
               </button>
             </div>
+            {importError && <div className="mt-3 text-xs text-rose-600 dark:text-rose-400">{importError}</div>}
           </div>
         </div>
       </div>
@@ -371,6 +386,31 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
 
         <div className="flex items-center gap-1 flex-wrap">
           <details className="relative group [&_summary::-webkit-details-marker]:hidden">
+            <summary className={`list-none cursor-pointer select-none text-[11px] px-2.5 py-1 rounded-full border flex items-center gap-1 ${region !== "all" ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}>
+              <Globe2 className="w-3 h-3" />
+              <span>{region === "all" ? "مناطق و حوزه‌ها" : region}</span>
+              {region !== "all" && (
+                <span className="opacity-70 tabular-nums">{(stats.byRegion.get(region) || 0).toLocaleString("fa-IR")}</span>
+              )}
+              <svg className="w-3 h-3 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+            </summary>
+            <div className="absolute z-20 mt-1 right-0 min-w-[210px] max-h-72 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg p-1">
+              <button onClick={(e) => { setRegion("all"); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}
+                className={`w-full text-right text-[11px] px-2.5 py-1.5 rounded-lg flex items-center gap-2 ${region === "all" ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-medium" : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"}`}>
+                <Globe2 className="w-3 h-3 shrink-0" />
+                <span className="flex-1">همه مناطق و حوزه‌ها</span>
+              </button>
+              {REGION_ORDER.map(r => (
+                <button key={r.name} onClick={(e) => { setRegion(region === r.name ? "all" : r.name); (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open"); }}
+                  className={`w-full text-right text-[11px] px-2.5 py-1.5 rounded-lg flex items-center gap-2 ${region === r.name ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-medium" : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"}`}>
+                  <span className="flex-1 truncate">{r.name}</span>
+                  <span className="opacity-60 tabular-nums">{(stats.byRegion.get(r.name) || 0).toLocaleString("fa-IR")}</span>
+                </button>
+              ))}
+            </div>
+          </details>
+          <span className="w-px h-4 bg-slate-300 dark:bg-slate-700 mx-1" />
+          <details className="relative group [&_summary::-webkit-details-marker]:hidden">
             <summary className={`list-none cursor-pointer select-none text-[11px] px-2.5 py-1 rounded-full border flex items-center gap-1 ${country !== "all" ? "bg-cyan-600 text-white border-cyan-600" : "border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}>
               {country === "all" ? (
                 <><Filter className="w-3 h-3" /><span>کشورها</span></>
@@ -422,6 +462,7 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
               ))}
             </div>
           </details>
+          {importError && <span className="text-[11px] text-rose-600 dark:text-rose-400 mr-2">{importError}</span>}
           <div className="flex-1" />
           <button onClick={() => setHideRead(h => !h)}
             className={`text-[11px] px-2.5 py-1 rounded-full border flex items-center gap-1 ${hideRead ? "bg-amber-500 text-white border-amber-500" : "border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}>
@@ -460,7 +501,7 @@ export function InternationalView({ onSelectArticle, selectedId, onToggleStar, o
       </div>
 
       {filteredArticles.length > 0 && (
-        <div className="pointer-events-none absolute top-3 left-4 z-10">
+        <div className="pointer-events-none absolute top-14 left-4 z-10">
           <div className="px-2.5 py-1 rounded-full bg-slate-900/85 dark:bg-white/90 text-white dark:text-slate-900 text-[11px] tabular-nums shadow-md backdrop-blur flex items-center gap-1.5">
             <span>{scroll.visibleFrom.toLocaleString("fa-IR")}–{scroll.visibleTo.toLocaleString("fa-IR")}</span>
             <span className="opacity-60">از</span>

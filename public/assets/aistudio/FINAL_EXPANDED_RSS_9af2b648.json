@@ -1,0 +1,6653 @@
+[
+  {
+    "row": 1,
+    "name": "20 Minuten",
+    "country": "Switzerland",
+    "region": "بین‌المللی",
+    "website": "https://www.20min.ch",
+    "rss_url": "https://www.20min.ch/rss/rss.tmpl?type=channel&get=4",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 2,
+    "name": "Aftenposten",
+    "country": "Norway",
+    "region": "بین‌المللی",
+    "website": "https://www.aftenposten.no",
+    "rss_url": "https://www.aftenposten.no/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 3,
+    "name": "Al-Quds Al-Arabi",
+    "country": "UK (Palestinian)",
+    "region": "بین‌المللی",
+    "website": "https://www.alquds.co.uk",
+    "rss_url": "https://www.alquds.co.uk/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 4,
+    "name": "ANA-MPA (Athens News Agency)",
+    "country": "Greece",
+    "region": "بین‌المللی",
+    "website": "https://www.amna.gr",
+    "rss_url": "https://www.amna.gr/rss/english",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 5,
+    "name": "APA (Austria Press Agency)",
+    "country": "Austria",
+    "region": "بین‌المللی",
+    "website": "https://www.apa.at",
+    "rss_url": "https://science.apa.at/rss/site/news.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 6,
+    "name": "ARA Andorra",
+    "country": "Andorra",
+    "region": "بین‌المللی",
+    "website": "https://www.ara.ad",
+    "rss_url": "https://www.ara.ad/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 7,
+    "name": "Ars Technica",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://arstechnica.com",
+    "rss_url": "https://feeds.arstechnica.com/arstechnica/index",
+    "type": "تخصصی"
+  },
+  {
+    "row": 8,
+    "name": "Asharq Al-Awsat",
+    "country": "Saudi Arabia/UK",
+    "region": "بین‌المللی",
+    "website": "https://aawsat.com",
+    "rss_url": "https://aawsat.com/feed/rss2",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 9,
+    "name": "BBC Hindi",
+    "country": "UK (Hindi)",
+    "region": "بین‌المللی",
+    "website": "https://www.bbc.com/hindi",
+    "rss_url": "https://feeds.bbci.co.uk/hindi/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 10,
+    "name": "Berlingske",
+    "country": "Denmark",
+    "region": "بین‌المللی",
+    "website": "https://www.berlingske.dk",
+    "rss_url": "https://www.berlingske.dk/content/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 11,
+    "name": "BonDia Andorra",
+    "country": "Andorra",
+    "region": "بین‌المللی",
+    "website": "https://www.bondia.ad",
+    "rss_url": "https://www.bondia.ad/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 12,
+    "name": "CNA (Cyprus News Agency)",
+    "country": "Cyprus",
+    "region": "بین‌المللی",
+    "website": "https://www.cna.org.cy",
+    "rss_url": "https://www.cna.org.cy/rss-en",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 13,
+    "name": "Corriere della Sera",
+    "country": "Italy",
+    "region": "بین‌المللی",
+    "website": "https://www.corriere.it",
+    "rss_url": "https://xml2.corriereobjects.it/rss/homepage.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 14,
+    "name": "Cyprus Mail",
+    "country": "Cyprus",
+    "region": "بین‌المللی",
+    "website": "https://cyprus-mail.com",
+    "rss_url": "https://cyprus-mail.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 15,
+    "name": "De Standaard",
+    "country": "Belgium",
+    "region": "بین‌المللی",
+    "website": "https://www.standaard.be",
+    "rss_url": "https://www.standaard.be/rss/section/1f2838d4-99ea-49f0-9102-138784c7ea7c",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 16,
+    "name": "De Telegraaf",
+    "country": "Netherlands",
+    "region": "بین‌المللی",
+    "website": "https://www.telegraaf.nl",
+    "rss_url": "https://www.telegraaf.nl/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 17,
+    "name": "Die Zeit",
+    "country": "Germany",
+    "region": "بین‌المللی",
+    "website": "https://www.zeit.de",
+    "rss_url": "https://newsfeed.zeit.de/index",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 18,
+    "name": "DR (Danmarks Radio)",
+    "country": "Denmark",
+    "region": "بین‌المللی",
+    "website": "https://www.dr.dk",
+    "rss_url": "https://www.dr.dk/nyheder/service/feeds/senestenyt",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 19,
+    "name": "Expressen",
+    "country": "Sweden",
+    "region": "بین‌المللی",
+    "website": "https://www.expressen.se",
+    "rss_url": "https://feeds.expressen.se/nyheter",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 20,
+    "name": "Giornale SM",
+    "country": "San Marino",
+    "region": "بین‌المللی",
+    "website": "https://giornalesm.com",
+    "rss_url": "https://giornalesm.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 21,
+    "name": "Helsingin Sanomat",
+    "country": "Finland",
+    "region": "بین‌المللی",
+    "website": "https://www.hs.fi",
+    "rss_url": "https://www.hs.fi/rss/tuoreimmat.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 22,
+    "name": "Iceland Monitor",
+    "country": "Iceland",
+    "region": "بین‌المللی",
+    "website": "https://icelandmonitor.mbl.is",
+    "rss_url": "https://icelandmonitor.mbl.is/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 23,
+    "name": "IMF Blog",
+    "country": "International",
+    "region": "بین‌المللی",
+    "website": "https://www.imf.org/en/Blogs",
+    "rss_url": "https://www.imf.org/en/News/RSS",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 24,
+    "name": "Jyllands-Posten",
+    "country": "Denmark",
+    "region": "بین‌المللی",
+    "website": "https://jyllands-posten.dk",
+    "rss_url": "https://feeds.jp.dk/jp/topnyheder",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 25,
+    "name": "Kathimerini (English)",
+    "country": "Greece",
+    "region": "بین‌المللی",
+    "website": "https://www.ekathimerini.com",
+    "rss_url": "https://www.ekathimerini.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 26,
+    "name": "Kurier",
+    "country": "Austria",
+    "region": "بین‌المللی",
+    "website": "https://kurier.at",
+    "rss_url": "https://kurier.at/xml/rssd",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 27,
+    "name": "La Presse",
+    "country": "Canada (Quebec)",
+    "region": "بین‌المللی",
+    "website": "https://www.lapresse.ca",
+    "rss_url": "https://www.lapresse.ca/actualites/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 28,
+    "name": "La Stampa",
+    "country": "Italy",
+    "region": "بین‌المللی",
+    "website": "https://www.lastampa.it",
+    "rss_url": "https://www.lastampa.it/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 29,
+    "name": "Le Devoir",
+    "country": "Canada (Quebec)",
+    "region": "بین‌المللی",
+    "website": "https://www.ledevoir.com",
+    "rss_url": "https://www.ledevoir.com/rss/manchettes.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 30,
+    "name": "Le Soir",
+    "country": "Belgium",
+    "region": "بین‌المللی",
+    "website": "https://www.lesoir.be",
+    "rss_url": "https://www.lesoir.be/rss/796/cio_selection_editoriale",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 31,
+    "name": "Lie:Zeit",
+    "country": "Liechtenstein",
+    "region": "بین‌المللی",
+    "website": "https://www.lie-zeit.li",
+    "rss_url": "https://www.lie-zeit.li/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 32,
+    "name": "Live Science",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://www.livescience.com",
+    "rss_url": "https://www.livescience.com/feeds/all",
+    "type": "تخصصی"
+  },
+  {
+    "row": 33,
+    "name": "Meduza",
+    "country": "Latvia (Russian)",
+    "region": "بین‌المللی",
+    "website": "https://meduza.io",
+    "rss_url": "https://meduza.io/rss/all",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 34,
+    "name": "Middle East Eye",
+    "country": "UK/Middle East",
+    "region": "بین‌المللی",
+    "website": "https://www.middleeasteye.net",
+    "rss_url": "https://www.middleeasteye.net/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 35,
+    "name": "MIT Technology Review",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://www.technologyreview.com",
+    "rss_url": "https://www.technologyreview.com/feed/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 36,
+    "name": "Monaco Tribune",
+    "country": "Monaco",
+    "region": "بین‌المللی",
+    "website": "https://www.monaco-tribune.com",
+    "rss_url": "https://www.monaco-tribune.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 37,
+    "name": "Morgunbladid",
+    "country": "Iceland",
+    "region": "بین‌المللی",
+    "website": "https://www.mbl.is",
+    "rss_url": "https://www.mbl.is/feeds/fp/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 38,
+    "name": "Nature News",
+    "country": "United Kingdom",
+    "region": "بین‌المللی",
+    "website": "https://www.nature.com",
+    "rss_url": "https://www.nature.com/nature.rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 39,
+    "name": "New Scientist",
+    "country": "United Kingdom",
+    "region": "بین‌المللی",
+    "website": "https://www.newscientist.com",
+    "rss_url": "https://www.newscientist.com/feed/home/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 40,
+    "name": "Phoenix (ifeng)",
+    "country": "China/HK",
+    "region": "بین‌المللی",
+    "website": "https://www.ifeng.com",
+    "rss_url": "https://news.ifeng.com/rss/index.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 41,
+    "name": "Phys.org",
+    "country": "United Kingdom",
+    "region": "بین‌المللی",
+    "website": "https://phys.org",
+    "rss_url": "https://phys.org/rss-feed/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 42,
+    "name": "Publico",
+    "country": "Portugal",
+    "region": "بین‌المللی",
+    "website": "https://www.publico.pt",
+    "rss_url": "https://feeds.feedburner.com/PublicoRSS",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 43,
+    "name": "RTP Noticias",
+    "country": "Portugal",
+    "region": "بین‌المللی",
+    "website": "https://www.rtp.pt",
+    "rss_url": "https://www.rtp.pt/noticias/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 44,
+    "name": "RUV",
+    "country": "Iceland",
+    "region": "بین‌المللی",
+    "website": "https://www.ruv.is",
+    "rss_url": "https://www.ruv.is/rss/frettir",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 45,
+    "name": "Science Daily",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://www.sciencedaily.com",
+    "rss_url": "https://www.sciencedaily.com/rss/all.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 46,
+    "name": "Scientific American",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://www.scientificamerican.com",
+    "rss_url": "http://rss.sciam.com/ScientificAmerican-Global",
+    "type": "تخصصی"
+  },
+  {
+    "row": 47,
+    "name": "Space.com",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://www.space.com",
+    "rss_url": "https://www.space.com/feeds/all",
+    "type": "تخصصی"
+  },
+  {
+    "row": 48,
+    "name": "Sueddeutsche Zeitung",
+    "country": "Germany",
+    "region": "بین‌المللی",
+    "website": "https://www.sueddeutsche.de",
+    "rss_url": "https://rss.sueddeutsche.de/rss/Topthemen",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 49,
+    "name": "Svenska Dagbladet",
+    "country": "Sweden",
+    "region": "بین‌المللی",
+    "website": "https://www.svd.se",
+    "rss_url": "https://www.svd.se/?service=rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 50,
+    "name": "TechCrunch",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://techcrunch.com",
+    "rss_url": "https://techcrunch.com/feed/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 51,
+    "name": "The Register",
+    "country": "United Kingdom",
+    "region": "بین‌المللی",
+    "website": "https://www.theregister.com",
+    "rss_url": "https://www.theregister.com/headlines.atom",
+    "type": "تخصصی"
+  },
+  {
+    "row": 52,
+    "name": "VG",
+    "country": "Norway",
+    "region": "بین‌المللی",
+    "website": "https://www.vg.no",
+    "rss_url": "https://www.vg.no/rss/feed/?categories=1069,1070,1071,1072,1073,1074&limit=25",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 53,
+    "name": "WHO News",
+    "country": "International/UN",
+    "region": "بین‌المللی",
+    "website": "https://www.who.int",
+    "rss_url": "https://www.who.int/feeds/entity/mediacentre/news/en/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 54,
+    "name": "Wired",
+    "country": "United States",
+    "region": "بین‌المللی",
+    "website": "https://www.wired.com",
+    "rss_url": "https://www.wired.com/feed/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 55,
+    "name": "World Bank Blogs",
+    "country": "International",
+    "region": "بین‌المللی",
+    "website": "https://blogs.worldbank.org",
+    "rss_url": "https://blogs.worldbank.org/feed",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 56,
+    "name": "YLE News (English)",
+    "country": "Finland",
+    "region": "بین‌المللی",
+    "website": "https://yle.fi/news",
+    "rss_url": "https://yle.fi/rss/news",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 57,
+    "name": "Agence France-Presse (AFP)",
+    "country": "France/International",
+    "region": "آمریکای شمالی",
+    "website": "https://www.afp.com",
+    "rss_url": "https://www.afp.com/en/atom.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 58,
+    "name": "Agencia EFE (Mexico)",
+    "country": "Mexico",
+    "region": "آمریکای شمالی",
+    "website": "https://efe.com",
+    "rss_url": "https://efe.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 59,
+    "name": "AgFunder News",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://agfundernews.com",
+    "rss_url": "https://agfundernews.com/feed",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 60,
+    "name": "Associated Press (AP)",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://apnews.com",
+    "rss_url": "https://rsshub.app/apnews/topics/apf-topnews",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 61,
+    "name": "BIRN (Balkan Investigative Reporting Network)",
+    "country": "Balkans (Regional)",
+    "region": "آمریکای شمالی",
+    "website": "https://balkaninsight.com/",
+    "rss_url": "https://balkaninsight.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 62,
+    "name": "Bloomberg News",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.bloomberg.com",
+    "rss_url": "https://feeds.bloomberg.com/markets/news.rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 63,
+    "name": "CBC News",
+    "country": "Canada",
+    "region": "آمریکای شمالی",
+    "website": "https://www.cbc.ca",
+    "rss_url": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 64,
+    "name": "CleanTechnica",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://cleantechnica.com",
+    "rss_url": "https://cleantechnica.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 65,
+    "name": "CNN",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.cnn.com",
+    "rss_url": "http://rss.cnn.com/rss/cnn_topstories.rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 66,
+    "name": "CTV News",
+    "country": "Canada",
+    "region": "آمریکای شمالی",
+    "website": "https://www.ctvnews.ca",
+    "rss_url": "https://www.ctvnews.ca/rss/TopStories",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 67,
+    "name": "E&E News",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.eenews.net",
+    "rss_url": "https://www.eenews.net/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 68,
+    "name": "El Universal",
+    "country": "Mexico",
+    "region": "آمریکای شمالی",
+    "website": "https://www.eluniversal.com.mx",
+    "rss_url": "https://www.eluniversal.com.mx/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 69,
+    "name": "Electrek",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://electrek.co",
+    "rss_url": "https://electrek.co/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 70,
+    "name": "Emerging Europe",
+    "country": "Pan-European",
+    "region": "آمریکای شمالی",
+    "website": "https://emerging-europe.com",
+    "rss_url": "https://emerging-europe.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 71,
+    "name": "EUobserver",
+    "country": "Pan-European",
+    "region": "آمریکای شمالی",
+    "website": "https://euobserver.com",
+    "rss_url": "https://euobserver.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 72,
+    "name": "EURACTIV",
+    "country": "Pan-European",
+    "region": "آمریکای شمالی",
+    "website": "https://www.euractiv.com",
+    "rss_url": "https://www.euractiv.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 73,
+    "name": "Eurasianet",
+    "country": "Central Asia/Caucasus (Regional)",
+    "region": "آمریکای شمالی",
+    "website": "https://eurasianet.org/",
+    "rss_url": "https://eurasianet.org/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 74,
+    "name": "Fierce Healthcare",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.fiercehealthcare.com",
+    "rss_url": "https://www.fiercehealthcare.com/rss/xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 75,
+    "name": "Fox News",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.foxnews.com",
+    "rss_url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 76,
+    "name": "Globe and Mail",
+    "country": "Canada",
+    "region": "آمریکای شمالی",
+    "website": "https://www.theglobeandmail.com",
+    "rss_url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 77,
+    "name": "Healio",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.healio.com",
+    "rss_url": "https://www.healio.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 78,
+    "name": "Healthcare IT News",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.healthcareitnews.com",
+    "rss_url": "https://www.healthcareitnews.com/feed",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 79,
+    "name": "JAMnews",
+    "country": "Caucasus (Regional)",
+    "region": "آمریکای شمالی",
+    "website": "https://jam-news.net/",
+    "rss_url": "https://jam-news.net/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 80,
+    "name": "Los Angeles Times",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.latimes.com",
+    "rss_url": "https://www.latimes.com/world-nation/rss2.0.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 81,
+    "name": "Macau Daily Times",
+    "country": "Macau",
+    "region": "آمریکای شمالی",
+    "website": "https://macaudailytimes.com.mo",
+    "rss_url": "https://macaudailytimes.com.mo/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 82,
+    "name": "Modern Healthcare",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.modernhealthcare.com",
+    "rss_url": "https://www.modernhealthcare.com/section/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 83,
+    "name": "National Post",
+    "country": "Canada",
+    "region": "آمریکای شمالی",
+    "website": "https://nationalpost.com",
+    "rss_url": "https://nationalpost.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 84,
+    "name": "New York Times",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.nytimes.com",
+    "rss_url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 85,
+    "name": "NPR",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.npr.org",
+    "rss_url": "https://feeds.npr.org/1001/rss.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 86,
+    "name": "Oil & Gas Journal",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.ogj.com",
+    "rss_url": "https://www.ogj.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 87,
+    "name": "One Mile at a Time",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://onemileatatime.com",
+    "rss_url": "https://onemileatatime.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 88,
+    "name": "PBS NewsHour",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.pbs.org/newshour",
+    "rss_url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 89,
+    "name": "Politico",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.politico.com",
+    "rss_url": "https://rss.politico.com/politics-news.xml",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 90,
+    "name": "Reforma",
+    "country": "Mexico",
+    "region": "آمریکای شمالی",
+    "website": "https://www.reforma.com",
+    "rss_url": "https://www.reforma.com/rss/portada.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 91,
+    "name": "Reuters",
+    "country": "International",
+    "region": "آمریکای شمالی",
+    "website": "https://www.reuters.com",
+    "rss_url": "https://www.reutersagency.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 92,
+    "name": "Rigzone",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.rigzone.com",
+    "rss_url": "https://www.rigzone.com/news/rss/rigzone_latest.aspx",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 93,
+    "name": "STAT News",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://www.statnews.com",
+    "rss_url": "https://www.statnews.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 94,
+    "name": "The Hill",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://thehill.com",
+    "rss_url": "https://thehill.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 95,
+    "name": "The Local",
+    "country": "Pan-European",
+    "region": "آمریکای شمالی",
+    "website": "https://www.thelocal.com",
+    "rss_url": "https://www.thelocal.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 96,
+    "name": "The Points Guy",
+    "country": "USA",
+    "region": "آمریکای شمالی",
+    "website": "https://thepointsguy.com",
+    "rss_url": "https://thepointsguy.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 97,
+    "name": "Toronto Star",
+    "country": "Canada",
+    "region": "آمریکای شمالی",
+    "website": "https://www.thestar.com",
+    "rss_url": "https://www.thestar.com/search/?f=rss&t=article&c=news*",
+    "type": "روزنامه"
+  },
+  {
+    "row": 98,
+    "name": "United Press International (UPI)",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.upi.com",
+    "rss_url": "https://rss.upi.com/news/news.rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 99,
+    "name": "USA Today",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.usatoday.com",
+    "rss_url": "https://rssfeeds.usatoday.com/usatoday-NewsTopStories",
+    "type": "روزنامه"
+  },
+  {
+    "row": 100,
+    "name": "Wall Street Journal",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.wsj.com",
+    "rss_url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+    "type": "روزنامه"
+  },
+  {
+    "row": 101,
+    "name": "Washington Post",
+    "country": "US",
+    "region": "آمریکای شمالی",
+    "website": "https://www.washingtonpost.com",
+    "rss_url": "https://feeds.washingtonpost.com/rss/world",
+    "type": "روزنامه"
+  },
+  {
+    "row": 102,
+    "name": "14 y Medio",
+    "country": "Cuba",
+    "region": "آمریکای لاتین",
+    "website": "https://www.14ymedio.com",
+    "rss_url": "https://www.14ymedio.com/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 103,
+    "name": "ABC Color",
+    "country": "Paraguay",
+    "region": "آمریکای لاتین",
+    "website": "https://www.abc.com.py",
+    "rss_url": "https://www.abc.com.py/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 104,
+    "name": "Agencia Brasil",
+    "country": "Brazil",
+    "region": "آمریکای لاتین",
+    "website": "https://agenciabrasil.ebc.com.br",
+    "rss_url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 105,
+    "name": "Animal Político",
+    "country": "Mexico",
+    "region": "آمریکای لاتین",
+    "website": "https://www.animalpolitico.com",
+    "rss_url": "https://www.animalpolitico.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 106,
+    "name": "BioBioChile",
+    "country": "Chile",
+    "region": "آمریکای لاتین",
+    "website": "https://www.biobiochile.cl",
+    "rss_url": "https://feeds.feedburner.com/radiobiobio/NNeJ",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 107,
+    "name": "Buenos Aires Times",
+    "country": "Argentina",
+    "region": "آمریکای لاتین",
+    "website": "https://www.batimes.com.ar",
+    "rss_url": "https://www.batimes.com.ar/feed",
+    "type": "روزنامه"
+  },
+  {
+    "row": 108,
+    "name": "Caracol Radio",
+    "country": "Colombia",
+    "region": "آمریکای لاتین",
+    "website": "https://caracol.com.co",
+    "rss_url": "https://caracol.com.co/rss/feed.html",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 109,
+    "name": "Clarin",
+    "country": "Argentina",
+    "region": "آمریکای لاتین",
+    "website": "https://www.clarin.com",
+    "rss_url": "https://www.clarin.com/rss/lo-ultimo/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 110,
+    "name": "CubaNet",
+    "country": "Cuba",
+    "region": "آمریکای لاتین",
+    "website": "https://www.cubanet.org",
+    "rss_url": "https://www.cubanet.org/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 111,
+    "name": "Diario de Cuba",
+    "country": "Cuba",
+    "region": "آمریکای لاتین",
+    "website": "https://diariodecuba.com",
+    "rss_url": "https://diariodecuba.com/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 112,
+    "name": "Efecto Cocuyo",
+    "country": "Venezuela",
+    "region": "آمریکای لاتین",
+    "website": "https://efectococuyo.com",
+    "rss_url": "https://efectococuyo.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 113,
+    "name": "El Colombiano",
+    "country": "Colombia",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elcolombiano.com",
+    "rss_url": "https://www.elcolombiano.com/rss/inicio.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 114,
+    "name": "El Comercio",
+    "country": "Peru",
+    "region": "آمریکای لاتین",
+    "website": "https://elcomercio.pe",
+    "rss_url": "https://elcomercio.pe/arcio/rss/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 115,
+    "name": "El Diario de Hoy",
+    "country": "El Salvador",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elsalvador.com",
+    "rss_url": "https://www.elsalvador.com/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 116,
+    "name": "El Espectador",
+    "country": "Colombia",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elespectador.com",
+    "rss_url": "https://www.elespectador.com/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 117,
+    "name": "El Financiero Mexico",
+    "country": "Mexico",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elfinanciero.com.mx",
+    "rss_url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 118,
+    "name": "El Heraldo Colombia",
+    "country": "Colombia",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elheraldo.co",
+    "rss_url": "https://www.elheraldo.co/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 119,
+    "name": "El Mercurio",
+    "country": "Chile",
+    "region": "آمریکای لاتین",
+    "website": "https://www.emol.com",
+    "rss_url": "https://www.emol.com/rss/rss.asp",
+    "type": "روزنامه"
+  },
+  {
+    "row": 120,
+    "name": "El Nacional Venezuela",
+    "country": "Venezuela",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elnacional.com",
+    "rss_url": "https://www.elnacional.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 121,
+    "name": "El Observador Uruguay",
+    "country": "Uruguay",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elobservador.com.uy",
+    "rss_url": "https://www.elobservador.com.uy/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 122,
+    "name": "El Pais (Uruguay)",
+    "country": "Uruguay",
+    "region": "آمریکای لاتین",
+    "website": "https://www.elpais.com.uy",
+    "rss_url": "https://www.elpais.com.uy/rss/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 123,
+    "name": "Folha de Sao Paulo",
+    "country": "Brazil",
+    "region": "آمریکای لاتین",
+    "website": "https://www.folha.uol.com.br",
+    "rss_url": "https://feeds.folha.uol.com.br/mundo/rss091.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 124,
+    "name": "G1 Globo",
+    "country": "Brazil",
+    "region": "آمریکای لاتین",
+    "website": "https://g1.globo.com",
+    "rss_url": "https://g1.globo.com/rss/g1/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 125,
+    "name": "Gestion Peru",
+    "country": "Peru",
+    "region": "آمریکای لاتین",
+    "website": "https://gestion.pe",
+    "rss_url": "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 126,
+    "name": "Infobae",
+    "country": "Argentina",
+    "region": "آمریکای لاتین",
+    "website": "https://www.infobae.com",
+    "rss_url": "https://www.infobae.com/arc/outboundfeeds/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 127,
+    "name": "Jamaica Observer",
+    "country": "Jamaica",
+    "region": "آمریکای لاتین",
+    "website": "https://www.jamaicaobserver.com",
+    "rss_url": "https://www.jamaicaobserver.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 128,
+    "name": "La Jornada",
+    "country": "Mexico",
+    "region": "آمریکای لاتین",
+    "website": "https://www.jornada.com.mx",
+    "rss_url": "https://www.jornada.com.mx/rss/politica.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 129,
+    "name": "La Nacion",
+    "country": "Argentina",
+    "region": "آمریکای لاتین",
+    "website": "https://www.lanacion.com.ar",
+    "rss_url": "https://www.lanacion.com.ar/arcio/rss/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 130,
+    "name": "La Nacion Costa Rica",
+    "country": "Costa Rica",
+    "region": "آمریکای لاتین",
+    "website": "https://www.nacion.com",
+    "rss_url": "https://www.nacion.com/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 131,
+    "name": "La Nueva Radio YA",
+    "country": "Nicaragua",
+    "region": "آمریکای لاتین",
+    "website": "http://nuevaya.com.ni",
+    "rss_url": "http://nuevaya.com.ni/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 132,
+    "name": "La Patria Bolivia",
+    "country": "Bolivia",
+    "region": "آمریکای لاتین",
+    "website": "https://lapatria.bo",
+    "rss_url": "https://lapatria.bo/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 133,
+    "name": "La Prensa Honduras",
+    "country": "Honduras",
+    "region": "آمریکای لاتین",
+    "website": "https://www.laprensa.hn",
+    "rss_url": "https://www.laprensa.hn/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 134,
+    "name": "La Prensa Panama",
+    "country": "Panama",
+    "region": "آمریکای لاتین",
+    "website": "https://www.prensa.com",
+    "rss_url": "https://www.prensa.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 135,
+    "name": "La Razon Bolivia",
+    "country": "Bolivia",
+    "region": "آمریکای لاتین",
+    "website": "https://www.la-razon.com",
+    "rss_url": "https://larazon.bo/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 136,
+    "name": "La Republica Peru",
+    "country": "Peru",
+    "region": "آمریکای لاتین",
+    "website": "https://larepublica.pe",
+    "rss_url": "https://larepublica.pe/rss/home.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 137,
+    "name": "Mercopress",
+    "country": "Uruguay",
+    "region": "آمریکای لاتین",
+    "website": "https://en.mercopress.com",
+    "rss_url": "https://en.mercopress.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 138,
+    "name": "NotiCel",
+    "country": "Puerto Rico",
+    "region": "آمریکای لاتین",
+    "website": "https://www.noticel.com",
+    "rss_url": "https://www.noticel.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 139,
+    "name": "O Globo",
+    "country": "Brazil",
+    "region": "آمریکای لاتین",
+    "website": "https://oglobo.globo.com",
+    "rss_url": "https://oglobo.globo.com/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 140,
+    "name": "Opinion Bolivia",
+    "country": "Bolivia",
+    "region": "آمریکای لاتین",
+    "website": "https://www.opinion.com.bo",
+    "rss_url": "https://www.opinion.com.bo/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 141,
+    "name": "Prensa Latina",
+    "country": "Cuba",
+    "region": "آمریکای لاتین",
+    "website": "https://www.plenglish.com",
+    "rss_url": "https://www.plenglish.com/index.php?o=rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 142,
+    "name": "Prensa Libre",
+    "country": "Guatemala",
+    "region": "آمریکای لاتین",
+    "website": "https://www.prensalibre.com",
+    "rss_url": "https://www.prensalibre.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 143,
+    "name": "Proceso",
+    "country": "Mexico",
+    "region": "آمریکای لاتین",
+    "website": "https://www.proceso.com.mx",
+    "rss_url": "https://www.proceso.com.mx/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 144,
+    "name": "SDP Noticias",
+    "country": "Mexico",
+    "region": "آمریکای لاتین",
+    "website": "https://www.sdpnoticias.com",
+    "rss_url": "https://www.sdpnoticias.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 145,
+    "name": "Telam",
+    "country": "Argentina",
+    "region": "آمریکای لاتین",
+    "website": "https://www.telam.com.ar",
+    "rss_url": "https://www.telam.com.ar/rss2/ultimasnoticias.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 146,
+    "name": "Telesur",
+    "country": "Venezuela",
+    "region": "آمریکای لاتین",
+    "website": "https://www.telesurenglish.net",
+    "rss_url": "https://www.telesurenglish.net/rss/all.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 147,
+    "name": "The Clinic Chile",
+    "country": "Chile",
+    "region": "آمریکای لاتین",
+    "website": "https://www.theclinic.cl",
+    "rss_url": "https://www.theclinic.cl/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 148,
+    "name": "Ultima Hora Paraguay",
+    "country": "Paraguay",
+    "region": "آمریکای لاتین",
+    "website": "https://www.ultimahora.com",
+    "rss_url": "https://www.ultimahora.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 149,
+    "name": "UOL Notícias",
+    "country": "Brazil",
+    "region": "آمریکای لاتین",
+    "website": "https://noticias.uol.com.br",
+    "rss_url": "https://noticias.uol.com.br/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 150,
+    "name": "Vanguardia MX",
+    "country": "Mexico",
+    "region": "آمریکای لاتین",
+    "website": "https://vanguardia.com.mx",
+    "rss_url": "https://vanguardia.com.mx/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 151,
+    "name": "20 Minutes (France)",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.20minutes.fr",
+    "rss_url": "https://www.20minutes.fr/feeds/rss-une.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 152,
+    "name": "20 Minutos (Spain)",
+    "country": "Spain",
+    "region": "اروپا",
+    "website": "https://www.20minutos.es",
+    "rss_url": "https://www.20minutos.es/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 153,
+    "name": "ABC Spain",
+    "country": "Spain",
+    "region": "اروپا",
+    "website": "https://www.abc.es",
+    "rss_url": "https://www.abc.es/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 154,
+    "name": "ANSA",
+    "country": "Italy",
+    "region": "اروپا",
+    "website": "https://www.ansa.it",
+    "rss_url": "https://www.ansa.it/sito/ansait_rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 155,
+    "name": "BMJ News",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.bmj.com",
+    "rss_url": "https://www.bmj.com/rss/recent.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 156,
+    "name": "Carbon Brief",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.carbonbrief.org",
+    "rss_url": "https://www.carbonbrief.org/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 157,
+    "name": "Climate Home News",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.climatechangenews.com",
+    "rss_url": "https://www.climatechangenews.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 158,
+    "name": "Courrier International",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.courrierinternational.com",
+    "rss_url": "https://www.courrierinternational.com/feed/all/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 159,
+    "name": "Der Spiegel",
+    "country": "Germany",
+    "region": "اروپا",
+    "website": "https://www.spiegel.de",
+    "rss_url": "https://www.spiegel.de/international/index.rss",
+    "type": "روزنامه"
+  },
+  {
+    "row": 160,
+    "name": "Deutsche Welle (DW)",
+    "country": "Germany",
+    "region": "اروپا",
+    "website": "https://www.dw.com",
+    "rss_url": "https://rss.dw.com/xml/rss-en-all",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 161,
+    "name": "El Periódico",
+    "country": "Spain",
+    "region": "اروپا",
+    "website": "https://www.elperiodico.com",
+    "rss_url": "https://www.elperiodico.com/es/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 162,
+    "name": "elDiario.es",
+    "country": "Spain",
+    "region": "اروپا",
+    "website": "https://www.eldiario.es",
+    "rss_url": "https://www.eldiario.es/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 163,
+    "name": "Euronews",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.euronews.com",
+    "rss_url": "https://www.euronews.com/rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 164,
+    "name": "FAZ",
+    "country": "Germany",
+    "region": "اروپا",
+    "website": "https://www.faz.net",
+    "rss_url": "https://www.faz.net/rss/aktuell/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 165,
+    "name": "France 24",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.france24.com",
+    "rss_url": "https://www.france24.com/en/rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 166,
+    "name": "France Inter",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.franceinter.fr",
+    "rss_url": "https://www.franceinter.fr/rss/a-la-une.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 167,
+    "name": "Gozo News",
+    "country": "Malta",
+    "region": "اروپا",
+    "website": "https://gozonews.com",
+    "rss_url": "https://gozonews.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 168,
+    "name": "Irish Times",
+    "country": "Ireland",
+    "region": "اروپا",
+    "website": "https://www.irishtimes.com",
+    "rss_url": "https://www.irishtimes.com/cmlink/news-1.1319192",
+    "type": "روزنامه"
+  },
+  {
+    "row": 169,
+    "name": "La Razón",
+    "country": "Spain",
+    "region": "اروپا",
+    "website": "https://www.larazon.es",
+    "rss_url": "https://www.larazon.es/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 170,
+    "name": "La Vanguardia",
+    "country": "Spain",
+    "region": "اروپا",
+    "website": "https://www.lavanguardia.com",
+    "rss_url": "https://www.lavanguardia.com/rss/home.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 171,
+    "name": "Le Figaro",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.lefigaro.fr",
+    "rss_url": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 172,
+    "name": "Le Monde",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.lemonde.fr",
+    "rss_url": "https://www.lemonde.fr/en/rss/une.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 173,
+    "name": "Libération",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.liberation.fr",
+    "rss_url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-702702/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 174,
+    "name": "Luxembourg Times",
+    "country": "Luxembourg",
+    "region": "اروپا",
+    "website": "https://www.luxtimes.lu",
+    "rss_url": "https://www.luxtimes.lu/rss",
+    "type": "روزنامه"
+  },
+  {
+    "row": 175,
+    "name": "NOS",
+    "country": "Netherlands",
+    "region": "اروپا",
+    "website": "https://nos.nl",
+    "rss_url": "https://feeds.nos.nl/nosnieuwsalgemeen",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 176,
+    "name": "NRK",
+    "country": "Norway",
+    "region": "اروپا",
+    "website": "https://www.nrk.no",
+    "rss_url": "https://www.nrk.no/toppsaker.rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 177,
+    "name": "NZZ",
+    "country": "Switzerland",
+    "region": "اروپا",
+    "website": "https://www.nzz.ch",
+    "rss_url": "https://www.nzz.ch/recent.rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 178,
+    "name": "Observador",
+    "country": "Portugal",
+    "region": "اروپا",
+    "website": "https://observador.pt",
+    "rss_url": "https://observador.pt/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 179,
+    "name": "ORF",
+    "country": "Austria",
+    "region": "اروپا",
+    "website": "https://orf.at",
+    "rss_url": "https://rss.orf.at/news.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 180,
+    "name": "PV Magazine",
+    "country": "Germany",
+    "region": "اروپا",
+    "website": "https://www.pv-magazine.com",
+    "rss_url": "https://www.pv-magazine.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 181,
+    "name": "RTE News",
+    "country": "Ireland",
+    "region": "اروپا",
+    "website": "https://www.rte.ie",
+    "rss_url": "https://www.rte.ie/news/rss/news-headlines.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 182,
+    "name": "RTL France",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.rtl.fr",
+    "rss_url": "https://www.rtl.fr/actu/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 183,
+    "name": "RUSI",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.rusi.org",
+    "rss_url": "https://www.rusi.org/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 184,
+    "name": "Sky News",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://news.sky.com",
+    "rss_url": "https://feeds.skynews.com/feeds/rss/home.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 185,
+    "name": "Slate.fr",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://www.slate.fr",
+    "rss_url": "https://www.slate.fr/feed",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 186,
+    "name": "Sustainable Food Trust",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://sustainablefoodtrust.org",
+    "rss_url": "https://sustainablefoodtrust.org/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 187,
+    "name": "SVT Nyheter",
+    "country": "Sweden",
+    "region": "اروپا",
+    "website": "https://www.svt.se",
+    "rss_url": "https://www.svt.se/nyheter/rss.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 188,
+    "name": "Swiss Info (SWI)",
+    "country": "Switzerland",
+    "region": "اروپا",
+    "website": "https://www.swissinfo.ch",
+    "rss_url": "https://www.swissinfo.ch/eng/rss/top-news",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 189,
+    "name": "TASS",
+    "country": "Russia",
+    "region": "اروپا",
+    "website": "https://tass.com",
+    "rss_url": "https://tass.com/rss/v2.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 190,
+    "name": "taz",
+    "country": "Germany",
+    "region": "اروپا",
+    "website": "https://taz.de",
+    "rss_url": "https://taz.de/!p4608;rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 191,
+    "name": "The Guardian",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.theguardian.com",
+    "rss_url": "https://www.theguardian.com/world/rss",
+    "type": "روزنامه"
+  },
+  {
+    "row": 192,
+    "name": "The Telegraph",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.telegraph.co.uk",
+    "rss_url": "https://www.telegraph.co.uk/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 193,
+    "name": "TSF",
+    "country": "Portugal",
+    "region": "اروپا",
+    "website": "https://www.tsf.pt",
+    "rss_url": "https://www.tsf.pt/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 194,
+    "name": "TV5Monde",
+    "country": "France",
+    "region": "اروپا",
+    "website": "https://information.tv5monde.com",
+    "rss_url": "https://information.tv5monde.com/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 195,
+    "name": "World Nuclear News",
+    "country": "UK",
+    "region": "اروپا",
+    "website": "https://www.world-nuclear-news.org",
+    "rss_url": "https://www.world-nuclear-news.org/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 196,
+    "name": "Agerpres (English)",
+    "country": "Romania",
+    "region": "اروپای شرقی",
+    "website": "https://agerpres.ro/english",
+    "rss_url": "https://agerpres.ro/rss/english",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 197,
+    "name": "ATA (Albanian Telegraphic Agency)",
+    "country": "Albania",
+    "region": "اروپای شرقی",
+    "website": "https://ata.gov.al/en/",
+    "rss_url": "https://ata.gov.al/en/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 198,
+    "name": "BelTA (English)",
+    "country": "Belarus",
+    "region": "اروپای شرقی",
+    "website": "https://eng.belta.by/",
+    "rss_url": "https://eng.belta.by/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 199,
+    "name": "BTA (Bulgarian News Agency)",
+    "country": "Bulgaria",
+    "region": "اروپای شرقی",
+    "website": "https://www.bta.bg/en/",
+    "rss_url": "https://www.bta.bg/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 200,
+    "name": "CTK / Ceske Noviny",
+    "country": "Czech Republic",
+    "region": "اروپای شرقی",
+    "website": "https://www.ceskenoviny.cz/",
+    "rss_url": "https://www.ceskenoviny.cz/sluzby/rss/zpravy.php",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 201,
+    "name": "Delfi (Lithuania)",
+    "country": "Lithuania",
+    "region": "اروپای شرقی",
+    "website": "https://www.delfi.lt/en/",
+    "rss_url": "https://www.delfi.lt/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 202,
+    "name": "FENA (Federation News Agency)",
+    "country": "Bosnia and Herzegovina",
+    "region": "اروپای شرقی",
+    "website": "https://www.fena.ba/",
+    "rss_url": "https://www.fena.ba/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 203,
+    "name": "Gazeta.ru",
+    "country": "Russia",
+    "region": "اروپای شرقی",
+    "website": "https://www.gazeta.ru",
+    "rss_url": "https://www.gazeta.ru/export/rss/lenta.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 204,
+    "name": "HINA (Croatian News Agency)",
+    "country": "Croatia",
+    "region": "اروپای شرقی",
+    "website": "https://www.hina.hr/english",
+    "rss_url": "https://www.hina.hr/rss/english",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 205,
+    "name": "HotNews Romania",
+    "country": "Romania",
+    "region": "اروپای شرقی",
+    "website": "https://www.hotnews.ro/english",
+    "rss_url": "https://www.hotnews.ro/rss/english",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 206,
+    "name": "Interfax",
+    "country": "Russia",
+    "region": "اروپای شرقی",
+    "website": "https://www.interfax.ru",
+    "rss_url": "https://www.interfax.ru/rss.asp",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 207,
+    "name": "Interfax-Ukraine (English)",
+    "country": "Ukraine",
+    "region": "اروپای شرقی",
+    "website": "https://en.interfax.com.ua/",
+    "rss_url": "https://en.interfax.com.ua/news/last.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 208,
+    "name": "IPN (Info-Prim Neo)",
+    "country": "Moldova",
+    "region": "اروپای شرقی",
+    "website": "https://www.ipn.md/en/",
+    "rss_url": "https://www.ipn.md/en/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 209,
+    "name": "Lenta.ru",
+    "country": "Russia",
+    "region": "اروپای شرقی",
+    "website": "https://lenta.ru",
+    "rss_url": "https://lenta.ru/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 210,
+    "name": "LSM.lv (English)",
+    "country": "Latvia",
+    "region": "اروپای شرقی",
+    "website": "https://eng.lsm.lv/",
+    "rss_url": "https://eng.lsm.lv/rss/?lang=en&catid=315",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 211,
+    "name": "MIA (Media Information Agency)",
+    "country": "North Macedonia",
+    "region": "اروپای شرقی",
+    "website": "https://mia.mk/en/",
+    "rss_url": "https://mia.mk/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 212,
+    "name": "MINA (Montenegro News Agency)",
+    "country": "Montenegro",
+    "region": "اروپای شرقی",
+    "website": "https://mina.news/english/",
+    "rss_url": "https://mina.news/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 213,
+    "name": "MTI / About Hungary",
+    "country": "Hungary",
+    "region": "اروپای شرقی",
+    "website": "https://abouthungary.hu/",
+    "rss_url": "https://abouthungary.hu/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 214,
+    "name": "N1 (Serbia/Regional)",
+    "country": "Serbia",
+    "region": "اروپای شرقی",
+    "website": "https://n1info.com/english/",
+    "rss_url": "https://n1info.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 215,
+    "name": "Novinite",
+    "country": "Bulgaria",
+    "region": "اروپای شرقی",
+    "website": "https://www.novinite.com/",
+    "rss_url": "https://www.novinite.com/rss/news.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 216,
+    "name": "PAP (Polish Press Agency)",
+    "country": "Poland",
+    "region": "اروپای شرقی",
+    "website": "https://www.pap.pl/en",
+    "rss_url": "https://www.pap.pl/en/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 217,
+    "name": "RBC",
+    "country": "Russia",
+    "region": "اروپای شرقی",
+    "website": "https://www.rbc.ru",
+    "rss_url": "https://rssexport.rbc.ru/rbcnews/news/20/full.rss",
+    "type": "مالی"
+  },
+  {
+    "row": 218,
+    "name": "Renewables Now",
+    "country": "Bulgaria",
+    "region": "اروپای شرقی",
+    "website": "https://renewablesnow.com",
+    "rss_url": "https://renewablesnow.com/news/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 219,
+    "name": "RIA Novosti",
+    "country": "Russia",
+    "region": "اروپای شرقی",
+    "website": "https://ria.ru",
+    "rss_url": "https://ria.ru/export/rss2/archive/index.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 220,
+    "name": "Tanjug",
+    "country": "Serbia",
+    "region": "اروپای شرقی",
+    "website": "https://www.tanjug.rs/",
+    "rss_url": "https://www.tanjug.rs/rss/en",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 221,
+    "name": "TASR (Slovak News Agency)",
+    "country": "Slovakia",
+    "region": "اروپای شرقی",
+    "website": "https://www.tasr.sk/",
+    "rss_url": "https://www.tasr.sk/rss/rss-en.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 222,
+    "name": "TVN24",
+    "country": "Poland",
+    "region": "اروپای شرقی",
+    "website": "https://tvn24.pl/",
+    "rss_url": "https://tvn24.pl/najnowsze.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 223,
+    "name": "Ukrinform (English)",
+    "country": "Ukraine",
+    "region": "اروپای شرقی",
+    "website": "https://www.ukrinform.net/",
+    "rss_url": "https://www.ukrinform.net/rss/block-lastnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 224,
+    "name": "UNIAN (English)",
+    "country": "Ukraine",
+    "region": "اروپای شرقی",
+    "website": "https://www.unian.info/",
+    "rss_url": "https://rss.unian.net/site/news_eng.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 225,
+    "name": "Iceland Review",
+    "country": "Iceland",
+    "region": "اسکاندیناوی",
+    "website": "https://www.icelandreview.com",
+    "rss_url": "https://www.icelandreview.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 226,
+    "name": "Upstream Online",
+    "country": "Norway",
+    "region": "اسکاندیناوی",
+    "website": "https://www.upstreamonline.com",
+    "rss_url": "https://www.upstreamonline.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 227,
+    "name": "Visir",
+    "country": "Iceland",
+    "region": "اسکاندیناوی",
+    "website": "https://www.visir.is",
+    "rss_url": "https://www.visir.is/rss/allt",
+    "type": "روزنامه"
+  },
+  {
+    "row": 228,
+    "name": "90tv",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.90tv.ir",
+    "rss_url": "https://www.90tv.ir/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 229,
+    "name": "Aftab News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.aftabnews.ir",
+    "rss_url": "https://www.aftabnews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 230,
+    "name": "AhlulBayt News Agency (ABNA)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.abna.ir",
+    "rss_url": "https://www.abna.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 231,
+    "name": "AkhbarBank - Banking News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.akhbarbank.com",
+    "rss_url": "https://www.akhbarbank.com/rssb5.-er48r6--4qhfle2m.puirug.r.xml",
+    "type": "مالی"
+  },
+  {
+    "row": 232,
+    "name": "Al Alam Persian",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://fa.alalam.ir",
+    "rss_url": "https://fa.alalam.ir/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 233,
+    "name": "Al Jazeera",
+    "country": "Qatar",
+    "region": "خاورمیانه",
+    "website": "https://www.aljazeera.com",
+    "rss_url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 234,
+    "name": "Al Monitor",
+    "country": "US/Middle East",
+    "region": "خاورمیانه",
+    "website": "https://www.al-monitor.com",
+    "rss_url": "https://www.al-monitor.com/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 235,
+    "name": "Al-Ahram",
+    "country": "Egypt",
+    "region": "خاورمیانه",
+    "website": "https://www.ahram.org.eg",
+    "rss_url": "https://www.ahram.org.eg/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 236,
+    "name": "Al-Masry Al-Youm",
+    "country": "Egypt",
+    "region": "خاورمیانه",
+    "website": "https://www.almasryalyoum.com",
+    "rss_url": "https://www.almasryalyoum.com/rss/rssfeeds",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 237,
+    "name": "Al-Rai",
+    "country": "Jordan",
+    "region": "خاورمیانه",
+    "website": "https://alrai.com",
+    "rss_url": "https://alrai.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 238,
+    "name": "Al-Riyadh",
+    "country": "Saudi Arabia",
+    "region": "خاورمیانه",
+    "website": "https://www.alriyadh.com",
+    "rss_url": "https://www.alriyadh.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 239,
+    "name": "ANA (Academic News Agency)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.ana.press",
+    "rss_url": "https://www.ana.press/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 240,
+    "name": "ANA - Azad News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.ana.ir",
+    "rss_url": "https://www.ana.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 241,
+    "name": "Anadolu Agency",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.aa.com.tr",
+    "rss_url": "https://www.aa.com.tr/en/rss/default?cat=world",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 242,
+    "name": "Arab News",
+    "country": "Saudi Arabia",
+    "region": "خاورمیانه",
+    "website": "https://www.arabnews.com",
+    "rss_url": "https://www.arabnews.com/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 243,
+    "name": "Asr-e Iran",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.asriran.com",
+    "rss_url": "https://www.asriran.com/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 244,
+    "name": "Asre Khodro - Auto Era",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.asrekhodro.com",
+    "rss_url": "https://www.asrekhodro.com/fa/rss/allnews",
+    "type": "مالی"
+  },
+  {
+    "row": 245,
+    "name": "AsrPress",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://asrpress.ir",
+    "rss_url": "https://asrpress.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 246,
+    "name": "Bianet",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://bianet.org",
+    "rss_url": "https://bianet.org/feeds/bianet.rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 247,
+    "name": "BirGün",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.birgun.net",
+    "rss_url": "https://www.birgun.net/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 248,
+    "name": "Bistoyek",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://bistoyek.com",
+    "rss_url": "https://bistoyek.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 249,
+    "name": "Boursan - Stock Market News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.boursan.com",
+    "rss_url": "https://www.boursan.com/feed",
+    "type": "مالی"
+  },
+  {
+    "row": 250,
+    "name": "Bourse News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.boursenews.ir",
+    "rss_url": "https://www.boursenews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 251,
+    "name": "CarPress - Car Press",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.carpress.ir",
+    "rss_url": "https://www.carpress.ir/blog?format=feed&type=rss",
+    "type": "مالی"
+  },
+  {
+    "row": 252,
+    "name": "Cumhuriyet",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.cumhuriyet.com.tr",
+    "rss_url": "https://www.cumhuriyet.com.tr/rss/son_dakika.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 253,
+    "name": "Daily Star Lebanon",
+    "country": "Lebanon",
+    "region": "خاورمیانه",
+    "website": "https://www.dailystar.com.lb",
+    "rss_url": "https://www.dailystar.com.lb/RSS.aspx",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 254,
+    "name": "Defapress",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.defapress.ir",
+    "rss_url": "https://www.defapress.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 255,
+    "name": "Didar News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.didarnews.ir",
+    "rss_url": "https://www.didarnews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 256,
+    "name": "Didban Iran",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.didban.ir",
+    "rss_url": "https://www.didban.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 257,
+    "name": "Digiato",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://digiato.com",
+    "rss_url": "https://digiato.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 258,
+    "name": "Donya-e-Eqtesad - World of Economy",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://donya-e-eqtesad.com",
+    "rss_url": "https://donya-e-eqtesad.com/fa/rss/allnews",
+    "type": "مالی"
+  },
+  {
+    "row": 259,
+    "name": "ECC News - Economic Circuit",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.ecc.news",
+    "rss_url": "https://www.ecc.news/rss/allnews",
+    "type": "مالی"
+  },
+  {
+    "row": 260,
+    "name": "EcoIran - Iran Economy TV",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://ecoiran.com",
+    "rss_url": "https://ecoiran.com/feeds/",
+    "type": "مالی"
+  },
+  {
+    "row": 261,
+    "name": "EcoNews - Iran Economic News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://econews.ir",
+    "rss_url": "https://econews.ir/fa/rss/allnews",
+    "type": "مالی"
+  },
+  {
+    "row": 262,
+    "name": "Economy Network",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://economynetwork.ir",
+    "rss_url": "https://economynetwork.ir/feed",
+    "type": "مالی"
+  },
+  {
+    "row": 263,
+    "name": "Eghtesad Online",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.eghtesadonline.com",
+    "rss_url": "https://www.eghtesadonline.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 264,
+    "name": "Energy Press",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://energypress.ir",
+    "rss_url": "https://energypress.ir/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 265,
+    "name": "Entekhab",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.entekhab.ir",
+    "rss_url": "https://www.entekhab.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 266,
+    "name": "Etemaad",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://etemadnewspaper.ir",
+    "rss_url": "https://etemadnewspaper.ir/fa/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 267,
+    "name": "Fararu",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.fararu.com",
+    "rss_url": "https://www.fararu.com/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 268,
+    "name": "Fardaye Eghtesad (Future Economy)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.fardayeeghtesad.com",
+    "rss_url": "https://www.fardayeeghtesad.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 269,
+    "name": "Fars News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://farsnews.ir",
+    "rss_url": "N/A - No public RSS endpoint found (API-based site)",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 270,
+    "name": "Financial Tribune",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://financialtribune.com",
+    "rss_url": "https://financialtribune.com/national.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 271,
+    "name": "Footballi",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://footballi.net",
+    "rss_url": "https://footballi.net/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 272,
+    "name": "Fozhan News (Cinema News Agency)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.fozhannews.ir",
+    "rss_url": "https://www.fozhannews.ir/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 273,
+    "name": "Gadget News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://gadgetnews.net",
+    "rss_url": "https://gadgetnews.net/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 274,
+    "name": "Gazete Duvar",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.gazeteduvar.com.tr",
+    "rss_url": "https://www.gazeteduvar.com.tr/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 275,
+    "name": "Gulf Daily News",
+    "country": "Bahrain",
+    "region": "خاورمیانه",
+    "website": "https://www.gdnonline.com",
+    "rss_url": "https://www.gdnonline.com/Feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 276,
+    "name": "Gulf News",
+    "country": "UAE",
+    "region": "خاورمیانه",
+    "website": "https://gulfnews.com",
+    "rss_url": "https://gulfnews.com/rss",
+    "type": "روزنامه"
+  },
+  {
+    "row": 277,
+    "name": "Gulf Times",
+    "country": "Qatar",
+    "region": "خاورمیانه",
+    "website": "https://www.gulf-times.com",
+    "rss_url": "https://www.gulf-times.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 278,
+    "name": "Haaretz",
+    "country": "Israel",
+    "region": "خاورمیانه",
+    "website": "https://www.haaretz.com",
+    "rss_url": "https://www.haaretz.com/cmlink/1.628765",
+    "type": "روزنامه"
+  },
+  {
+    "row": 279,
+    "name": "Hamshahri Online",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.hamshahrionline.ir",
+    "rss_url": "https://www.hamshahrionline.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 280,
+    "name": "Hawzah News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.hawzahnews.com",
+    "rss_url": "https://www.hawzahnews.com/rss/tp/1",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 281,
+    "name": "Hürriyet",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.hurriyet.com.tr",
+    "rss_url": "https://www.hurriyet.com.tr/rss/anasayfa",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 282,
+    "name": "i24NEWS",
+    "country": "Israel",
+    "region": "خاورمیانه",
+    "website": "https://www.i24news.tv",
+    "rss_url": "https://www.i24news.tv/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 283,
+    "name": "IANA - Iran Agriculture News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.iana.ir",
+    "rss_url": "https://www.iana.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 284,
+    "name": "IBENA",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.ibena.ir",
+    "rss_url": "https://www.ibena.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 285,
+    "name": "IBNA - Iran Book News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.ibna.ir",
+    "rss_url": "https://www.ibna.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 286,
+    "name": "ICANA",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.icana.ir",
+    "rss_url": "https://www.icana.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 287,
+    "name": "ILNA - Iranian Labour News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.ilna.ir",
+    "rss_url": "https://www.ilna.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 288,
+    "name": "IMNA - Isfahan News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.imna.ir",
+    "rss_url": "https://www.imna.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 289,
+    "name": "IQNA",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.iqna.ir",
+    "rss_url": "https://www.iqna.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 290,
+    "name": "Iran Daily",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://newspaper.irandaily.ir",
+    "rss_url": "https://newspaper.irandaily.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 291,
+    "name": "Iran Focus",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://iranfocus.com",
+    "rss_url": "https://iranfocus.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 292,
+    "name": "Iran Herald",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.iranherald.com",
+    "rss_url": "http://feeds.iranherald.com/rss/1b76a2b4cf7810bd",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 293,
+    "name": "Iran International",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://iranintl.com",
+    "rss_url": "https://iranintl.com/en/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 294,
+    "name": "Iran News Daily",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://irannewsdaily.com",
+    "rss_url": "https://irannewsdaily.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 295,
+    "name": "Iran Newspaper",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://irannewspaper.ir",
+    "rss_url": "https://irannewspaper.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 296,
+    "name": "Iran Press",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://iranpress.com",
+    "rss_url": "https://iranpress.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 297,
+    "name": "Iran Times",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://iran-times.com",
+    "rss_url": "https://iran-times.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 298,
+    "name": "IranDoostan",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://irandoostan.com",
+    "rss_url": "https://irandoostan.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 299,
+    "name": "Iranian Diplomacy",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.irdiplomacy.ir",
+    "rss_url": "https://www.irdiplomacy.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 300,
+    "name": "IranWire",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://iranwire.com",
+    "rss_url": "https://iranwire.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 301,
+    "name": "Iraqi News Agency (INA)",
+    "country": "Iraq",
+    "region": "خاورمیانه",
+    "website": "https://ina.iq/eng",
+    "rss_url": "https://ina.iq/eng/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 302,
+    "name": "IRIB News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.iribnews.ir",
+    "rss_url": "https://www.iribnews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 303,
+    "name": "IRNA - Islamic Republic News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.irna.ir",
+    "rss_url": "https://www.irna.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 304,
+    "name": "ISNA - Iranian Students' News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.isna.ir",
+    "rss_url": "https://www.isna.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 305,
+    "name": "IT Resan",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.itresan.com",
+    "rss_url": "https://www.itresan.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 306,
+    "name": "Jahan Sanat News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://jahansanatnews.ir",
+    "rss_url": "https://jahansanatnews.ir/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 307,
+    "name": "Jerusalem Post",
+    "country": "Israel",
+    "region": "خاورمیانه",
+    "website": "https://www.jpost.com",
+    "rss_url": "https://www.jpost.com/RSS/RssFeedsFrontPage.aspx",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 308,
+    "name": "Jomhouri Eslami",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://jomhourieslami.com",
+    "rss_url": "https://jomhourieslami.com/fa/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 309,
+    "name": "Jordan Times",
+    "country": "Jordan",
+    "region": "خاورمیانه",
+    "website": "https://www.jordantimes.com",
+    "rss_url": "https://www.jordantimes.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 310,
+    "name": "Kayhan",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://kayhan.ir",
+    "rss_url": "https://kayhan.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 311,
+    "name": "Kayhan Life",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://kayhanlife.com",
+    "rss_url": "https://kayhanlife.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 312,
+    "name": "Khabar Fori",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.khabarfori.ir",
+    "rss_url": "https://www.khabarfori.ir/fa/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 313,
+    "name": "Khabar Online",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.khabaronline.ir",
+    "rss_url": "https://www.khabaronline.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 314,
+    "name": "Khabar Varzeshi",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.khabarvarzeshi.com",
+    "rss_url": "https://www.khabarvarzeshi.com/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 315,
+    "name": "Khaleej Times",
+    "country": "UAE",
+    "region": "خاورمیانه",
+    "website": "https://www.khaleejtimes.com",
+    "rss_url": "https://www.khaleejtimes.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 316,
+    "name": "Khodrobank - Auto Bank",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.khodrobank.com",
+    "rss_url": "https://www.khodrobank.com/RSS/RSS.ashx",
+    "type": "مالی"
+  },
+  {
+    "row": 317,
+    "name": "Khorasan",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.khorasannews.com",
+    "rss_url": "https://www.khorasannews.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 318,
+    "name": "KUNA (Kuwait News Agency)",
+    "country": "Kuwait",
+    "region": "خاورمیانه",
+    "website": "https://www.kuna.net.kw",
+    "rss_url": "https://www.kuna.net.kw/RSSFeeds.aspx",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 319,
+    "name": "Kurdistan24",
+    "country": "Iraq (Kurdistan)",
+    "region": "خاورمیانه",
+    "website": "https://www.kurdistan24.net",
+    "rss_url": "https://www.kurdistan24.net/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 320,
+    "name": "KurdPress",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://kurdpress.com",
+    "rss_url": "https://kurdpress.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 321,
+    "name": "L'Orient Today",
+    "country": "Lebanon",
+    "region": "خاورمیانه",
+    "website": "https://today.lorientlejour.com",
+    "rss_url": "https://today.lorientlejour.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 322,
+    "name": "L'Orient-Le Jour",
+    "country": "Lebanon",
+    "region": "خاورمیانه",
+    "website": "https://www.lorientlejour.com",
+    "rss_url": "https://www.lorientlejour.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 323,
+    "name": "Ma'an News Agency",
+    "country": "Palestine",
+    "region": "خاورمیانه",
+    "website": "https://www.maannews.net",
+    "rss_url": "https://www.maannews.net/Feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 324,
+    "name": "MANA - Maritime News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.mana.ir",
+    "rss_url": "https://www.mana.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 325,
+    "name": "Mashregh News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.mashreghnews.ir",
+    "rss_url": "https://www.mashreghnews.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 326,
+    "name": "Mehr News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.mehrnews.com",
+    "rss_url": "https://www.mehrnews.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 327,
+    "name": "Mehr News Agency (English)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://en.mehrnews.com",
+    "rss_url": "https://en.mehrnews.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 328,
+    "name": "Meydan News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://meydannews.com",
+    "rss_url": "https://meydannews.com/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 329,
+    "name": "Mizan Online",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.mizanonline.ir",
+    "rss_url": "https://www.mizanonline.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 330,
+    "name": "Muscat Daily",
+    "country": "Oman",
+    "region": "خاورمیانه",
+    "website": "https://www.muscatdaily.com",
+    "rss_url": "https://www.muscatdaily.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 331,
+    "name": "Nabze Bourse - Stock Market Pulse",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://nabzebourse.com",
+    "rss_url": "https://nabzebourse.com/fa/rss/allnews",
+    "type": "مالی"
+  },
+  {
+    "row": 332,
+    "name": "NNA Lebanon",
+    "country": "Lebanon",
+    "region": "خاورمیانه",
+    "website": "http://nna-leb.gov.lb",
+    "rss_url": "http://nna-leb.gov.lb/en/RSS",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 333,
+    "name": "Nour News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://nournews.ir",
+    "rss_url": "https://nournews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 334,
+    "name": "Okaz",
+    "country": "Saudi Arabia",
+    "region": "خاورمیانه",
+    "website": "https://www.okaz.com.sa",
+    "rss_url": "https://www.okaz.com.sa/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 335,
+    "name": "PANA",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.pana.ir",
+    "rss_url": "https://www.pana.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 336,
+    "name": "Persian Football",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.persianfootball.com",
+    "rss_url": "https://www.persianfootball.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 337,
+    "name": "Persian Khodro",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://persiankhodro.com",
+    "rss_url": "https://persiankhodro.com/rss/tp/2",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 338,
+    "name": "Petra News Agency",
+    "country": "Jordan",
+    "region": "خاورمیانه",
+    "website": "https://petra.gov.jo",
+    "rss_url": "https://petra.gov.jo/Include/InnerPages/Rss/RssFeeds.aspx",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 339,
+    "name": "Press TV",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.presstv.ir",
+    "rss_url": "https://www.presstv.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 340,
+    "name": "Radio Farda",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.radiofarda.com",
+    "rss_url": "https://www.radiofarda.com/api/zrqiteuuir",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 341,
+    "name": "Rajanews",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.rajanews.com",
+    "rss_url": "https://www.rajanews.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 342,
+    "name": "Rokna",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.rokna.net",
+    "rss_url": "https://www.rokna.net/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 343,
+    "name": "Rudaw",
+    "country": "Iraq (Kurdistan)",
+    "region": "خاورمیانه",
+    "website": "https://www.rudaw.net",
+    "rss_url": "https://www.rudaw.net/english/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 344,
+    "name": "SABA News Agency",
+    "country": "Yemen",
+    "region": "خاورمیانه",
+    "website": "https://www.sabanew.net",
+    "rss_url": "https://www.sabanew.net/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 345,
+    "name": "Sabq",
+    "country": "Saudi Arabia",
+    "region": "خاورمیانه",
+    "website": "https://sabq.org",
+    "rss_url": "https://sabq.org/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 346,
+    "name": "Sakhtafzar",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://sakhtafzarmag.com",
+    "rss_url": "https://sakhtafzarmag.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 347,
+    "name": "Salamat News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.salamatnews.com",
+    "rss_url": "https://www.salamatnews.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 348,
+    "name": "SANA (Syrian Arab News Agency)",
+    "country": "Syria",
+    "region": "خاورمیانه",
+    "website": "https://sana.sy/en",
+    "rss_url": "https://sana.sy/en/?feed=rss2",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 349,
+    "name": "Saudi Gazette",
+    "country": "Saudi Arabia",
+    "region": "خاورمیانه",
+    "website": "https://saudigazette.com.sa",
+    "rss_url": "https://saudigazette.com.sa/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 350,
+    "name": "SENA - Capital Market News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.sena.ir",
+    "rss_url": "https://www.sena.ir/rss",
+    "type": "مالی"
+  },
+  {
+    "row": 351,
+    "name": "Sepah News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://sepahnews.ir",
+    "rss_url": "https://sepahnews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 352,
+    "name": "Shahrara News (Mashhad)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://shahraranews.ir",
+    "rss_url": "https://shahraranews.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 353,
+    "name": "SHANA",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.shana.ir",
+    "rss_url": "https://www.shana.ir/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 354,
+    "name": "Shargh Daily",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.sharghdaily.com",
+    "rss_url": "https://www.sharghdaily.com/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 355,
+    "name": "Sky News Arabia",
+    "country": "UAE",
+    "region": "خاورمیانه",
+    "website": "https://www.skynewsarabia.com",
+    "rss_url": "https://www.skynewsarabia.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 356,
+    "name": "SNN - Student News Network",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://snn.ir",
+    "rss_url": "https://snn.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 357,
+    "name": "Sözcü",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.sozcu.com.tr",
+    "rss_url": "https://www.sozcu.com.tr/feeds-haberler",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 358,
+    "name": "T24",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://t24.com.tr",
+    "rss_url": "https://t24.com.tr/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 359,
+    "name": "Tabnak",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.tabnak.ir",
+    "rss_url": "https://www.tabnak.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 360,
+    "name": "Tabnak Provinces",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://ostanha.tabnak.ir",
+    "rss_url": "https://ostanha.tabnak.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 361,
+    "name": "Tasnim News Agency",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.tasnimnews.com",
+    "rss_url": "https://www.tasnimnews.com/fa/rss/feed/0/8/0/%D9%85%D9%87%D9%85%D8%AA%D8%B1%DB%8C%D9%86-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%AA%D8%B3%D9%86%DB%8C%D9%85",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 362,
+    "name": "Tebyan",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.tebyan.net",
+    "rss_url": "https://www.tebyan.net/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 363,
+    "name": "Techfars",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.techfars.com",
+    "rss_url": "https://www.techfars.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 364,
+    "name": "Tehran Times",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.tehrantimes.com",
+    "rss_url": "https://www.tehrantimes.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 365,
+    "name": "Tejarat News",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://tejaratnews.com",
+    "rss_url": "https://tejaratnews.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 366,
+    "name": "The Iran Primer (USIP)",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://iranprimer.usip.org",
+    "rss_url": "https://iranprimer.usip.org/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 367,
+    "name": "The Times of Israel",
+    "country": "Israel",
+    "region": "خاورمیانه",
+    "website": "https://www.timesofisrael.com",
+    "rss_url": "https://www.timesofisrael.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 368,
+    "name": "Times of Oman",
+    "country": "Oman",
+    "region": "خاورمیانه",
+    "website": "https://timesofoman.com",
+    "rss_url": "https://timesofoman.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 369,
+    "name": "TINN News - Transport Industry News Network",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.tinn.ir",
+    "rss_url": "https://www.tinn.ir/feeds/",
+    "type": "مالی"
+  },
+  {
+    "row": 370,
+    "name": "Titre 20",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://titre20.ir",
+    "rss_url": "https://titre20.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 371,
+    "name": "TRT World",
+    "country": "Turkey",
+    "region": "خاورمیانه",
+    "website": "https://www.trtworld.com",
+    "rss_url": "https://www.trtworld.com/rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 372,
+    "name": "Varzesh3",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.varzesh3.com",
+    "rss_url": "https://www.varzesh3.com/rss/all",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 373,
+    "name": "Vokala Press",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://vokalapress.ir",
+    "rss_url": "https://vokalapress.ir/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 374,
+    "name": "YJC - Young Journalists Club",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.yjc.ir",
+    "rss_url": "https://www.yjc.ir/fa/rss/allnews",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 375,
+    "name": "Zoomit",
+    "country": "Iran",
+    "region": "خاورمیانه",
+    "website": "https://www.zoomit.ir",
+    "rss_url": "https://www.zoomit.ir/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 376,
+    "name": "24.kg",
+    "country": "Kyrgyzstan",
+    "region": "آسیای مرکزی",
+    "website": "https://24.kg/english/",
+    "rss_url": "https://24.kg/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 377,
+    "name": "Akipress",
+    "country": "Kyrgyzstan",
+    "region": "آسیای مرکزی",
+    "website": "https://akipress.com/",
+    "rss_url": "https://akipress.com/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 378,
+    "name": "Asia-Plus",
+    "country": "Tajikistan",
+    "region": "آسیای مرکزی",
+    "website": "https://asiaplustj.info/en",
+    "rss_url": "https://asiaplustj.info/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 379,
+    "name": "Kabar (English)",
+    "country": "Kyrgyzstan",
+    "region": "آسیای مرکزی",
+    "website": "https://en.kabar.kg/",
+    "rss_url": "https://en.kabar.kg/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 380,
+    "name": "Kazinform",
+    "country": "Kazakhstan",
+    "region": "آسیای مرکزی",
+    "website": "https://qazinform.com/en/",
+    "rss_url": "https://qazinform.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 381,
+    "name": "Khovar",
+    "country": "Tajikistan",
+    "region": "آسیای مرکزی",
+    "website": "https://khovar.tj/en/",
+    "rss_url": "https://khovar.tj/en/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 382,
+    "name": "Kun.uz",
+    "country": "Uzbekistan",
+    "region": "آسیای مرکزی",
+    "website": "https://kun.uz/en",
+    "rss_url": "https://kun.uz/news/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 383,
+    "name": "The Astana Times",
+    "country": "Kazakhstan",
+    "region": "آسیای مرکزی",
+    "website": "https://astanatimes.com/",
+    "rss_url": "https://astanatimes.com/feed/atom/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 384,
+    "name": "UzA (Uzbekistan National News Agency)",
+    "country": "Uzbekistan",
+    "region": "آسیای مرکزی",
+    "website": "https://uza.uz/en",
+    "rss_url": "https://uza.uz/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 385,
+    "name": "Agenda.ge",
+    "country": "Georgia",
+    "region": "قفقاز",
+    "website": "https://agenda.ge/en",
+    "rss_url": "https://agenda.ge/en/news.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 386,
+    "name": "Armenpress",
+    "country": "Armenia",
+    "region": "قفقاز",
+    "website": "https://armenpress.am/en",
+    "rss_url": "https://armenpress.am/en/rss/news",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 387,
+    "name": "AzerTag",
+    "country": "Azerbaijan",
+    "region": "قفقاز",
+    "website": "https://azertag.az/en",
+    "rss_url": "https://azertag.az/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 388,
+    "name": "Civil.ge",
+    "country": "Georgia",
+    "region": "قفقاز",
+    "website": "https://civil.ge/",
+    "rss_url": "https://civil.ge/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 389,
+    "name": "InterPressNews",
+    "country": "Georgia",
+    "region": "قفقاز",
+    "website": "https://www.interpressnews.ge/en/",
+    "rss_url": "https://www.interpressnews.ge/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 390,
+    "name": "Panorama.am",
+    "country": "Armenia",
+    "region": "قفقاز",
+    "website": "https://www.panorama.am/en/",
+    "rss_url": "https://www.panorama.am/en/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 391,
+    "name": "Report.az",
+    "country": "Azerbaijan",
+    "region": "قفقاز",
+    "website": "https://report.az/en/",
+    "rss_url": "https://report.az/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 392,
+    "name": "Trend News Agency",
+    "country": "Azerbaijan",
+    "region": "قفقاز",
+    "website": "https://www.trend.az/",
+    "rss_url": "https://www.trend.az/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 393,
+    "name": "Amar Ujala",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://www.amarujala.com",
+    "rss_url": "https://www.amarujala.com/rss/breaking-news.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 394,
+    "name": "BSS (Bangladesh Sangbad Sangstha)",
+    "country": "Bangladesh",
+    "region": "آسیای جنوبی",
+    "website": "https://www.bssnews.net",
+    "rss_url": "https://www.bssnews.net/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 395,
+    "name": "Daily Mirror Sri Lanka",
+    "country": "Sri Lanka",
+    "region": "آسیای جنوبی",
+    "website": "https://www.dailymirror.lk",
+    "rss_url": "https://www.dailymirror.lk/RSS_Feed/56",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 396,
+    "name": "Daily News Sri Lanka",
+    "country": "Sri Lanka",
+    "region": "آسیای جنوبی",
+    "website": "https://www.dailynews.lk",
+    "rss_url": "https://www.dailynews.lk/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 397,
+    "name": "Dainik Jagran",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://www.jagran.com",
+    "rss_url": "https://www.jagran.com/rss/news-national.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 398,
+    "name": "Dawn",
+    "country": "Pakistan",
+    "region": "آسیای جنوبی",
+    "website": "https://www.dawn.com",
+    "rss_url": "https://www.dawn.com/feeds/home",
+    "type": "روزنامه"
+  },
+  {
+    "row": 399,
+    "name": "Hindustan Times",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://www.hindustantimes.com",
+    "rss_url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 400,
+    "name": "Khaama Press",
+    "country": "Afghanistan",
+    "region": "آسیای جنوبی",
+    "website": "https://www.khaama.com",
+    "rss_url": "https://www.khaama.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 401,
+    "name": "Kuensel",
+    "country": "Bhutan",
+    "region": "آسیای جنوبی",
+    "website": "https://kuenselonline.com",
+    "rss_url": "https://kuenselonline.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 402,
+    "name": "Mihaaru News",
+    "country": "Maldives",
+    "region": "آسیای جنوبی",
+    "website": "https://mihaaru.com",
+    "rss_url": "https://mihaaru.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 403,
+    "name": "Navbharat Times",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://navbharattimes.indiatimes.com",
+    "rss_url": "https://navbharattimes.indiatimes.com/rssfeedstopstories.cms",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 404,
+    "name": "NDTV",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://www.ndtv.com",
+    "rss_url": "https://feeds.ndtv.com/all-top-stories-news.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 405,
+    "name": "Pajhwok Afghan News",
+    "country": "Afghanistan",
+    "region": "آسیای جنوبی",
+    "website": "https://pajhwok.com",
+    "rss_url": "https://pajhwok.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 406,
+    "name": "Press Trust of India (PTI)",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://www.ptinews.com",
+    "rss_url": "https://www.ptinews.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 407,
+    "name": "Prothom Alo (English)",
+    "country": "Bangladesh",
+    "region": "آسیای جنوبی",
+    "website": "https://en.prothomalo.com",
+    "rss_url": "https://en.prothomalo.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 408,
+    "name": "Republica (myRepublica)",
+    "country": "Nepal",
+    "region": "آسیای جنوبی",
+    "website": "https://myrepublica.nagariknetwork.com",
+    "rss_url": "https://myrepublica.nagariknetwork.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 409,
+    "name": "RSS Nepal (Rastriya Samachar Samiti)",
+    "country": "Nepal",
+    "region": "آسیای جنوبی",
+    "website": "https://www.rssnepal.org.np",
+    "rss_url": "https://www.rssnepal.org.np/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 410,
+    "name": "The Daily Star Bangladesh",
+    "country": "Bangladesh",
+    "region": "آسیای جنوبی",
+    "website": "https://www.thedailystar.net",
+    "rss_url": "https://www.thedailystar.net/frontpage/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 411,
+    "name": "The Hindu",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://www.thehindu.com",
+    "rss_url": "https://www.thehindu.com/feeder/default.rss",
+    "type": "روزنامه"
+  },
+  {
+    "row": 412,
+    "name": "The Kathmandu Post",
+    "country": "Nepal",
+    "region": "آسیای جنوبی",
+    "website": "https://kathmandupost.com",
+    "rss_url": "https://kathmandupost.com/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 413,
+    "name": "The Times of India",
+    "country": "India",
+    "region": "آسیای جنوبی",
+    "website": "https://timesofindia.indiatimes.com",
+    "rss_url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    "type": "روزنامه"
+  },
+  {
+    "row": 414,
+    "name": "TOLOnews",
+    "country": "Afghanistan",
+    "region": "آسیای جنوبی",
+    "website": "https://tolonews.com",
+    "rss_url": "https://tolonews.com/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 415,
+    "name": "Asahi Shimbun",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.asahi.com",
+    "rss_url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 416,
+    "name": "Caixin",
+    "country": "China",
+    "region": "آسیای شرقی",
+    "website": "https://www.caixin.com",
+    "rss_url": "https://www.caixin.com/feed/",
+    "type": "مالی"
+  },
+  {
+    "row": 417,
+    "name": "Chosun Ilbo",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.chosun.com",
+    "rss_url": "https://www.chosun.com/arc/outboundfeeds/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 418,
+    "name": "Dong-A Ilbo",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.donga.com",
+    "rss_url": "https://rss.donga.com/total.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 419,
+    "name": "Focus Taiwan (CNA)",
+    "country": "Taiwan",
+    "region": "آسیای شرقی",
+    "website": "https://focustaiwan.tw",
+    "rss_url": "https://focustaiwan.tw/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 420,
+    "name": "Hankook Ilbo",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.hankookilbo.com",
+    "rss_url": "https://www.hankookilbo.com/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 421,
+    "name": "Hankyoreh",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.hani.co.kr",
+    "rss_url": "https://www.hani.co.kr/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 422,
+    "name": "HK01",
+    "country": "Hong Kong",
+    "region": "آسیای شرقی",
+    "website": "https://www.hk01.com",
+    "rss_url": "https://www.hk01.com/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 423,
+    "name": "Japan Times",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.japantimes.co.jp",
+    "rss_url": "https://www.japantimes.co.jp/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 424,
+    "name": "Jiji Press (English)",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.nippon.com",
+    "rss_url": "https://www.nippon.com/en/rss/feed_h.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 425,
+    "name": "JoongAng Ilbo",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.joongang.co.kr",
+    "rss_url": "https://rss.joins.com/joins_news_list.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 426,
+    "name": "Kyodo News",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://english.kyodonews.net",
+    "rss_url": "https://english.kyodonews.net/rss/all.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 427,
+    "name": "Kyunghyang Shinmun",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.khan.co.kr",
+    "rss_url": "https://www.khan.co.kr/rss/rssdata/total_news.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 428,
+    "name": "Ming Pao",
+    "country": "Hong Kong",
+    "region": "آسیای شرقی",
+    "website": "https://www.mingpao.com",
+    "rss_url": "https://news.mingpao.com/rss/ins/s00001.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 429,
+    "name": "Montsame News Agency",
+    "country": "Mongolia",
+    "region": "آسیای شرقی",
+    "website": "https://montsame.mn/en",
+    "rss_url": "https://montsame.mn/en/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 430,
+    "name": "NHK World",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www3.nhk.or.jp/nhkworld",
+    "rss_url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 431,
+    "name": "Nikkei",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.nikkei.com",
+    "rss_url": "https://www.nikkei.com/rss/",
+    "type": "مالی"
+  },
+  {
+    "row": 432,
+    "name": "Oriental Daily (HK)",
+    "country": "Hong Kong",
+    "region": "آسیای شرقی",
+    "website": "https://orientaldaily.on.cc",
+    "rss_url": "https://orientaldaily.on.cc/rss/news.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 433,
+    "name": "People's Daily",
+    "country": "China",
+    "region": "آسیای شرقی",
+    "website": "http://www.people.com.cn",
+    "rss_url": "http://www.people.com.cn/rss/politics.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 434,
+    "name": "Sankei Shimbun",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.sankei.com",
+    "rss_url": "https://www.sankei.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 435,
+    "name": "Seoul Shinmun",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://www.seoul.co.kr",
+    "rss_url": "https://www.seoul.co.kr/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 436,
+    "name": "South China Morning Post",
+    "country": "Hong Kong",
+    "region": "آسیای شرقی",
+    "website": "https://www.scmp.com",
+    "rss_url": "https://www.scmp.com/rss/91/feed",
+    "type": "روزنامه"
+  },
+  {
+    "row": 437,
+    "name": "Taipei Times",
+    "country": "Taiwan",
+    "region": "آسیای شرقی",
+    "website": "https://www.taipeitimes.com",
+    "rss_url": "https://www.taipeitimes.com/xml/index.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 438,
+    "name": "The Mainichi",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://mainichi.jp/english",
+    "rss_url": "https://mainichi.jp/rss/etc/english_latest.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 439,
+    "name": "The Standard HK",
+    "country": "Hong Kong",
+    "region": "آسیای شرقی",
+    "website": "https://www.thestandard.com.hk",
+    "rss_url": "https://www.thestandard.com.hk/rss/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 440,
+    "name": "The UB Post",
+    "country": "Mongolia",
+    "region": "آسیای شرقی",
+    "website": "https://www.theubpost.mn",
+    "rss_url": "https://www.theubpost.mn/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 441,
+    "name": "Tokyo Shimbun",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.tokyo-np.co.jp",
+    "rss_url": "https://www.tokyo-np.co.jp/feed",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 442,
+    "name": "Xinhua",
+    "country": "China",
+    "region": "آسیای شرقی",
+    "website": "https://www.xinhuanet.com",
+    "rss_url": "https://rsshub.app/xinhuanet/english",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 443,
+    "name": "Yomiuri Shimbun",
+    "country": "Japan",
+    "region": "آسیای شرقی",
+    "website": "https://www.yomiuri.co.jp",
+    "rss_url": "https://www.yomiuri.co.jp/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 444,
+    "name": "Yonhap News Agency",
+    "country": "South Korea",
+    "region": "آسیای شرقی",
+    "website": "https://en.yna.co.kr",
+    "rss_url": "https://en.yna.co.kr/RSS/news.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 445,
+    "name": "Agence Kampuchea Presse (AKP)",
+    "country": "Cambodia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.akp.gov.kh",
+    "rss_url": "https://www.akp.gov.kh/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 446,
+    "name": "Antara News (English)",
+    "country": "Indonesia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://en.antaranews.com",
+    "rss_url": "https://en.antaranews.com/rss/news.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 447,
+    "name": "Bangkok Post",
+    "country": "Thailand",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.bangkokpost.com",
+    "rss_url": "https://www.bangkokpost.com/rss/data/topstories.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 448,
+    "name": "Bernama",
+    "country": "Malaysia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.bernama.com",
+    "rss_url": "https://www.bernama.com/en/rss/news.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 449,
+    "name": "Borneo Bulletin",
+    "country": "Brunei",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://borneobulletin.com.bn",
+    "rss_url": "https://borneobulletin.com.bn/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 450,
+    "name": "Channel News Asia (CNA)",
+    "country": "Singapore",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.channelnewsasia.com",
+    "rss_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 451,
+    "name": "Khaosod English",
+    "country": "Thailand",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.khaosodenglish.com",
+    "rss_url": "https://www.khaosodenglish.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 452,
+    "name": "Khmer Times",
+    "country": "Cambodia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.khmertimeskh.com",
+    "rss_url": "https://www.khmertimeskh.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 453,
+    "name": "Lianhe Zaobao",
+    "country": "Singapore",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.zaobao.com.sg",
+    "rss_url": "https://www.zaobao.com.sg/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 454,
+    "name": "Malay Mail",
+    "country": "Malaysia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.malaymail.com",
+    "rss_url": "https://www.malaymail.com/rss/malaysia",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 455,
+    "name": "Myanmar Times",
+    "country": "Myanmar",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.mmtimes.com",
+    "rss_url": "https://www.mmtimes.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 456,
+    "name": "Philippine Daily Inquirer",
+    "country": "Philippines",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.inquirer.net",
+    "rss_url": "https://www.inquirer.net/fullfeed",
+    "type": "روزنامه"
+  },
+  {
+    "row": 457,
+    "name": "Philippine News Agency (PNA)",
+    "country": "Philippines",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.pna.gov.ph",
+    "rss_url": "https://www.pna.gov.ph/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 458,
+    "name": "Philstar.com",
+    "country": "Philippines",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.philstar.com",
+    "rss_url": "https://www.philstar.com/rss/headlines",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 459,
+    "name": "Phnom Penh Post",
+    "country": "Cambodia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.phnompenhpost.com",
+    "rss_url": "https://www.phnompenhpost.com/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 460,
+    "name": "Rappler",
+    "country": "Philippines",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.rappler.com",
+    "rss_url": "https://www.rappler.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 461,
+    "name": "Straits Times",
+    "country": "Singapore",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.straitstimes.com",
+    "rss_url": "https://www.straitstimes.com/news/world/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 462,
+    "name": "Tatoli (Timor-Leste News Agency)",
+    "country": "Timor-Leste",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.tatoli.tl",
+    "rss_url": "https://www.tatoli.tl/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 463,
+    "name": "The Irrawaddy",
+    "country": "Myanmar",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.irrawaddy.com",
+    "rss_url": "https://www.irrawaddy.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 464,
+    "name": "The Jakarta Post",
+    "country": "Indonesia",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.thejakartapost.com",
+    "rss_url": "https://www.thejakartapost.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 465,
+    "name": "Tuoi Tre News (English)",
+    "country": "Vietnam",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://tuoitrenews.vn",
+    "rss_url": "https://tuoitrenews.vn/rss/news.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 466,
+    "name": "Vientiane Times",
+    "country": "Laos",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://www.vientianetimes.org.la",
+    "rss_url": "https://www.vientianetimes.org.la/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 467,
+    "name": "Vietnam News Agency",
+    "country": "Vietnam",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://en.vietnamplus.vn",
+    "rss_url": "https://en.vietnamplus.vn/rss/news.rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 468,
+    "name": "VnExpress International",
+    "country": "Vietnam",
+    "region": "آسیای جنوب شرقی",
+    "website": "https://e.vnexpress.net",
+    "rss_url": "https://e.vnexpress.net/rss/news.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 469,
+    "name": "ABC News Australia",
+    "country": "Australia",
+    "region": "اقیانوسیه",
+    "website": "https://www.abc.net.au",
+    "rss_url": "https://www.abc.net.au/news/feed/2942460/rss.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 470,
+    "name": "Fiji Sun",
+    "country": "Fiji",
+    "region": "اقیانوسیه",
+    "website": "https://fijisun.com.fj/",
+    "rss_url": "https://fijisun.com.fj/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 471,
+    "name": "Fiji Times",
+    "country": "Fiji",
+    "region": "اقیانوسیه",
+    "website": "https://www.fijitimes.com.fj",
+    "rss_url": "https://www.fijitimes.com.fj/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 472,
+    "name": "Inter Press Service (IPS)",
+    "country": "International",
+    "region": "اقیانوسیه",
+    "website": "https://www.ipsnews.net",
+    "rss_url": "https://www.ipsnews.net/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 473,
+    "name": "Islands Business",
+    "country": "Fiji (Pacific Islands)",
+    "region": "اقیانوسیه",
+    "website": "https://www.islandsbusiness.com/",
+    "rss_url": "https://www.islandsbusiness.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 474,
+    "name": "New Zealand Herald",
+    "country": "New Zealand",
+    "region": "اقیانوسیه",
+    "website": "https://www.nzherald.co.nz",
+    "rss_url": "https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 475,
+    "name": "Pacific Islands News Association (PINA)",
+    "country": "Fiji",
+    "region": "اقیانوسیه",
+    "website": "https://pina.com.fj",
+    "rss_url": "https://pina.com.fj/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 476,
+    "name": "Post-Courier PNG",
+    "country": "Papua New Guinea",
+    "region": "اقیانوسیه",
+    "website": "https://www.postcourier.com.pg/",
+    "rss_url": "https://www.postcourier.com.pg/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 477,
+    "name": "RNZ Pacific",
+    "country": "New Zealand",
+    "region": "اقیانوسیه",
+    "website": "https://www.rnz.co.nz/international",
+    "rss_url": "https://www.rnz.co.nz/rss/international.xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 478,
+    "name": "Samoa Observer",
+    "country": "Samoa",
+    "region": "اقیانوسیه",
+    "website": "https://www.samoaobserver.ws",
+    "rss_url": "https://www.samoaobserver.ws/feed",
+    "type": "روزنامه"
+  },
+  {
+    "row": 479,
+    "name": "SBS News",
+    "country": "Australia",
+    "region": "اقیانوسیه",
+    "website": "https://www.sbs.com.au/news",
+    "rss_url": "https://www.sbs.com.au/news/feed",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 480,
+    "name": "Solomon Times",
+    "country": "Solomon Islands",
+    "region": "اقیانوسیه",
+    "website": "http://www.solomontimes.com/",
+    "rss_url": "http://www.solomontimes.com/rss/latest-news.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 481,
+    "name": "Stuff.co.nz",
+    "country": "New Zealand",
+    "region": "اقیانوسیه",
+    "website": "https://www.stuff.co.nz",
+    "rss_url": "https://www.stuff.co.nz/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 482,
+    "name": "Sydney Morning Herald",
+    "country": "Australia",
+    "region": "اقیانوسیه",
+    "website": "https://www.smh.com.au",
+    "rss_url": "https://www.smh.com.au/rss/feed.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 483,
+    "name": "The Australian",
+    "country": "Australia",
+    "region": "اقیانوسیه",
+    "website": "https://www.theaustralian.com.au",
+    "rss_url": "https://www.theaustralian.com.au/feed",
+    "type": "روزنامه"
+  },
+  {
+    "row": 484,
+    "name": "The National PNG",
+    "country": "Papua New Guinea",
+    "region": "اقیانوسیه",
+    "website": "https://www.thenational.com.pg/",
+    "rss_url": "https://www.thenational.com.pg/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 485,
+    "name": "Vanuatu Daily Post",
+    "country": "Vanuatu",
+    "region": "اقیانوسیه",
+    "website": "https://www.dailypost.vu/",
+    "rss_url": "https://www.dailypost.vu/search/?f=rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 486,
+    "name": "Asia Pacific Report",
+    "country": "Pacific",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://asiapacificreport.nz",
+    "rss_url": "https://asiapacificreport.nz/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 487,
+    "name": "Fiji One News",
+    "country": "Fiji",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://fijionenews.com.fj",
+    "rss_url": "https://fijionenews.com.fj/rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 488,
+    "name": "Guam Daily Post",
+    "country": "Guam",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://www.postguam.com",
+    "rss_url": "https://www.postguam.com/search/?f=rss&t=article&l=50",
+    "type": "روزنامه"
+  },
+  {
+    "row": 489,
+    "name": "Island Times Palau",
+    "country": "Palau",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://islandtimes.org",
+    "rss_url": "https://islandtimes.org/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 490,
+    "name": "Kanaka Maoli News",
+    "country": "Pacific",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://www.civilbeat.org",
+    "rss_url": "https://www.civilbeat.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 491,
+    "name": "Marshall Islands Journal",
+    "country": "Marshall Islands",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://marshallislandsjournal.com",
+    "rss_url": "https://marshallislandsjournal.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 492,
+    "name": "Matangi Tonga",
+    "country": "Tonga",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://matangitonga.to",
+    "rss_url": "https://matangitonga.to/rss.xml",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 493,
+    "name": "Nouvelle-Caledonie la 1ere",
+    "country": "New Caledonia",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://la1ere.francetvinfo.fr/nouvellecaledonie",
+    "rss_url": "https://la1ere.francetvinfo.fr/nouvellecaledonie/rss",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 494,
+    "name": "One PNG News",
+    "country": "PNG",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://www.onepng.com",
+    "rss_url": "https://www.onepng.com/feeds/posts/default?alt=rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 495,
+    "name": "Pacific Islands Report",
+    "country": "Pacific",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://pireport.org",
+    "rss_url": "https://pireport.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 496,
+    "name": "Samoa Global News",
+    "country": "Samoa",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://samoaglobalnews.com",
+    "rss_url": "https://samoaglobalnews.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 497,
+    "name": "Solomon Islands Broadcasting",
+    "country": "Solomon Islands",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://www.sibconline.com.sb",
+    "rss_url": "https://www.sibconline.com.sb/feed/",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 498,
+    "name": "Tahiti Infos",
+    "country": "French Polynesia",
+    "region": "جزایر اقیانوس آرام",
+    "website": "https://www.tahiti-infos.com",
+    "rss_url": "https://www.tahiti-infos.com/xml/syndication.rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 499,
+    "name": "24h au Benin",
+    "country": "Benin",
+    "region": "آفریقا",
+    "website": "https://www.24haubenin.info",
+    "rss_url": "https://www.24haubenin.info/?format=feed&type=rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 500,
+    "name": "7sur7.cd",
+    "country": "DRC",
+    "region": "آفریقا",
+    "website": "https://7sur7.cd",
+    "rss_url": "https://7sur7.cd/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 501,
+    "name": "Actualite.cd",
+    "country": "DRC",
+    "region": "آفریقا",
+    "website": "https://actualite.cd",
+    "rss_url": "https://actualite.cd/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 502,
+    "name": "ActuNiger",
+    "country": "Niger",
+    "region": "آفریقا",
+    "website": "https://www.actuniger.com",
+    "rss_url": "https://www.actuniger.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 503,
+    "name": "Adiac-Congo",
+    "country": "Congo-Brazzaville",
+    "region": "آفریقا",
+    "website": "https://www.adiac-congo.com",
+    "rss_url": "https://www.adiac-congo.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 504,
+    "name": "African News Agency (ANA)",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.africanews.com",
+    "rss_url": "https://www.africanews.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 505,
+    "name": "AIB (Agence d'Information du Burkina)",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://www.aib.media",
+    "rss_url": "https://www.aib.media/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 506,
+    "name": "Al-Watwan",
+    "country": "Comoros",
+    "region": "آفریقا",
+    "website": "https://alwatwan.net",
+    "rss_url": "https://alwatwan.net/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 507,
+    "name": "AllAfrica",
+    "country": "Pan-African",
+    "region": "آفریقا",
+    "website": "https://allafrica.com/",
+    "rss_url": "https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 508,
+    "name": "Alwihda Info",
+    "country": "Chad",
+    "region": "آفریقا",
+    "website": "https://www.alwihdainfo.com",
+    "rss_url": "https://www.alwihdainfo.com/xml/syndication.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 509,
+    "name": "ANGOP",
+    "country": "Angola",
+    "region": "آفریقا",
+    "website": "https://www.angop.ao",
+    "rss_url": "https://www.angop.ao/en/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 510,
+    "name": "Bamada.net",
+    "country": "Mali",
+    "region": "آفریقا",
+    "website": "https://bamada.net",
+    "rss_url": "https://bamada.net/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 511,
+    "name": "Burkina24",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://burkina24.com",
+    "rss_url": "https://burkina24.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 512,
+    "name": "BurkinaInfo",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://burkinainfo.com",
+    "rss_url": "https://burkinainfo.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 513,
+    "name": "Business Daily Africa",
+    "country": "Kenya",
+    "region": "آفریقا",
+    "website": "https://www.businessdailyafrica.com/",
+    "rss_url": "https://www.businessdailyafrica.com/service/rss/bd/1939136/feed.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 514,
+    "name": "Cameroon-Info.Net",
+    "country": "Cameroon",
+    "region": "آفریقا",
+    "website": "https://www.cameroon-info.net",
+    "rss_url": "https://www.cameroon-info.net/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 515,
+    "name": "Capital FM Kenya",
+    "country": "Kenya",
+    "region": "آفریقا",
+    "website": "https://www.capitalfm.co.ke/news/",
+    "rss_url": "https://www.capitalfm.co.ke/news/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 516,
+    "name": "Club of Mozambique",
+    "country": "Mozambique",
+    "region": "آفریقا",
+    "website": "https://clubofmozambique.com",
+    "rss_url": "https://clubofmozambique.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 517,
+    "name": "Daily Maverick",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.dailymaverick.co.za",
+    "rss_url": "https://www.dailymaverick.co.za/article/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 518,
+    "name": "Daily Monitor Uganda",
+    "country": "Uganda",
+    "region": "آفریقا",
+    "website": "https://www.monitor.co.ug/",
+    "rss_url": "https://www.monitor.co.ug/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 519,
+    "name": "Daily Nation",
+    "country": "Kenya",
+    "region": "آفریقا",
+    "website": "https://nation.africa",
+    "rss_url": "https://nation.africa/kenya/news/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 520,
+    "name": "Daily Nation Zambia",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://www.dailynationzambia.com",
+    "rss_url": "https://www.dailynationzambia.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 521,
+    "name": "Daily Trust Nigeria",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://dailytrust.com/",
+    "rss_url": "https://dailytrust.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 522,
+    "name": "Ecofin Agency",
+    "country": "Pan-African (Togo-based)",
+    "region": "آفریقا",
+    "website": "https://www.agenceecofin.com/",
+    "rss_url": "https://www.agenceecofin.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 523,
+    "name": "Ennahar",
+    "country": "Algeria",
+    "region": "آفریقا",
+    "website": "https://www.ennaharonline.com",
+    "rss_url": "https://www.ennaharonline.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 524,
+    "name": "Eye Radio",
+    "country": "South Sudan",
+    "region": "آفریقا",
+    "website": "https://www.eyeradio.org",
+    "rss_url": "https://www.eyeradio.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 525,
+    "name": "FrontPage Africa",
+    "country": "Liberia",
+    "region": "آفریقا",
+    "website": "https://frontpageafricaonline.com",
+    "rss_url": "https://frontpageafricaonline.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 526,
+    "name": "Gabon Review",
+    "country": "Gabon",
+    "region": "آفریقا",
+    "website": "https://www.gabonreview.com",
+    "rss_url": "https://www.gabonreview.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 527,
+    "name": "Garowe Online",
+    "country": "Somalia",
+    "region": "آفریقا",
+    "website": "https://www.garoweonline.com",
+    "rss_url": "https://www.garoweonline.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 528,
+    "name": "Guinee7",
+    "country": "Guinea",
+    "region": "آفریقا",
+    "website": "https://www.guinee7.com",
+    "rss_url": "https://www.guinee7.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 529,
+    "name": "Guinéenews",
+    "country": "Guinea",
+    "region": "آفریقا",
+    "website": "https://guineenews.org",
+    "rss_url": "https://guineenews.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 530,
+    "name": "HabarizaComores",
+    "country": "Comoros",
+    "region": "آفریقا",
+    "website": "https://www.habarizacomores.com",
+    "rss_url": "https://www.habarizacomores.com/feeds/posts/default?alt=rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 531,
+    "name": "Hespress",
+    "country": "Morocco",
+    "region": "آفریقا",
+    "website": "https://www.hespress.com/",
+    "rss_url": "https://www.hespress.com/feed/index.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 532,
+    "name": "How We Made It In Africa",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.howwemadeitinafrica.com/",
+    "rss_url": "https://www.howwemadeitinafrica.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 533,
+    "name": "IOL News South Africa",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.iol.co.za/",
+    "rss_url": "http://rss.iol.io/iol/news",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 534,
+    "name": "Iwacu Burundi",
+    "country": "Burundi",
+    "region": "آفریقا",
+    "website": "https://www.iwacu-burundi.org",
+    "rss_url": "https://www.iwacu-burundi.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 535,
+    "name": "Jeune Afrique",
+    "country": "Pan-African (France-based)",
+    "region": "آفریقا",
+    "website": "https://www.jeuneafrique.com/",
+    "rss_url": "https://www.jeuneafrique.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 536,
+    "name": "Journal du Cameroun",
+    "country": "Cameroon",
+    "region": "آفریقا",
+    "website": "https://www.journalducameroun.com",
+    "rss_url": "https://www.journalducameroun.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 537,
+    "name": "Journal du Mali",
+    "country": "Mali",
+    "region": "آفریقا",
+    "website": "http://www.journaldumali.com/",
+    "rss_url": "http://www.journaldumali.com/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 538,
+    "name": "KT Press",
+    "country": "Rwanda",
+    "region": "آفریقا",
+    "website": "https://www.ktpress.rw",
+    "rss_url": "https://www.ktpress.rw/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 539,
+    "name": "L'Express de Madagascar",
+    "country": "Madagascar",
+    "region": "آفریقا",
+    "website": "https://www.lexpressmada.com",
+    "rss_url": "https://www.lexpressmada.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 540,
+    "name": "L'Express du Faso",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://www.lexpressdufaso-bf.com",
+    "rss_url": "https://www.lexpressdufaso-bf.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 541,
+    "name": "La Nation Djibouti",
+    "country": "Djibouti",
+    "region": "آفریقا",
+    "website": "https://www.lanation.dj",
+    "rss_url": "https://www.lanation.dj/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 542,
+    "name": "La Nouvelle Tribune Benin",
+    "country": "Benin",
+    "region": "آفریقا",
+    "website": "https://lanouvelletribune.info",
+    "rss_url": "https://lanouvelletribune.info/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 543,
+    "name": "Le Mauricien",
+    "country": "Mauritius",
+    "region": "آفریقا",
+    "website": "https://www.lemauricien.com",
+    "rss_url": "https://www.lemauricien.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 544,
+    "name": "Le Pays",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://lepays.bf",
+    "rss_url": "https://lepays.bf/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 545,
+    "name": "Le Soleil Senegal",
+    "country": "Senegal",
+    "region": "آفریقا",
+    "website": "https://www.lesoleil.sn",
+    "rss_url": "https://www.lesoleil.sn/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 546,
+    "name": "LeFaso.net",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://lefaso.net",
+    "rss_url": "https://lefaso.net/spip.php?page=backend",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 547,
+    "name": "Legit.ng",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://www.legit.ng/",
+    "rss_url": "https://www.legit.ng/rss/all.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 548,
+    "name": "Leral.net Senegal",
+    "country": "Senegal",
+    "region": "آفریقا",
+    "website": "http://leral.net/",
+    "rss_url": "http://www.leral.net/xml/syndication.rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 549,
+    "name": "Lusaka Star",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://lusakastar.com",
+    "rss_url": "https://lusakastar.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 550,
+    "name": "Lusaka Times",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://www.lusakatimes.com/",
+    "rss_url": "https://www.lusakatimes.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 551,
+    "name": "Lusaka Voice",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://lusakavoice.com",
+    "rss_url": "https://lusakavoice.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 552,
+    "name": "Madagascar Tribune",
+    "country": "Madagascar",
+    "region": "آفریقا",
+    "website": "http://madagascar-tribune.com/",
+    "rss_url": "http://www.madagascar-tribune.com/spip.php?page=backend",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 553,
+    "name": "Mail & Guardian",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://mg.co.za",
+    "rss_url": "https://mg.co.za/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 554,
+    "name": "Malawi24",
+    "country": "Malawi",
+    "region": "آفریقا",
+    "website": "https://malawi24.com",
+    "rss_url": "https://malawi24.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 555,
+    "name": "Maliweb",
+    "country": "Mali",
+    "region": "آفریقا",
+    "website": "https://www.maliweb.net",
+    "rss_url": "https://www.maliweb.net/rss/latest-posts",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 556,
+    "name": "Midi Madagasikara",
+    "country": "Madagascar",
+    "region": "آفریقا",
+    "website": "https://www.midi-madagasikara.mg",
+    "rss_url": "https://www.midi-madagasikara.mg/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 557,
+    "name": "Mmegi",
+    "country": "Botswana",
+    "region": "آفریقا",
+    "website": "https://www.mmegi.bw",
+    "rss_url": "https://www.mmegi.bw/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 558,
+    "name": "Moneyweb South Africa",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.moneyweb.co.za/",
+    "rss_url": "https://www.moneyweb.co.za/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 559,
+    "name": "Nairobi Wire",
+    "country": "Kenya",
+    "region": "آفریقا",
+    "website": "https://nairobiwire.com/",
+    "rss_url": "https://nairobiwire.com/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 560,
+    "name": "News Diggers Zambia",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://diggers.news",
+    "rss_url": "https://diggers.news/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 561,
+    "name": "News24",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.news24.com",
+    "rss_url": "https://feeds.news24.com/articles/news24/TopStories/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 562,
+    "name": "NewsDay Zimbabwe",
+    "country": "Zimbabwe",
+    "region": "آفریقا",
+    "website": "https://www.newsday.co.zw",
+    "rss_url": "https://www.newsday.co.zw/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 563,
+    "name": "Nigerdiaspora",
+    "country": "Niger",
+    "region": "آفریقا",
+    "website": "https://nigerdiaspora.net",
+    "rss_url": "https://nigerdiaspora.net/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 564,
+    "name": "Nyasa Times",
+    "country": "Malawi",
+    "region": "آفریقا",
+    "website": "https://www.nyasatimes.com/",
+    "rss_url": "https://www.nyasatimes.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 565,
+    "name": "Premium Times",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://www.premiumtimesng.com",
+    "rss_url": "https://www.premiumtimesng.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 566,
+    "name": "Punch Nigeria",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://punchng.com/",
+    "rss_url": "https://punchng.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 567,
+    "name": "Radio Okapi",
+    "country": "DRC",
+    "region": "آفریقا",
+    "website": "https://www.radiookapi.net",
+    "rss_url": "http://feeds.feedburner.com/radiookapi/actu?format=xml",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 568,
+    "name": "Radio Tamazuj",
+    "country": "South Sudan",
+    "region": "آفریقا",
+    "website": "https://www.radiotamazuj.org",
+    "rss_url": "https://www.radiotamazuj.org/en/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 569,
+    "name": "RFI Afrique",
+    "country": "Pan-African (France-based)",
+    "region": "آفریقا",
+    "website": "https://www.rfi.fr/fr/afrique/",
+    "rss_url": "https://www.rfi.fr/afrique/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 570,
+    "name": "Sahara Reporters",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://saharareporters.com/",
+    "rss_url": "https://saharareporters.com/feeds/news/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 571,
+    "name": "Shabait Eritrea",
+    "country": "Eritrea",
+    "region": "آفریقا",
+    "website": "https://shabait.com",
+    "rss_url": "https://shabait.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 572,
+    "name": "Sidwaya",
+    "country": "Burkina Faso",
+    "region": "آفریقا",
+    "website": "https://www.sidwaya.info",
+    "rss_url": "https://www.sidwaya.info/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 573,
+    "name": "Sierra Leone Telegraph",
+    "country": "Sierra Leone",
+    "region": "آفریقا",
+    "website": "https://www.sierraleonetelegraph.com",
+    "rss_url": "https://www.sierraleonetelegraph.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 574,
+    "name": "Standard Media Kenya",
+    "country": "Kenya",
+    "region": "آفریقا",
+    "website": "https://www.standardmedia.co.ke/",
+    "rss_url": "https://www.standardmedia.co.ke/rss/business.php",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 575,
+    "name": "Studio Tamani",
+    "country": "Mali",
+    "region": "آفریقا",
+    "website": "https://www.studiotamani.org",
+    "rss_url": "https://www.studiotamani.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 576,
+    "name": "Tchadinfos",
+    "country": "Chad",
+    "region": "آفریقا",
+    "website": "https://tchadinfos.com",
+    "rss_url": "https://tchadinfos.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 577,
+    "name": "The Africa Report",
+    "country": "Pan-African (France-based)",
+    "region": "آفریقا",
+    "website": "https://www.theafricareport.com/",
+    "rss_url": "https://www.theafricareport.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 578,
+    "name": "The Citizen South Africa",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://citizen.co.za/",
+    "rss_url": "https://citizen.co.za/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 579,
+    "name": "The Citizen Tanzania",
+    "country": "Tanzania",
+    "region": "آفریقا",
+    "website": "https://www.thecitizen.co.tz/",
+    "rss_url": "https://www.thecitizen.co.tz/feed",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 580,
+    "name": "The East African",
+    "country": "Kenya/East Africa",
+    "region": "آفریقا",
+    "website": "https://www.theeastafrican.co.ke/",
+    "rss_url": "https://www.theeastafrican.co.ke/tea/rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 581,
+    "name": "The Herald Zimbabwe",
+    "country": "Zimbabwe",
+    "region": "آفریقا",
+    "website": "https://www.herald.co.zw",
+    "rss_url": "https://www.herald.co.zw/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 582,
+    "name": "The Namibian",
+    "country": "Namibia",
+    "region": "آفریقا",
+    "website": "https://www.namibian.com.na",
+    "rss_url": "https://www.namibian.com.na/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 583,
+    "name": "The Point Gambia",
+    "country": "Gambia",
+    "region": "آفریقا",
+    "website": "https://thepoint.gm",
+    "rss_url": "https://thepoint.gm/africa/gambia/rss.xml",
+    "type": "روزنامه"
+  },
+  {
+    "row": 584,
+    "name": "The South African",
+    "country": "South Africa",
+    "region": "آفریقا",
+    "website": "https://www.thesouthafrican.com/",
+    "rss_url": "https://www.thesouthafrican.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 585,
+    "name": "The Star Kenya",
+    "country": "Kenya",
+    "region": "آفریقا",
+    "website": "https://www.the-star.co.ke/",
+    "rss_url": "https://www.the-star.co.ke/rss/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 586,
+    "name": "This Day Nigeria",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://www.thisdaylive.com/",
+    "rss_url": "https://www.thisdaylive.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 587,
+    "name": "Times of Zambia",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://www.times.co.zm",
+    "rss_url": "https://www.times.co.zm/?feed=rss2",
+    "type": "روزنامه"
+  },
+  {
+    "row": 588,
+    "name": "TogoFirst",
+    "country": "Togo",
+    "region": "آفریقا",
+    "website": "https://www.togofirst.com",
+    "rss_url": "https://www.togofirst.com/en/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 589,
+    "name": "Vanguard",
+    "country": "Nigeria",
+    "region": "آفریقا",
+    "website": "https://www.vanguardngr.com",
+    "rss_url": "https://www.vanguardngr.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 590,
+    "name": "Zambia News365",
+    "country": "Zambia",
+    "region": "آفریقا",
+    "website": "https://zambianews365.com",
+    "rss_url": "https://zambianews365.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 591,
+    "name": "ZimLive",
+    "country": "Zimbabwe",
+    "region": "آفریقا",
+    "website": "https://www.zimlive.com",
+    "rss_url": "https://www.zimlive.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 592,
+    "name": "Almomento.net",
+    "country": "Dominican Republic",
+    "region": "کارائیب",
+    "website": "https://almomento.net",
+    "rss_url": "https://almomento.net/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 593,
+    "name": "Amandala",
+    "country": "Belize",
+    "region": "کارائیب",
+    "website": "https://amandala.com.bz",
+    "rss_url": "https://amandala.com.bz/news/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 594,
+    "name": "Antigua Observer",
+    "country": "Antigua and Barbuda",
+    "region": "کارائیب",
+    "website": "https://www.antiguaobserver.com/",
+    "rss_url": "https://www.antiguaobserver.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 595,
+    "name": "Barbados Today",
+    "country": "Barbados",
+    "region": "کارائیب",
+    "website": "https://www.barbadostoday.bb/",
+    "rss_url": "https://www.barbadostoday.bb/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 596,
+    "name": "Breaking Belize News",
+    "country": "Belize",
+    "region": "کارائیب",
+    "website": "https://www.breakingbelizenews.com",
+    "rss_url": "https://www.breakingbelizenews.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 597,
+    "name": "Caribbean News Global",
+    "country": "Caribbean",
+    "region": "کارائیب",
+    "website": "https://www.caribbeannewsglobal.com",
+    "rss_url": "https://www.caribbeannewsglobal.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 598,
+    "name": "Cayman Compass",
+    "country": "Cayman Islands",
+    "region": "کارائیب",
+    "website": "https://www.caymancompass.com",
+    "rss_url": "https://www.caymancompass.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 599,
+    "name": "CNC3",
+    "country": "Trinidad & Tobago",
+    "region": "کارائیب",
+    "website": "https://www.cnc3.co.tt",
+    "rss_url": "https://www.cnc3.co.tt/feed/",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 600,
+    "name": "Dagblad Suriname",
+    "country": "Suriname",
+    "region": "کارائیب",
+    "website": "https://www.dbsuriname.com",
+    "rss_url": "https://www.dbsuriname.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 601,
+    "name": "Dominica News Online",
+    "country": "Dominica",
+    "region": "کارائیب",
+    "website": "https://dominicanewsonline.com",
+    "rss_url": "https://dominicanewsonline.com/news/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 602,
+    "name": "Dominican Today",
+    "country": "Dominican Republic",
+    "region": "کارائیب",
+    "website": "https://www.dominicantoday.com/",
+    "rss_url": "https://www.dominicantoday.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 603,
+    "name": "Eyewitness News Bahamas",
+    "country": "Bahamas",
+    "region": "کارائیب",
+    "website": "https://aborneithink.com",
+    "rss_url": "https://ewnews.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 604,
+    "name": "France-Antilles Martinique",
+    "country": "Martinique (Caribbean)",
+    "region": "کارائیب",
+    "website": "http://www.martinique.franceantilles.fr/",
+    "rss_url": "http://www.martinique.franceantilles.fr/rss/lea_Une.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 605,
+    "name": "Guyana Times",
+    "country": "Guyana",
+    "region": "کارائیب",
+    "website": "https://guyanatimesgy.com",
+    "rss_url": "https://guyanatimesgy.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 606,
+    "name": "Jamaica Gleaner",
+    "country": "Jamaica",
+    "region": "کارائیب",
+    "website": "http://jamaica-gleaner.com/",
+    "rss_url": "http://jamaica-gleaner.com/feed/rss.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 607,
+    "name": "Jamaica Star",
+    "country": "Jamaica",
+    "region": "کارائیب",
+    "website": "http://jamaica-star.com/",
+    "rss_url": "http://jamaica-star.com/feed/news.xml",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 608,
+    "name": "Kaieteur News",
+    "country": "Guyana",
+    "region": "کارائیب",
+    "website": "https://kaieteurnewsonline.com",
+    "rss_url": "https://kaieteurnewsonline.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 609,
+    "name": "Listin Diario",
+    "country": "Dominican Republic",
+    "region": "کارائیب",
+    "website": "https://listindiario.com",
+    "rss_url": "https://listindiario.com/rss/portada",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 610,
+    "name": "Nation News Barbados",
+    "country": "Barbados",
+    "region": "کارائیب",
+    "website": "https://www.nationnews.com",
+    "rss_url": "https://www.nationnews.com/feed/",
+    "type": "روزنامه"
+  },
+  {
+    "row": 611,
+    "name": "NOW Grenada",
+    "country": "Grenada",
+    "region": "کارائیب",
+    "website": "https://nowgrenada.com",
+    "rss_url": "https://nowgrenada.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 612,
+    "name": "St Lucia News Online",
+    "country": "St Lucia",
+    "region": "کارائیب",
+    "website": "https://www.stlucianewsonline.com",
+    "rss_url": "https://www.stlucianewsonline.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 613,
+    "name": "St. Lucia Times",
+    "country": "Saint Lucia",
+    "region": "کارائیب",
+    "website": "https://www.stluciatimes.com/",
+    "rss_url": "https://www.stluciatimes.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 614,
+    "name": "Stabroek News",
+    "country": "Guyana",
+    "region": "کارائیب",
+    "website": "https://www.stabroeknews.com/",
+    "rss_url": "https://www.stabroeknews.com/feed/",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 615,
+    "name": "Trinidad Express",
+    "country": "Trinidad and Tobago",
+    "region": "کارائیب",
+    "website": "https://trinidadexpress.com/",
+    "rss_url": "https://trinidadexpress.com/search/?f=rss",
+    "type": "خبرگزاری"
+  },
+  {
+    "row": 616,
+    "name": "TTT News",
+    "country": "Trinidad & Tobago",
+    "region": "کارائیب",
+    "website": "https://www.ttt.live",
+    "rss_url": "https://www.ttt.live/feed/",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 617,
+    "name": "Virgin Islands Free Press",
+    "country": "US Virgin Islands",
+    "region": "کارائیب",
+    "website": "https://vifreepress.com",
+    "rss_url": "https://vifreepress.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 618,
+    "name": "Waterkant",
+    "country": "Suriname",
+    "region": "کارائیب",
+    "website": "https://www.waterkant.net",
+    "rss_url": "https://www.waterkant.net/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 619,
+    "name": "WinnFM",
+    "country": "St Kitts & Nevis",
+    "region": "کارائیب",
+    "website": "https://www.winnfm.com",
+    "rss_url": "https://www.winnfm.com/feed/",
+    "type": "شبکه خبری"
+  },
+  {
+    "row": 620,
+    "name": "ICRC News",
+    "country": "Switzerland",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://www.icrc.org",
+    "rss_url": "https://www.icrc.org/en/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 621,
+    "name": "IOM News",
+    "country": "International/UN",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://www.iom.int",
+    "rss_url": "https://www.iom.int/news/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 622,
+    "name": "ReliefWeb - Headlines",
+    "country": "International/UN",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://reliefweb.int",
+    "rss_url": "https://reliefweb.int/headlines/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 623,
+    "name": "The New Humanitarian",
+    "country": "Switzerland",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://www.thenewhumanitarian.org",
+    "rss_url": "https://www.thenewhumanitarian.org/rss/all.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 624,
+    "name": "UNHCR News",
+    "country": "International/UN",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://www.unhcr.org",
+    "rss_url": "https://www.unhcr.org/rss/news.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 625,
+    "name": "UNICEF News",
+    "country": "International/UN",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://www.unicef.org",
+    "rss_url": "https://www.unicef.org/press-releases/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 626,
+    "name": "WFP News",
+    "country": "International/UN",
+    "region": "بشردوستانه/سازمان ملل",
+    "website": "https://www.wfp.org",
+    "rss_url": "https://www.wfp.org/news/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 627,
+    "name": "Air Force Times",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.airforcetimes.com",
+    "rss_url": "https://www.airforcetimes.com/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 628,
+    "name": "Army Times",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.armytimes.com",
+    "rss_url": "https://www.armytimes.com/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 629,
+    "name": "Breaking Defense",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://breakingdefense.com",
+    "rss_url": "https://breakingdefense.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 630,
+    "name": "C4ISRNET",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.c4isrnet.com",
+    "rss_url": "https://www.c4isrnet.com/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 631,
+    "name": "Defense News",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.defensenews.com",
+    "rss_url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 632,
+    "name": "Military Times",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.militarytimes.com",
+    "rss_url": "https://www.militarytimes.com/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 633,
+    "name": "National Defense Magazine",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.nationaldefensemagazine.org",
+    "rss_url": "https://www.nationaldefensemagazine.org/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 634,
+    "name": "Navy Times",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.navytimes.com",
+    "rss_url": "https://www.navytimes.com/arc/outboundfeeds/rss/?outputType=xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 635,
+    "name": "Stars and Stripes",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.stripes.com",
+    "rss_url": "https://www.stripes.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 636,
+    "name": "The War Zone (The Drive)",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://www.thedrive.com/the-war-zone",
+    "rss_url": "https://www.thedrive.com/the-war-zone/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 637,
+    "name": "War on the Rocks",
+    "country": "USA",
+    "region": "نظامی/دفاعی",
+    "website": "https://warontherocks.com",
+    "rss_url": "https://warontherocks.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 638,
+    "name": "AINonline",
+    "country": "USA",
+    "region": "هوانوردی",
+    "website": "https://www.ainonline.com",
+    "rss_url": "https://www.ainonline.com/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 639,
+    "name": "Airways Magazine",
+    "country": "USA",
+    "region": "هوانوردی",
+    "website": "https://airwaysmag.com",
+    "rss_url": "https://airwaysmag.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 640,
+    "name": "Aviation Week",
+    "country": "USA",
+    "region": "هوانوردی",
+    "website": "https://aviationweek.com",
+    "rss_url": "https://aviationweek.com/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 641,
+    "name": "FlightGlobal",
+    "country": "UK",
+    "region": "هوانوردی",
+    "website": "https://www.flightglobal.com",
+    "rss_url": "https://www.flightglobal.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 642,
+    "name": "Runway Girl Network",
+    "country": "USA",
+    "region": "هوانوردی",
+    "website": "https://runwaygirlnetwork.com",
+    "rss_url": "https://runwaygirlnetwork.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 643,
+    "name": "Simple Flying",
+    "country": "UK",
+    "region": "هوانوردی",
+    "website": "https://simpleflying.com",
+    "rss_url": "https://simpleflying.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 644,
+    "name": "gCaptain",
+    "country": "USA",
+    "region": "دریایی",
+    "website": "https://gcaptain.com",
+    "rss_url": "https://gcaptain.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 645,
+    "name": "Hellenic Shipping News",
+    "country": "Greece",
+    "region": "دریایی",
+    "website": "https://www.hellenicshippingnews.com",
+    "rss_url": "https://www.hellenicshippingnews.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 646,
+    "name": "Marine Insight",
+    "country": "India",
+    "region": "دریایی",
+    "website": "https://www.marineinsight.com",
+    "rss_url": "https://www.marineinsight.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 647,
+    "name": "Maritime Executive",
+    "country": "USA",
+    "region": "دریایی",
+    "website": "https://www.maritime-executive.com",
+    "rss_url": "https://www.maritime-executive.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 648,
+    "name": "Seatrade Maritime",
+    "country": "UK",
+    "region": "دریایی",
+    "website": "https://www.seatrade-maritime.com",
+    "rss_url": "https://www.seatrade-maritime.com/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 649,
+    "name": "Ship Technology",
+    "country": "UK",
+    "region": "دریایی",
+    "website": "https://www.ship-technology.com",
+    "rss_url": "https://www.ship-technology.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 650,
+    "name": "Splash247",
+    "country": "Singapore",
+    "region": "دریایی",
+    "website": "https://splash247.com",
+    "rss_url": "https://splash247.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 651,
+    "name": "TradeWinds",
+    "country": "Norway",
+    "region": "دریایی",
+    "website": "https://www.tradewindsnews.com",
+    "rss_url": "https://www.tradewindsnews.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 652,
+    "name": "Agri-Pulse",
+    "country": "USA",
+    "region": "کشاورزی",
+    "website": "https://www.agri-pulse.com",
+    "rss_url": "https://www.agri-pulse.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 653,
+    "name": "Farm Progress",
+    "country": "USA",
+    "region": "کشاورزی",
+    "website": "https://www.farmprogress.com",
+    "rss_url": "https://www.farmprogress.com/rss.xml",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 654,
+    "name": "World-Grain",
+    "country": "USA",
+    "region": "کشاورزی",
+    "website": "https://www.world-grain.com",
+    "rss_url": "https://www.world-grain.com/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 655,
+    "name": "NASASpaceflight.com",
+    "country": "USA",
+    "region": "فضا",
+    "website": "https://www.nasaspaceflight.com",
+    "rss_url": "https://www.nasaspaceflight.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 656,
+    "name": "Spaceflight Now",
+    "country": "USA",
+    "region": "فضا",
+    "website": "https://spaceflightnow.com",
+    "rss_url": "https://spaceflightnow.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 657,
+    "name": "SpaceNews",
+    "country": "USA",
+    "region": "فضا",
+    "website": "https://spacenews.com",
+    "rss_url": "https://spacenews.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 658,
+    "name": "SpaceRef",
+    "country": "USA",
+    "region": "فضا",
+    "website": "https://spaceref.com",
+    "rss_url": "https://spaceref.com/feed/",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 659,
+    "name": "The Planetary Society",
+    "country": "USA",
+    "region": "فضا",
+    "website": "https://www.planetary.org",
+    "rss_url": "https://www.planetary.org/feed",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 660,
+    "name": "Medical News Today",
+    "country": "UK",
+    "region": "سلامت",
+    "website": "https://www.medicalnewstoday.com",
+    "rss_url": "https://www.medicalnewstoday.com/newsfeeds/rss",
+    "type": "سرویس خبری"
+  },
+  {
+    "row": 661,
+    "name": "African Business",
+    "country": "United Kingdom",
+    "region": "مالی/اقتصادی",
+    "website": "https://african.business",
+    "rss_url": "https://african.business/feed",
+    "type": "تخصصی"
+  },
+  {
+    "row": 662,
+    "name": "Barron's",
+    "country": "US",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.barrons.com",
+    "rss_url": "https://www.barrons.com/articles/rss",
+    "type": "مالی"
+  },
+  {
+    "row": 663,
+    "name": "Business Insider",
+    "country": "United States",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.businessinsider.com",
+    "rss_url": "https://www.businessinsider.com/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 664,
+    "name": "Business Standard",
+    "country": "India",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.business-standard.com",
+    "rss_url": "https://www.business-standard.com/rss/home_page_top_stories.rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 665,
+    "name": "Caixin Global",
+    "country": "China",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.caixinglobal.com",
+    "rss_url": "https://www.caixinglobal.com/rss.html",
+    "type": "تخصصی"
+  },
+  {
+    "row": 666,
+    "name": "CNBC",
+    "country": "United States",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.cnbc.com",
+    "rss_url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+    "type": "تخصصی"
+  },
+  {
+    "row": 667,
+    "name": "Financial Times",
+    "country": "United Kingdom",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.ft.com",
+    "rss_url": "https://www.ft.com/news-feed?format=rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 668,
+    "name": "Forbes",
+    "country": "United States",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.forbes.com",
+    "rss_url": "https://www.forbes.com/business/feed/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 669,
+    "name": "Fortune",
+    "country": "US",
+    "region": "مالی/اقتصادی",
+    "website": "https://fortune.com",
+    "rss_url": "https://fortune.com/feed/",
+    "type": "مالی"
+  },
+  {
+    "row": 670,
+    "name": "Handelsblatt",
+    "country": "Germany",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.handelsblatt.com",
+    "rss_url": "https://www.handelsblatt.com/contentexport/feed/top",
+    "type": "تخصصی"
+  },
+  {
+    "row": 671,
+    "name": "Il Sole 24 Ore",
+    "country": "Italy",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.ilsole24ore.com",
+    "rss_url": "https://www.ilsole24ore.com/rss/notizie.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 672,
+    "name": "Investor's Business Daily",
+    "country": "US",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.investors.com",
+    "rss_url": "https://www.investors.com/feed/",
+    "type": "مالی"
+  },
+  {
+    "row": 673,
+    "name": "Kommersant",
+    "country": "Russia",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.kommersant.ru",
+    "rss_url": "https://www.kommersant.ru/RSS/news.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 674,
+    "name": "Les Echos",
+    "country": "France",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.lesechos.fr",
+    "rss_url": "https://www.lesechos.fr/rss/rss_une.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 675,
+    "name": "LiveMint",
+    "country": "India",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.livemint.com",
+    "rss_url": "https://www.livemint.com/rss/news",
+    "type": "تخصصی"
+  },
+  {
+    "row": 676,
+    "name": "MarketWatch",
+    "country": "United States",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.marketwatch.com",
+    "rss_url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "type": "تخصصی"
+  },
+  {
+    "row": 677,
+    "name": "Moneycontrol",
+    "country": "India",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.moneycontrol.com",
+    "rss_url": "https://www.moneycontrol.com/rss/latestnews.xml",
+    "type": "مالی"
+  },
+  {
+    "row": 678,
+    "name": "Nikkei Asia",
+    "country": "Japan",
+    "region": "مالی/اقتصادی",
+    "website": "https://asia.nikkei.com",
+    "rss_url": "https://asia.nikkei.com/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 679,
+    "name": "Seeking Alpha",
+    "country": "US",
+    "region": "مالی/اقتصادی",
+    "website": "https://seekingalpha.com",
+    "rss_url": "https://seekingalpha.com/feed.xml",
+    "type": "مالی"
+  },
+  {
+    "row": 680,
+    "name": "The Economic Times",
+    "country": "India",
+    "region": "مالی/اقتصادی",
+    "website": "https://economictimes.indiatimes.com",
+    "rss_url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
+    "type": "تخصصی"
+  },
+  {
+    "row": 681,
+    "name": "The Economist",
+    "country": "UK",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.economist.com",
+    "rss_url": "https://www.economist.com/rss",
+    "type": "مالی"
+  },
+  {
+    "row": 682,
+    "name": "The Motley Fool",
+    "country": "US",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.fool.com",
+    "rss_url": "https://www.fool.com/feeds/index",
+    "type": "مالی"
+  },
+  {
+    "row": 683,
+    "name": "Valor Economico",
+    "country": "Brazil",
+    "region": "مالی/اقتصادی",
+    "website": "https://valor.globo.com",
+    "rss_url": "https://pox.globo.com/rss/valor/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 684,
+    "name": "Vedomosti",
+    "country": "Russia",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.vedomosti.ru",
+    "rss_url": "https://www.vedomosti.ru/rss/news",
+    "type": "تخصصی"
+  },
+  {
+    "row": 685,
+    "name": "Zero Hedge",
+    "country": "US",
+    "region": "مالی/اقتصادی",
+    "website": "https://www.zerohedge.com",
+    "rss_url": "https://www.zerohedge.com/feed",
+    "type": "مالی"
+  },
+  {
+    "row": 686,
+    "name": "AS",
+    "country": "Spain",
+    "region": "ورزشی",
+    "website": "https://as.com",
+    "rss_url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada",
+    "type": "ورزشی"
+  },
+  {
+    "row": 687,
+    "name": "beIN Sports",
+    "country": "Qatar",
+    "region": "ورزشی",
+    "website": "https://www.beinsports.com",
+    "rss_url": "https://www.beinsports.com/en/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 688,
+    "name": "Bleacher Report",
+    "country": "US",
+    "region": "ورزشی",
+    "website": "https://bleacherreport.com",
+    "rss_url": "https://bleacherreport.com/articles/feed",
+    "type": "ورزشی"
+  },
+  {
+    "row": 689,
+    "name": "ESPN",
+    "country": "United States",
+    "region": "ورزشی",
+    "website": "https://www.espn.com",
+    "rss_url": "https://www.espn.com/espn/rss/news",
+    "type": "تخصصی"
+  },
+  {
+    "row": 690,
+    "name": "FourFourTwo",
+    "country": "UK",
+    "region": "ورزشی",
+    "website": "https://www.fourfourtwo.com",
+    "rss_url": "https://www.fourfourtwo.com/feeds/all",
+    "type": "ورزشی"
+  },
+  {
+    "row": 691,
+    "name": "Inside Sport Australia",
+    "country": "Australia",
+    "region": "ورزشی",
+    "website": "https://www.insidesport.com.au",
+    "rss_url": "https://www.insidesport.com.au/feed/",
+    "type": "ورزشی"
+  },
+  {
+    "row": 692,
+    "name": "Kicker",
+    "country": "Germany",
+    "region": "ورزشی",
+    "website": "https://www.kicker.de",
+    "rss_url": "https://www.kicker.de/news/feeds/news.xml",
+    "type": "ورزشی"
+  },
+  {
+    "row": 693,
+    "name": "L'Equipe",
+    "country": "France",
+    "region": "ورزشی",
+    "website": "https://www.lequipe.fr",
+    "rss_url": "https://www.lequipe.fr/rss/actu_rss.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 694,
+    "name": "La Gazzetta dello Sport",
+    "country": "Italy",
+    "region": "ورزشی",
+    "website": "https://www.gazzetta.it",
+    "rss_url": "https://www.gazzetta.it/rss/home.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 695,
+    "name": "Marca",
+    "country": "Spain",
+    "region": "ورزشی",
+    "website": "https://www.marca.com",
+    "rss_url": "https://e00-marca.uecdn.es/rss/portada.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 696,
+    "name": "Mundo Deportivo",
+    "country": "Spain",
+    "region": "ورزشی",
+    "website": "https://www.mundodeportivo.com",
+    "rss_url": "https://www.mundodeportivo.com/rss/home.xml",
+    "type": "ورزشی"
+  },
+  {
+    "row": 697,
+    "name": "Olympics.com",
+    "country": "Switzerland",
+    "region": "ورزشی",
+    "website": "https://olympics.com",
+    "rss_url": "https://olympics.com/en/news/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 698,
+    "name": "PA Media Sport",
+    "country": "UK",
+    "region": "ورزشی",
+    "website": "https://www.pamedia.com",
+    "rss_url": "https://www.pamedia.com/feed/",
+    "type": "ورزشی"
+  },
+  {
+    "row": 699,
+    "name": "SB Nation",
+    "country": "US",
+    "region": "ورزشی",
+    "website": "https://www.sbnation.com",
+    "rss_url": "https://www.sbnation.com/rss/index.xml",
+    "type": "ورزشی"
+  },
+  {
+    "row": 700,
+    "name": "Sky Sports",
+    "country": "United Kingdom",
+    "region": "ورزشی",
+    "website": "https://www.skysports.com",
+    "rss_url": "https://www.skysports.com/rss/12040",
+    "type": "تخصصی"
+  },
+  {
+    "row": 701,
+    "name": "Sport (Spain)",
+    "country": "Spain",
+    "region": "ورزشی",
+    "website": "https://www.sport.es",
+    "rss_url": "https://www.sport.es/es/rss/index.xml",
+    "type": "ورزشی"
+  },
+  {
+    "row": 702,
+    "name": "Sport Bild",
+    "country": "Germany",
+    "region": "ورزشی",
+    "website": "https://sportbild.bild.de",
+    "rss_url": "https://sportbild.bild.de/rss/vw-sport/vw-sport-home/23426532,dzBild=true,sort=1,teaserEl=0.bild.xml",
+    "type": "ورزشی"
+  },
+  {
+    "row": 703,
+    "name": "Sporting News",
+    "country": "United States",
+    "region": "ورزشی",
+    "website": "https://www.sportingnews.com",
+    "rss_url": "https://www.sportingnews.com/us/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 704,
+    "name": "Sportskeeda",
+    "country": "India",
+    "region": "ورزشی",
+    "website": "https://www.sportskeeda.com",
+    "rss_url": "https://www.sportskeeda.com/feed",
+    "type": "ورزشی"
+  },
+  {
+    "row": 705,
+    "name": "Sportstar",
+    "country": "India",
+    "region": "ورزشی",
+    "website": "https://sportstar.thehindu.com",
+    "rss_url": "https://sportstar.thehindu.com/feeder/default.rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 706,
+    "name": "The Athletic",
+    "country": "United States",
+    "region": "ورزشی",
+    "website": "https://theathletic.com",
+    "rss_url": "https://theathletic.com/feeds/rss/news/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 707,
+    "name": "404 Media",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.404media.co",
+    "rss_url": "https://www.404media.co/rss/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 708,
+    "name": "Axios",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.axios.com",
+    "rss_url": "https://www.axios.com/feeds/feed.rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 709,
+    "name": "Bellingcat",
+    "country": "Netherlands",
+    "region": "دیجیتال",
+    "website": "https://www.bellingcat.com",
+    "rss_url": "https://www.bellingcat.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 710,
+    "name": "Crikey",
+    "country": "Australia",
+    "region": "دیجیتال",
+    "website": "https://www.crikey.com.au",
+    "rss_url": "https://www.crikey.com.au/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 711,
+    "name": "Dazed",
+    "country": "UK",
+    "region": "دیجیتال",
+    "website": "https://www.dazeddigital.com",
+    "rss_url": "https://www.dazeddigital.com/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 712,
+    "name": "Defector",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://defector.com",
+    "rss_url": "https://defector.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 713,
+    "name": "Firstpost",
+    "country": "India",
+    "region": "دیجیتال",
+    "website": "https://www.firstpost.com",
+    "rss_url": "https://www.firstpost.com/rss/all.xml",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 714,
+    "name": "Global Voices",
+    "country": "International",
+    "region": "دیجیتال",
+    "website": "https://globalvoices.org",
+    "rss_url": "https://globalvoices.org/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 715,
+    "name": "HuffPost",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.huffpost.com",
+    "rss_url": "https://www.huffpost.com/section/front-page/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 716,
+    "name": "NewsClick",
+    "country": "India",
+    "region": "دیجیتال",
+    "website": "https://www.newsclick.in",
+    "rss_url": "https://www.newsclick.in/rss.xml",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 717,
+    "name": "Novara Media",
+    "country": "UK",
+    "region": "دیجیتال",
+    "website": "https://novaramedia.com",
+    "rss_url": "https://novaramedia.com/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 718,
+    "name": "openDemocracy",
+    "country": "UK",
+    "region": "دیجیتال",
+    "website": "https://www.opendemocracy.net",
+    "rss_url": "https://www.opendemocracy.net/en/rss/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 719,
+    "name": "ProPublica",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.propublica.org",
+    "rss_url": "https://feeds.propublica.org/propublica/main",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 720,
+    "name": "Puck",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://puck.news",
+    "rss_url": "https://puck.news/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 721,
+    "name": "Quartz",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://qz.com",
+    "rss_url": "https://qz.com/rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 722,
+    "name": "Rest of World",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://restofworld.org",
+    "rss_url": "https://restofworld.org/feed/latest/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 723,
+    "name": "Scroll.in",
+    "country": "India",
+    "region": "دیجیتال",
+    "website": "https://scroll.in",
+    "rss_url": "https://scroll.in/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 724,
+    "name": "Semafor",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.semafor.com",
+    "rss_url": "https://www.semafor.com/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 725,
+    "name": "The Canary",
+    "country": "UK",
+    "region": "دیجیتال",
+    "website": "https://www.thecanary.co",
+    "rss_url": "https://www.thecanary.co/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 726,
+    "name": "The Conversation",
+    "country": "Australia/Global",
+    "region": "دیجیتال",
+    "website": "https://theconversation.com",
+    "rss_url": "https://theconversation.com/articles.atom?language=en",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 727,
+    "name": "The Intercept",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://theintercept.com",
+    "rss_url": "https://theintercept.com/feed/?rss",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 728,
+    "name": "The Markup",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://themarkup.org",
+    "rss_url": "https://themarkup.org/feeds/rss.xml",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 729,
+    "name": "The Spinoff",
+    "country": "New Zealand",
+    "region": "دیجیتال",
+    "website": "https://thespinoff.co.nz",
+    "rss_url": "https://thespinoff.co.nz/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 730,
+    "name": "The Wire",
+    "country": "India",
+    "region": "دیجیتال",
+    "website": "https://thewire.in",
+    "rss_url": "https://thewire.in/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 731,
+    "name": "ThePrint",
+    "country": "India",
+    "region": "دیجیتال",
+    "website": "https://theprint.in",
+    "rss_url": "https://theprint.in/feed/",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 732,
+    "name": "Vice News",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.vice.com",
+    "rss_url": "https://www.vice.com/en/feed",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 733,
+    "name": "Vox",
+    "country": "US",
+    "region": "دیجیتال",
+    "website": "https://www.vox.com",
+    "rss_url": "https://www.vox.com/rss/index.xml",
+    "type": "دیجیتال"
+  },
+  {
+    "row": 734,
+    "name": "AsiaNews (PIME)",
+    "country": "Italy",
+    "region": "دینی",
+    "website": "https://www.asianews.it",
+    "rss_url": "https://www.asianews.it/rss/news-en.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 735,
+    "name": "Catholic News Agency",
+    "country": "United States",
+    "region": "دینی",
+    "website": "https://www.catholicnewsagency.com",
+    "rss_url": "https://www.catholicnewsagency.com/feed.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 736,
+    "name": "Fides News Agency",
+    "country": "Vatican City",
+    "region": "دینی",
+    "website": "https://www.fides.org",
+    "rss_url": "https://www.fides.org/en/rss",
+    "type": "تخصصی"
+  },
+  {
+    "row": 737,
+    "name": "Religion News Service",
+    "country": "United States",
+    "region": "دینی",
+    "website": "https://religionnews.com",
+    "rss_url": "https://religionnews.com/feed/",
+    "type": "تخصصی"
+  },
+  {
+    "row": 738,
+    "name": "Vatican News",
+    "country": "Vatican City",
+    "region": "دینی",
+    "website": "https://www.vaticannews.va",
+    "rss_url": "https://www.vaticannews.va/en/rss.xml",
+    "type": "تخصصی"
+  },
+  {
+    "row": 739,
+    "name": "Zenit",
+    "country": "Italy",
+    "region": "دینی",
+    "website": "https://zenit.org",
+    "rss_url": "https://zenit.org/feed/",
+    "type": "تخصصی"
+  }
+]

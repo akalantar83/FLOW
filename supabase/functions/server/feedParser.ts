@@ -22,6 +22,38 @@ const xmlParser = new XMLParser({
   htmlEntities: true,
 });
 
+const NAMED_ENTITIES: Record<string, string> = {
+  nbsp: " ",
+  zwnj: "\u200c",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  ndash: "–",
+  mdash: "—",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  hellip: "…",
+  euro: "€",
+  scaron: "š",
+  Scaron: "Š",
+  ccaron: "č",
+  Ccaron: "Č",
+  aacute: "á",
+  eacute: "é",
+  iacute: "í",
+  oacute: "ó",
+  uacute: "ú",
+  uuml: "ü",
+  ouml: "ö",
+  auml: "ä",
+  ntilde: "ñ",
+  ccedil: "ç",
+};
+
 export function stripHtml(html: string): string {
   if (!html) return "";
   return String(html)
@@ -29,17 +61,15 @@ export function stripHtml(html: string): string {
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&zwnj;/gi, "‌")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const n = Number.parseInt(hex, 16);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : " ";
+    })
     .replace(/&#(\d+);/g, (_, code) => {
       const n = Number(code);
-      return Number.isFinite(n) ? String.fromCharCode(n) : " ";
+      return Number.isFinite(n) ? String.fromCodePoint(n) : " ";
     })
+    .replace(/&([a-zA-Z]+);/g, (m, name) => NAMED_ENTITIES[name] ?? NAMED_ENTITIES[name.toLowerCase()] ?? m)
     .replace(/\s+/g, " ")
     .trim();
 }

@@ -29,6 +29,8 @@ import {
   getPublicAiStatus,
   verifyAiCredentials,
 } from "./aiClient.ts";
+import { SEED_FEEDS } from "../../../src/app/feedsData.ts";
+import { INTL_FEEDS } from "../../../src/app/internationalFeeds.ts";
 
 const app = new Hono();
 
@@ -2575,146 +2577,152 @@ function feedIdForUrl(url: string): string {
   return `feed_${simpleHash(norm)}`;
 }
 
-// Fast, verified RSS/Atom/RDF feeds prioritized when warming a cold cache so
-// the very first /articles call returns rich domestic & international news.
+const DIRECTORY_META_KEY = "meta:feed_directory_version";
+const VERIFIED_DIRECTORY_VERSION = "verified-2026-12-18-v4";
+
+function normFeedUrlKey(url: string): string {
+  return String(url || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/(www\.)?/, "")
+    .replace(/\/+$/, "");
+}
+
+// Representative fast verified feeds across domestic + international + specialized regions
+// prioritized when warming a cold cache so initial /articles loads return rich multi-region news.
 const PRIORITY_URLS = new Set<string>([
-  // Iranian domestic feeds from Iranian_News_RSS_Feed_Directory_deac7516.md
   "https://www.irna.ir/rss",
   "https://www.isna.ir/rss",
   "https://www.mehrnews.com/rss",
-  "https://en.mehrnews.com/rss",
   "https://www.yjc.ir/fa/rss/allnews",
   "https://www.ilna.ir/rss",
-  "https://www.ilna.ir/feeds/",
-  "https://www.pana.ir/rss",
-  "https://www.icana.ir/rss",
-  "https://www.hawzahnews.com/rss",
-  "https://www.salamatnews.com/rss",
-  "https://www.imna.ir/rss",
-  "https://www.ibna.ir/rss",
   "https://www.khabaronline.ir/rss",
   "https://www.tabnak.ir/fa/rss/allnews",
   "https://www.asriran.com/fa/rss/allnews",
   "https://www.entekhab.ir/fa/rss/allnews",
+  "https://www.fararu.com/fa/rss/allnews",
   "https://www.hamshahrionline.ir/rss",
-  "https://www.mashreghnews.ir/rss",
+  "https://donya-e-eqtesad.com/fa/rss/allnews",
   "https://www.eghtesadonline.com/rss",
-  "https://www.tehrantimes.com/rss",
-  "https://www.radiofarda.com/api/",
-  "https://www.isna.ir/rss/tp/512",
-  "https://www.qudsonline.ir/rss",
-  "https://www.zoomit.ir/feed/",
+  "https://ecoiran.com/feeds/",
+  "https://www.zoomit.ir/feed",
   "https://digiato.com/feed",
-  "https://itiran.com/feed/",
   "https://www.khabarvarzeshi.com/rss",
-  "https://www.tarafdari.com/rss.xml",
-  "https://www.ensafnews.com/feed/",
-  "https://www.rouydad24.ir/fa/rss/allnews",
-  "https://arzdigital.com/feed/",
-  "https://energypress.ir/feed/",
-  "https://www.jamaran.news/feeds/",
-  "https://www.poollnews.ir/fa/rss/allnews",
-  "https://noandish.com/fa/rss/allnews",
-  "https://fa.shafaqna.com/feed/",
-  "https://www.mizanonline.ir/fa/rss/allnews",
-  // International feeds from international_news_rss_feeds_bc41ee08.json
+  "https://www.aljazeera.com/xml/rss/all.xml",
+  "https://www.theguardian.com/world/rss",
+  "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+  "https://feeds.bloomberg.com/markets/news.rss",
+  "https://www.ft.com/rss/home",
+  "https://techcrunch.com/feed/",
+  "https://breakingdefense.com/feed/",
+  "https://www.space.com/feeds/all",
+  "https://www.espn.com/espn/rss/news",
   "https://www.cbc.ca/webfeed/rss/rss-topstories",
-  "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/",
-  "https://www.reforma.com/rss/portada.xml",
-  "https://feeds.abcnews.com/abcnews/topstories",
-  "https://www.cbsnews.com/latest/rss/main",
-  "http://rss.cnn.com/rss/cnn_topstories.rss",
-  "https://moxie.foxnews.com/google-publisher/latest.xml",
-  "https://www.latimes.com/world-nation/rss2.0.xml",
-  "https://feeds.nbcnews.com/feeds/topstories",
-  "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-  "https://rss.politico.com/politics-news.xml",
-  "https://thehill.com/feed/",
-  "https://rss.upi.com/news/news.rss",
-  "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
-  "https://www.euronews.com/rss",
-  "https://www.lemonde.fr/en/rss/une.xml",
-  "https://www.spiegel.de/international/index.rss",
-  "https://rss.dw.com/xml/rss-en-all",
-  "https://rss.dw.com/rdf/rss-en-all",
-  "https://www.irishtimes.com/cmlink/news-1.1319192",
-  "https://www.rte.ie/news/rss/news-headlines.xml",
-  "https://www.ansa.it/sito/ansait_rss.xml",
+  "https://www.abc.net.au/news/feed/51120/rss.xml",
+  "https://www.dawn.com/feeds/home",
+  "https://www.scmp.com/rss/91/feed",
+  "https://www.timesofisrael.com/feed/",
+  "https://www.al-monitor.com/rss",
+  "https://tass.com/rss/v2.xml",
   "https://feeds.nos.nl/nosnieuwsalgemeen",
   "https://www.nrk.no/toppsaker.rss",
-  "https://tass.com/rss/v2.xml",
   "https://www.svt.se/nyheter/rss.xml",
-  "https://feeds.bbci.co.uk/news/rss.xml",
-  "https://feeds.skynews.com/feeds/rss/home.xml",
-  "https://www.theguardian.com/world/rss",
-  "https://www.telegraph.co.uk/rss.xml",
-  "https://www.abc.net.au/news/feed/2942460/rss.xml",
-  "https://www.abc.net.au/news/feed/51120/rss.xml",
-  "https://www.smh.com.au/rss/feed.xml",
-  "https://www.scmp.com/rss/91/feed",
-  "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml",
-  "https://www.thehindu.com/feeder/default.rss",
-  "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
-  "https://www.japantimes.co.jp/feed/",
-  "https://www3.nhk.or.jp/rss/news/cat0.xml",
-  "https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml",
-  "https://www.dawn.com/feeds/home",
-  "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-  "https://www.straitstimes.com/news/world/rss.xml",
-  "https://www.timesofisrael.com/feed/",
-  "https://www.aljazeera.com/xml/rss/all.xml",
-  "https://www.africanews.com/feed/",
+  "https://www.ansa.it/sito/ansait_rss.xml",
+  "https://www.lemonde.fr/en/rss/une.xml",
   "https://www.dailymaverick.co.za/article/feed/",
-  "https://mg.co.za/feed/",
-  "https://www.middleeasteye.net/rss",
-  "https://www.al-monitor.com/rss",
-  "https://www.batimes.com.ar/feed",
-  "https://en.mercopress.com/rss",
-  "https://www.sbs.com.au/news/feed",
-  "https://www.theguardian.com/au/rss",
-  "https://www.rnz.co.nz/rss/international.xml",
-  "https://www.rnz.co.nz/rss/national.xml",
-  "https://www.stuff.co.nz/rss",
+  "https://www.africanews.com/feed/",
 ]);
 
-const DEFAULT_BOOTSTRAP_FEEDS = [
-  { name: "خبرگزاری جمهوری اسلامی ایران (ایرنا)", url: "https://www.irna.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری ایسنا", url: "https://www.isna.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری مهر", url: "https://www.mehrnews.com/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری مهر (انگلیسی)", url: "https://en.mehrnews.com/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری باشگاه خبرنگاران جوان", url: "https://www.yjc.ir/fa/rss/allnews", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری ایلنا", url: "https://www.ilna.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری پانا", url: "https://www.pana.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری خانه ملت", url: "https://www.icana.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری حوزه", url: "https://www.hawzahnews.com/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری سلامت", url: "https://www.salamatnews.com/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری ایمنا", url: "https://www.imna.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرگزاری کتاب ایران (ایبنا)", url: "https://www.ibna.ir/rss", category: "داخلی · خبرگزاری‌های رسمی و سراسری", icon: "📰" },
-  { name: "خبرآنلاین", url: "https://www.khabaronline.ir/rss", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "تابناک", url: "https://www.tabnak.ir/fa/rss/allnews", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "عصر ایران", url: "https://www.asriran.com/fa/rss/allnews", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "انتخاب", url: "https://www.entekhab.ir/fa/rss/allnews", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "همشهری آنلاین", url: "https://www.hamshahrionline.ir/rss", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "مشرق‌نیوز", url: "https://www.mashreghnews.ir/rss", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "اقتصاد آنلاین", url: "https://www.eghtesadonline.com/rss", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "تهران‌تایمز", url: "https://www.tehrantimes.com/rss", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "رادیو فردا", url: "https://www.radiofarda.com/api/", category: "داخلی · پایگاه‌های خبری و تحلیلی", icon: "📰" },
-  { name: "زومیت", url: "https://www.zoomit.ir/feed/", category: "داخلی · فناوری و دیجیتال", icon: "💻" },
-  { name: "دیجیاتو", url: "https://digiato.com/feed", category: "داخلی · فناوری و دیجیتال", icon: "📱" },
-  { name: "BBC News", url: "https://feeds.bbci.co.uk/news/rss.xml", category: "بین‌الملل · بریتانیا · شبکه خبری و تلویزیونی", icon: "🇬🇧" },
-  { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", category: "بین‌الملل · قطر · شبکه خبری و تلویزیونی", icon: "🇶🇦" },
-  { name: "France 24", url: "https://www.france24.com/en/rss", category: "بین‌الملل · فرانسه · شبکه خبری و تلویزیونی", icon: "🇫🇷" },
-  { name: "Deutsche Welle (DW)", url: "https://rss.dw.com/xml/rss-en-all", category: "بین‌الملل · آلمان · شبکه خبری و تلویزیونی", icon: "🇩🇪" },
-  { name: "Euronews", url: "https://www.euronews.com/rss", category: "بین‌الملل · فرانسه · شبکه خبری و تلویزیونی", icon: "🇫🇷" },
-  { name: "Sky News", url: "https://feeds.skynews.com/feeds/rss/home.xml", category: "بین‌الملل · بریتانیا · شبکه خبری و تلویزیونی", icon: "🇬🇧" },
-  { name: "The Guardian", url: "https://www.theguardian.com/world/rss", category: "بین‌الملل · بریتانیا · روزنامه", icon: "🇬🇧" },
-  { name: "New York Times", url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", category: "بین‌الملل · آمریکا · روزنامه", icon: "🇺🇸" },
-  { name: "Wall Street Journal", url: "https://feeds.content.dowjones.io/public/rss/RSSWorldNews", category: "بین‌الملل · آمریکا · روزنامه", icon: "🇺🇸" },
-  { name: "CBC News", url: "https://www.cbc.ca/webfeed/rss/rss-topstories", category: "بین‌الملل · کانادا · شبکه خبری و تلویزیونی", icon: "🇨🇦" },
-  { name: "NHK World", url: "https://www3.nhk.or.jp/rss/news/cat0.xml", category: "بین‌الملل · ژاپن · شبکه خبری و تلویزیونی", icon: "🇯🇵" },
-  { name: "Al Monitor", url: "https://www.al-monitor.com/rss", category: "بین‌الملل · خاورمیانه · رسانه دیجیتال", icon: "🌍" },
-  { name: "Middle East Eye", url: "https://www.middleeasteye.net/rss", category: "بین‌الملل · خاورمیانه · رسانه دیجیتال", icon: "🌍" },
-];
+const DEFAULT_BOOTSTRAP_FEEDS: { name: string; url: string; category: string; icon: string }[] = (() => {
+  const seen = new Set<string>();
+  const out: { name: string; url: string; category: string; icon: string }[] = [];
+  for (const f of SEED_FEEDS) {
+    const k = normFeedUrlKey(f.url);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push({
+      name: f.name,
+      url: f.url,
+      category: `داخلی · ${f.category}`,
+      icon: "📰",
+    });
+  }
+  for (const f of INTL_FEEDS) {
+    const k = normFeedUrlKey(f.url);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push({
+      name: f.nameFa || f.name,
+      url: f.url,
+      category: `بین‌الملل · ${f.region || "بین‌المللی"}`,
+      icon: f.flag || "🌐",
+    });
+  }
+  return out;
+})();
+
+let directorySyncDone = false;
+async function ensureVerifiedDirectorySynced(): Promise<any[]> {
+  let list: any[] = (await kv.get(FEEDS_KEY)) || [];
+  if (directorySyncDone && list.length > 0) return list;
+
+  const ver = await kv.get(DIRECTORY_META_KEY);
+  if (list.length === 0 || ver !== VERIFIED_DIRECTORY_VERSION) {
+    const verifiedNorms = new Set(DEFAULT_BOOTSTRAP_FEEDS.map((f) => normFeedUrlKey(f.url)));
+    const nextList = DEFAULT_BOOTSTRAP_FEEDS.map((f) => ({
+      id: feedIdForUrl(f.url),
+      url: f.url,
+      name: f.name,
+      icon: f.icon,
+      category: f.category,
+    }));
+
+    // Preserve genuinely custom user-added feeds (ignore old auto-seeded broken links)
+    const statusMap: Record<string, any> = (await kv.get(FEED_STATUS_KEY)) || {};
+    for (const oldFeed of list) {
+      if (!oldFeed?.url) continue;
+      const k = normFeedUrlKey(oldFeed.url);
+      if (!k || verifiedNorms.has(k)) continue;
+      const isLegacyAuto =
+        typeof oldFeed.category === "string" &&
+        (oldFeed.category.startsWith("بین‌الملل") || oldFeed.category.startsWith("داخلی"));
+      const oldStatus = statusMap[oldFeed.id];
+      if (!isLegacyAuto && (!oldStatus || oldStatus.ok !== false)) {
+        verifiedNorms.add(k);
+        nextList.push({
+          ...oldFeed,
+          id: feedIdForUrl(oldFeed.url),
+        });
+      }
+    }
+
+    await kv.set(FEEDS_KEY, nextList);
+    await kv.set(DIRECTORY_META_KEY, VERIFIED_DIRECTORY_VERSION);
+    // Drop cached articles tied to dead/removed feeds from prior broken directory versions
+    try {
+      const validIds = new Set(nextList.map((f: any) => f.id));
+      const oldCache = (await kv.get(ARTICLES_CACHE_KEY)) || { items: [] };
+      const oldItems: any[] = Array.isArray(oldCache.items) ? oldCache.items : [];
+      const keptItems = oldItems.filter((it: any) => it?.feedId && validIds.has(it.feedId));
+      if (keptItems.length !== oldItems.length) {
+        await kv.set(ARTICLES_CACHE_KEY, { ts: Number(oldCache.ts || 0), items: keptItems });
+      }
+    } catch { /* ignore cache cleanup */ }
+    list = nextList;
+  } else {
+    let idFixed = false;
+    for (const f of list) {
+      const expectedId = feedIdForUrl(f.url);
+      if (f.id !== expectedId) {
+        f.id = expectedId;
+        idFixed = true;
+      }
+    }
+    if (idFixed) await kv.set(FEEDS_KEY, list);
+  }
+  directorySyncDone = true;
+  return list;
+}
 
 async function fetchFeedXmlRaw(url: string, timeoutMs: number): Promise<string> {
   const ctrl = new AbortController();
@@ -2765,7 +2773,7 @@ async function fetchAndParseFeed(url: string, feedId: string, timeoutMs = 6000) 
 }
 
 app.get(`${BASE}/feeds`, async (c) => {
-  const list = (await kv.get(FEEDS_KEY)) || [];
+  const list = await ensureVerifiedDirectorySynced();
   return c.json({ feeds: list });
 });
 
@@ -2788,6 +2796,83 @@ const ARTICLES_CACHE_KEY = "articles:latest";
 const MAX_LIVE_PER_REQUEST = 16;   // feeds fetched live per /articles call
 const LIVE_DEADLINE_MS = 9500;     // hard wall-clock budget for live fetching
 const CACHE_CAP = 2000;            // max cached articles kept
+
+let bgWarmRunning = false;
+let lastBgWarmAt = 0;
+function triggerBackgroundWarm(pool: any[]) {
+  const now = Date.now();
+  if (bgWarmRunning || now - lastBgWarmAt < 12000) return;
+  bgWarmRunning = true;
+  lastBgWarmAt = now;
+  setTimeout(async () => {
+    try {
+      const statusSnap: Record<string, any> = (await kv.get(FEED_STATUS_KEY)) || {};
+      const untested = pool.filter((f: any) => !statusSnap[f.id]?.lastOk && !statusSnap[f.id]?.lastFail);
+      if (untested.length === 0) return;
+      const batch = untested
+        .sort((a: any, b: any) => (PRIORITY_URLS.has(a.url) ? 0 : 1) - (PRIORITY_URLS.has(b.url) ? 0 : 1))
+        .slice(0, 20);
+      const parsedPerFeed: { feed: any; items: any[]; ok: boolean; err?: string }[] = [];
+      let bIdx = 0;
+      const BG_CONCURRENCY = 8;
+      await Promise.all(
+        Array.from({ length: BG_CONCURRENCY }, async () => {
+          while (bIdx < batch.length) {
+            const f = batch[bIdx++];
+            try {
+              const items = await fetchAndParseFeed(f.url, f.id, 5000);
+              parsedPerFeed.push({ feed: f, items, ok: true });
+            } catch (e) {
+              parsedPerFeed.push({ feed: f, items: [], ok: false, err: String(e).slice(0, 200) });
+            }
+          }
+        }),
+      );
+      // Merge atomically against latest KV state
+      const latestStatus: Record<string, any> = (await kv.get(FEED_STATUS_KEY)) || {};
+      const latestTags: Record<string, string[]> = (await kv.get(TAGS_KEY)) || {};
+      const latestRules: TagRule[] = (await kv.get(RULES_KEY)) || [];
+      const latestCacheObj = (await kv.get(ARTICLES_CACHE_KEY)) || { items: [] };
+      const cacheMap = new Map<string, any>(
+        (Array.isArray(latestCacheObj.items) ? latestCacheObj.items : []).map((it: any) => [it.id, it]),
+      );
+      const tsNow = Date.now();
+      for (const r of parsedPerFeed) {
+        if (r.ok) {
+          latestStatus[r.feed.id] = { ok: true, lastOk: tsNow };
+          for (const it of r.items.slice(0, 10)) {
+            const enriched = {
+              ...it,
+              source: r.feed.name || it.source,
+              sourceIcon: r.feed.icon || "📡",
+              category: r.feed.category || "",
+            };
+            const autoTags = applyRules(enriched, latestRules);
+            const userTags = latestTags[it.id] || [];
+            cacheMap.set(it.id, {
+              ...enriched,
+              tags: Array.from(new Set([...userTags, ...autoTags])),
+              autoTags,
+              readTime: `${Math.max(1, Math.ceil((it.content || "").length / 800))} دقیقه`,
+            });
+          }
+        } else {
+          const prev = latestStatus[r.feed.id] || {};
+          latestStatus[r.feed.id] = { ok: false, error: r.err, lastOk: prev.lastOk, lastFail: tsNow };
+        }
+      }
+      const nextItems = [...cacheMap.values()]
+        .sort((a, b) => safeDateMs(b.date) - safeDateMs(a.date))
+        .slice(0, CACHE_CAP);
+      await kv.set(FEED_STATUS_KEY, latestStatus);
+      await kv.set(ARTICLES_CACHE_KEY, { ts: tsNow, items: nextItems });
+    } catch (err) {
+      console.log("background warm error:", String(err));
+    } finally {
+      bgWarmRunning = false;
+    }
+  }, 150);
+}
 
 app.post(`${BASE}/feeds`, async (c) => {
   try {
@@ -2938,28 +3023,7 @@ app.delete(`${BASE}/feeds/:id`, async (c) => {
 });
 
 app.get(`${BASE}/articles`, async (c) => {
-  let list: any[] = (await kv.get(FEEDS_KEY)) || [];
-  if (list.length === 0) {
-    list = DEFAULT_BOOTSTRAP_FEEDS.map((f) => ({
-      id: feedIdForUrl(f.url),
-      url: f.url,
-      name: f.name,
-      icon: f.icon,
-      category: f.category,
-    }));
-    await kv.set(FEEDS_KEY, list);
-  } else {
-    // Ensure all existing feeds have deterministic IDs so cached items stay linked
-    let idFixed = false;
-    for (const f of list) {
-      const expectedId = feedIdForUrl(f.url);
-      if (f.id !== expectedId) {
-        f.id = expectedId;
-        idFixed = true;
-      }
-    }
-    if (idFixed) await kv.set(FEEDS_KEY, list);
-  }
+  const list: any[] = await ensureVerifiedDirectorySynced();
 
   const readIds = new Set((await kv.get(READ_KEY)) || []);
   const starredIds = new Set((await kv.get(STARRED_KEY)) || []);
@@ -3085,6 +3149,11 @@ app.get(`${BASE}/articles`, async (c) => {
     read: readIds.has(it.id),
     starred: starredIds.has(it.id),
   }));
+
+  const hasUntested = pool.some((f: any) => !status[f.id]?.lastOk && !status[f.id]?.lastFail);
+  if (hasUntested && !feedIdParam) {
+    triggerBackgroundWarm(pool);
+  }
 
   return c.json({ articles: page, feedsCount: list.length, fetched: refreshed, total, status });
 });

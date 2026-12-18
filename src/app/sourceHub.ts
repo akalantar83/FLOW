@@ -190,35 +190,38 @@ export function probeUrls(siteUrl: string): string[] {
 export type CatalogEntry = DetectedSource & { description: string; tags?: string[] };
 
 export const CATALOG: CatalogEntry[] = [
-  // RSS — Iranian News Agencies & Sites (from Iranian_News_RSS_Feed_Directory)
-  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.irna.ir/rss", name: "ایرنا (IRNA)", icon: "🇮🇷", description: "خبرگزاری جمهوری اسلامی", tags: ["ایران", "خبرگزاری"] },
-  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.isna.ir/rss", name: "ایسنا (ISNA)", icon: "🇮🇷", description: "خبرگزاری دانشجویان ایران", tags: ["ایران", "خبرگزاری"] },
+  // RSS — Verified Iranian News Agencies & Sites
+  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.irna.ir/rss", name: "خبرگزاری جمهوری اسلامی (ایرنا)", icon: "🇮🇷", description: "خبرگزاری رسمی جمهوری اسلامی ایران", tags: ["ایران", "خبرگزاری"] },
+  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.isna.ir/rss", name: "خبرگزاری ایسنا", icon: "🇮🇷", description: "خبرگزاری دانشجویان ایران", tags: ["ایران", "خبرگزاری"] },
   { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.mehrnews.com/rss", name: "خبرگزاری مهر", icon: "🇮🇷", description: "اخبار ایران و جهان", tags: ["ایران", "خبرگزاری"] },
-  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.tasnimnews.com/fa/rss/feed/0/8/0/%D9%85%D9%87%D9%85%D8%AA%D8%B1%DB%8C%D9%86-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1", name: "تسنیم — مهم‌ترین اخبار", icon: "🇮🇷", description: "خبرگزاری بین‌المللی تسنیم", tags: ["ایران", "خبرگزاری"] },
-  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.farsnews.ir/rss", name: "خبرگزاری فارس", icon: "🇮🇷", description: "آخرین اخبار ایران و جهان", tags: ["ایران", "خبرگزاری"] },
   { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.yjc.ir/fa/rss/allnews", name: "باشگاه خبرنگاران جوان", icon: "🇮🇷", description: "کل اخبار باشگاه خبرنگاران جوان", tags: ["ایران", "خبرگزاری"] },
-  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.ilna.ir/fa/feeds/", name: "ایلنا (ILNA)", icon: "🇮🇷", description: "خبرگزاری کار ایران", tags: ["ایران", "اقتصاد"] },
+  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.ilna.ir/rss", name: "خبرگزاری ایلنا", icon: "🇮🇷", description: "خبرگزاری کار ایران", tags: ["ایران", "اقتصاد"] },
+  { kind: "rss", category: "خبرگزاری‌های ایران", url: "https://www.iribnews.ir/fa/rss/allnews", name: "خبرگزاری صدا و سیما", icon: "🇮🇷", description: "آخرین اخبار ایران و جهان", tags: ["ایران", "خبرگزاری"] },
   { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.khabaronline.ir/rss", name: "خبرآنلاین", icon: "📰", description: "پایگاه خبری تحلیلی خبرآنلاین", tags: ["ایران", "تحلیل"] },
   { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.tabnak.ir/fa/rss/allnews", name: "تابناک", icon: "📰", description: "سایت خبری تحلیلی تابناک", tags: ["ایران", "خبر"] },
   { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.asriran.com/fa/rss/allnews", name: "عصر ایران", icon: "📰", description: "پایگاه خبری تحلیلی عصر ایران", tags: ["ایران", "خبر"] },
   { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.entekhab.ir/fa/rss/allnews", name: "انتخاب", icon: "📰", description: "پایگاه خبری تحلیلی انتخاب", tags: ["ایران", "سیاست"] },
-  { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.eghtesadonline.com/fa/rss/allnews", name: "اقتصاد آنلاین", icon: "💹", description: "اخبار اقتصادی و بازار ایران", tags: ["اقتصاد", "بازار"] },
-  { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.varzesh3.com/rss/all", name: "ورزش سه", icon: "⚽", description: "اخبار لحظه‌ای فوتبال و ورزش ایران و جهان", tags: ["ورزش"] },
-  // RSS — International News (from international_news_rss_feeds.json)
-  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://feeds.bbci.co.uk/news/world/rss.xml", name: "BBC News (World)", icon: "🇬🇧", description: "پوشش جهانی اخبار از بی‌بی‌سی", tags: ["بین‌الملل", "جهان"] },
-  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.aljazeera.com/xml/rss/all.xml", name: "Al Jazeera English", icon: "🇶🇦", description: "اخبار خاورمیانه و جهان از الجزیره", tags: ["بین‌الملل", "خاورمیانه"] },
-  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.france24.com/en/rss", name: "France 24", icon: "🇫🇷", description: "اخبار بین‌المللی از فرانس ۲۴", tags: ["بین‌الملل", "اروپا"] },
-  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://rss.dw.com/rdf/rss-en-all", name: "Deutsche Welle (DW)", icon: "🇩🇪", description: "پوشش خبری دویچه‌وله آلمان", tags: ["بین‌الملل", "اروپا"] },
-  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.euronews.com/rss", name: "Euronews", icon: "🇪🇺", description: "اخبار اروپا و بین‌الملل", tags: ["بین‌الملل", "اروپا"] },
-  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.theguardian.com/world/rss", name: "The Guardian (World)", icon: "🇬🇧", description: "گزارش‌ها و تحلیل‌های جهانی گاردین", tags: ["بین‌الملل", "تحلیل"] },
+  { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.fararu.com/fa/rss/allnews", name: "فرارو", icon: "📰", description: "سایت خبری و تحلیلی فرارو", tags: ["ایران", "خبر"] },
+  { kind: "rss", category: "سایت‌های خبری ایران", url: "https://www.sharghdaily.com/fa/rss/allnews", name: "روزنامه شرق", icon: "📰", description: "روزنامه و پایگاه تحلیلی شرق", tags: ["ایران", "تحلیل"] },
+  { kind: "rss", category: "اقتصاد ایران", url: "https://donya-e-eqtesad.com/fa/rss/allnews", name: "دنیای اقتصاد", icon: "💹", description: "روزنامه و مرجع اقتصادی ایران", tags: ["اقتصاد", "بازار"] },
+  { kind: "rss", category: "اقتصاد ایران", url: "https://www.eghtesadonline.com/rss", name: "اقتصاد آنلاین", icon: "💹", description: "اخبار اقتصادی و بازار ایران", tags: ["اقتصاد", "بازار"] },
+  { kind: "rss", category: "اقتصاد ایران", url: "https://ecoiran.com/feeds/", name: "اکوایران", icon: "💹", description: "تلویزیون اینترنتی اقتصاد ایران", tags: ["اقتصاد", "بورس"] },
+  { kind: "rss", category: "فناوری ایران", url: "https://www.zoomit.ir/feed", name: "زومیت", icon: "💻", description: "بزرگ‌ترین مرجع فناوری فارسی", tags: ["تکنولوژی"] },
+  { kind: "rss", category: "فناوری ایران", url: "https://digiato.com/feed", name: "دیجیاتو", icon: "🤖", description: "تحلیل و اخبار فناوری", tags: ["تکنولوژی"] },
+  { kind: "rss", category: "ورزش ایران", url: "https://www.khabarvarzeshi.com/rss", name: "خبر ورزشی", icon: "⚽", description: "اخبار فوتبال و ورزش ایران و جهان", tags: ["ورزش"] },
+  // RSS — Verified International & Thematic Feeds (FINAL_EXPANDED_RSS)
+  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.aljazeera.com/xml/rss/all.xml", name: "Al Jazeera", icon: "🇶🇦", description: "اخبار خاورمیانه و جهان از الجزیره", tags: ["بین‌الملل", "خاورمیانه"] },
+  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.euronews.com/rss?format=mrss&level=theme&name=news", name: "Euronews", icon: "🇪🇺", description: "اخبار اروپا و بین‌الملل", tags: ["بین‌الملل", "اروپا"] },
+  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.theguardian.com/world/rss", name: "The Guardian", icon: "🇬🇧", description: "گزارش‌ها و تحلیل‌های جهانی گاردین", tags: ["بین‌الملل", "تحلیل"] },
   { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", name: "The New York Times (World)", icon: "🇺🇸", description: "اخبار جهان از نیویورک تایمز", tags: ["بین‌الملل", "آمریکا"] },
-  // RSS — Persian general
-  { kind: "rss", category: "عمومی فارسی", url: "https://feeds.bbci.co.uk/persian/rss.xml", name: "BBC فارسی", icon: "🌐", description: "اخبار جامع از BBC فارسی", tags: ["خبر", "بین‌الملل"] },
-  { kind: "rss", category: "عمومی فارسی", url: "https://parsi.euronews.com/rss", name: "یورونیوز فارسی", icon: "🇪🇺", description: "اخبار اروپا و جهان", tags: ["خبر"] },
-  { kind: "rss", category: "عمومی فارسی", url: "https://rss.dw.com/xml/rss-per-all", name: "دویچه‌وله فارسی", icon: "🇩🇪", description: "خبرگزاری آلمانی", tags: ["خبر"] },
-  // RSS — Persian tech
-  { kind: "rss", category: "فناوری", url: "https://www.zoomit.ir/feed/", name: "زومیت", icon: "💻", description: "بزرگ‌ترین مرجع فناوری فارسی", tags: ["تکنولوژی"] },
-  { kind: "rss", category: "فناوری", url: "https://digiato.com/feed", name: "دیجیاتو", icon: "🤖", description: "تحلیل و اخبار فناوری", tags: ["تکنولوژی"] },
+  { kind: "rss", category: "رسانه‌های بین‌المللی", url: "https://www.independent.co.uk/rss", name: "The Independent", icon: "🇬🇧", description: "اخبار بین‌الملل ایندیپندنت", tags: ["بین‌الملل", "بریتانیا"] },
+  { kind: "rss", category: "مالی و اقتصادی جهان", url: "https://feeds.bloomberg.com/markets/news.rss", name: "Bloomberg Markets", icon: "📈", description: "اخبار بازارهای مالی و اقتصاد جهان", tags: ["مالی", "اقتصاد"] },
+  { kind: "rss", category: "مالی و اقتصادی جهان", url: "https://www.ft.com/rss/home", name: "Financial Times", icon: "📊", description: "گزارش‌های اقتصادی فایننشال تایمز", tags: ["مالی", "جهان"] },
+  { kind: "rss", category: "نظامی و دفاعی", url: "https://breakingdefense.com/feed/", name: "Breaking Defense", icon: "🛡️", description: "تحلیل‌های دفاعی و نظامی جهان", tags: ["دفاعی", "نظامی"] },
+  { kind: "rss", category: "فضا و هوانوردی", url: "https://www.space.com/feeds/all", name: "Space.com", icon: "🚀", description: "اخبار فضایی و اکتشافات نجومی", tags: ["فضا", "علم"] },
+  { kind: "rss", category: "دیجیتال و فناوری", url: "https://techcrunch.com/feed/", name: "TechCrunch", icon: "💡", description: "اخبار استارتاپ‌ها و فناوری", tags: ["دیجیتال", "فناوری"] },
+  { kind: "rss", category: "دیجیتال و فناوری", url: "https://feeds.arstechnica.com/arstechnica/index", name: "Ars Technica", icon: "🔧", description: "تحلیل عمیق فناوری و علم", tags: ["تک", "تخصصی"] },
+  { kind: "rss", category: "ورزشی جهان", url: "https://www.espn.com/espn/rss/news", name: "ESPN", icon: "🏆", description: "آخرین اخبار ورزشی جهان", tags: ["ورزش"] },
   // YouTube
   { kind: "youtube", category: "ویدیو", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXuqSBlHAE6Xw-yeJA0Tunw", name: "Linus Tech Tips", icon: "📺", description: "ویدیوهای تکنولوژی LTT" },
   { kind: "youtube", category: "ویدیو", url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCBJycsmduvYEL83R_U4JriQ", name: "Marques Brownlee (MKBHD)", icon: "📺", description: "نقد گجت‌های پرچم‌دار" },
@@ -231,10 +234,6 @@ export const CATALOG: CatalogEntry[] = [
   { kind: "reddit", category: "گفتگو", url: "https://www.reddit.com/r/programming/.rss", name: "r/programming", icon: "🤖", description: "بحث‌های توسعه‌دهندگان" },
   // GitHub
   { kind: "github", category: "توسعه", url: "https://github.com/facebook/react/releases.atom", name: "React Releases", icon: "🐙", description: "نسخه‌های جدید React" },
-  // Tech English
-  { kind: "rss", category: "تک جهانی", url: "https://feeds.arstechnica.com/arstechnica/index", name: "Ars Technica", icon: "🔧", description: "Deep tech analysis" },
-  { kind: "rss", category: "تک جهانی", url: "https://www.theverge.com/rss/index.xml", name: "The Verge", icon: "🎯", description: "Technology, science, art" },
-  { kind: "rss", category: "تک جهانی", url: "https://hnrss.org/frontpage", name: "Hacker News", icon: "🟧", description: "Tech community curated" },
 ];
 
 export const KIND_META: Record<SourceKind, { label: string; icon: string; color: string }> = {

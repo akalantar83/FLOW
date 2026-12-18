@@ -2,21 +2,24 @@ import { api } from "./api";
 import { SEED_FEEDS } from "./feedsData";
 import { INTL_FEEDS } from "./internationalFeeds";
 
-// One-time authoritative reseed of the media directory from the bundled CSV
-// (src/imports/media_rss_directory_iran_expanded_2026-07-17.csv).
-// Bumping this version wipes the existing feed list and re-imports everything,
-// split into domestic Iran vs. international sources.
-export const DIRECTORY_VERSION = "media-directory-2026-11-16-v3";
+// Authoritative directory version synced with verified FINAL_EXPANDED_RSS + verified Iranian feeds.
+export const DIRECTORY_VERSION = "verified-2026-12-18-v4";
 const LS_KEY = "kian.mediaDirectory.version";
-// Legacy first-run flag used by InternationalNewsScreen — set it so the old
-// per-screen importer becomes a no-op after the global reseed.
 const LEGACY_INTL_KEY = "kian.mobile.intlFeedsImported.v1";
 
 export function directorySeeded(): boolean {
   try { return localStorage.getItem(LS_KEY) === DIRECTORY_VERSION; } catch { return false; }
 }
 
-// Build the full payload: domestic first, then international.
+export function normalizeFeedUrlKey(url: string): string {
+  return String(url || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/(www\.)?/, "")
+    .replace(/\/+$/, "");
+}
+
+// Build the full categorized payload: verified domestic Iran first, then verified international/thematic by region.
 export function buildDirectoryPayload(): { url: string; name: string; icon?: string; category?: string }[] {
   const domestic = SEED_FEEDS.map(f => ({
     url: f.url,
@@ -28,27 +31,28 @@ export function buildDirectoryPayload(): { url: string; name: string; icon?: str
     url: f.url,
     name: f.nameFa || f.name,
     icon: f.flag || "🌐",
-    category: `بین‌الملل · ${f.countryName} · ${f.categoryFa}`,
+    category: `بین‌الملل · ${f.region || "بین‌المللی"}`,
   }));
-  // Dedupe by url (domestic wins on collision).
+  // Dedupe by normalized URL (domestic wins on collision).
   const seen = new Set<string>();
   const out: { url: string; name: string; icon?: string; category?: string }[] = [];
   for (const item of [...domestic, ...international]) {
-    if (!item.url || seen.has(item.url)) continue;
-    seen.add(item.url);
+    if (!item.url) continue;
+    const key = normalizeFeedUrlKey(item.url);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
     out.push(item);
   }
   return out;
 }
 
-// Guard against concurrent runs (React StrictMode double-invokes mount effects,
-// and multiple screens may trigger a seed) — a clear() racing a bulkAdd() would
-// corrupt the feed list and abort in-flight requests.
 let inFlight: Promise<number> | null = null;
 
 /**
- * Wipe all current feeds and re-import the full CSV directory. Runs at most once
- * per DIRECTORY_VERSION. Returns the number of feeds imported (0 if skipped).
+ * Ensure the verified categorized media directory is synced.
+ * Note: The server automatically upgrades `feeds:list` on boot/request via
+ * `meta:feed_directory_version`; when `force` is false and the server already
+ * has feeds, this completes without wiping existing subscriptions.
  */
 export function seedMediaDirectory(opts: { force?: boolean } = {}): Promise<number> {
   if (!opts.force && directorySeeded()) return Promise.resolve(0);
@@ -73,13 +77,11 @@ async function doSeed(force = false): Promise<number> {
     } catch { /* proceed with seed */ }
   }
 
-  // 1) Remove every existing source/link only when forcing a full reseed.
   if (force) {
     await api.clearFeeds();
   }
 
-  // 2) Bulk-add in chunks to stay within request-size limits.
-  const CHUNK = 100;
+  const CHUNK = 120;
   let added = 0;
   for (let i = 0; i < payload.length; i += CHUNK) {
     const slice = payload.slice(i, i + CHUNK);
