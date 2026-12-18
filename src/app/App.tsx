@@ -68,6 +68,7 @@ import {
   type FocusMode, type Topic, type Combinator,
 } from "./topics";
 import { TopicBuilder } from "./components/TopicBuilder";
+import { FloatingAiAssistant } from "./components/FloatingAiAssistant";
 import {
   MobileShell, HomeScreen, DiscoverScreen, SavedScreen, TopicsScreen, MeScreen, NotesScreen, NoteEditorScreen, SettingsScreen, HistoryScreen, NotificationsScreen, ProfileSettingsScreen, CategoryScreen, DailyBriefingScreen, ReadingStatsScreen, SourceScreen, InternationalNewsScreen,
   MobileReader, useIsMobile, SearchSheet,
@@ -209,7 +210,7 @@ export default function App() {
     }
   });
   const [timelineTopic, setTimelineTopic] = useState<TopicQuery | null>(null);
-  const [activeAiModel, setActiveAiModel] = useState<string>("gpt-6.1-sol");
+  const [activeAiModel, setActiveAiModel] = useState<string>("gpt-6-astra");
 
   useEffect(() => {
     let active = true;
@@ -1183,6 +1184,17 @@ export default function App() {
                 open={mobileWhatsNewOpen}
                 onClose={() => setMobileWhatsNewOpen(false)}
               />
+              <FloatingAiAssistant
+                variant="mobile"
+                workspaceTab={workspaceTab}
+                activeView={activeView}
+                showStats={mobileStatsOpen}
+                showDigest={mobileBriefingOpen}
+                articles={mobileItems}
+                selectedArticle={mobileSelected}
+                activeAiModel={activeAiModel}
+                onOpenNotes={() => setMobileNotesOpen(true)}
+              />
             </>
           }
         />
@@ -1514,6 +1526,17 @@ export default function App() {
           در حال جستجو در متن مقالات...
         </div>
       )}
+      <FloatingAiAssistant
+        variant="desktop"
+        workspaceTab={workspaceTab}
+        activeView={activeView}
+        showStats={showStats}
+        showDigest={showDigest}
+        articles={filtered}
+        selectedArticle={selected}
+        activeAiModel={activeAiModel}
+        onOpenNotes={() => setNotesOpen(true)}
+      />
     </div>
     </>
   );

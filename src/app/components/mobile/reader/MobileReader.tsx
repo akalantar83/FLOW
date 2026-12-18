@@ -21,6 +21,7 @@ import { relatedTo } from "../utils/related";
 import { addHighlight, getHighlights, removeHighlight, splitWithHighlights } from "../utils/highlights";
 import { bionicNodes } from "../utils/bionic";
 import { detectTextDir } from "../../../motionChoreography";
+import { UnifiedExplanationPanel } from "../../UnifiedExplanationPanel";
 
 type Props = {
   article: Article | null;
@@ -329,6 +330,14 @@ export function MobileReader({ article, onClose, onToggleSave, onAddNote, pool, 
 
               <div className="mt-3">
                 <QualityInsights article={article} />
+              </div>
+
+              <div className="mt-3">
+                <UnifiedExplanationPanel
+                  article={article}
+                  contentText={baseContent}
+                  variant="mobile"
+                />
               </div>
 
               {article.image && (

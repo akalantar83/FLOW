@@ -430,7 +430,7 @@ export function getNodeVisualBadges(node: FlowNode): string[] {
       badges.push("فوری ⬅ کارت قرمز | عادی ⬅ صف");
       break;
     case "ai_composer":
-      badges.push("مدل gpt-6.1-sol");
+      badges.push("مدل gpt-6-astra");
       badges.push(
         p.toneStyle === "breaking"
           ? "لحن: فوری"

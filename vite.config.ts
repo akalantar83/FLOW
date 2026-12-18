@@ -58,8 +58,26 @@ function localApiMiddleware() {
       webRes.headers.forEach((value, key) => {
         res.setHeader(key, value)
       })
-      const arrayBuf = await webRes.arrayBuffer()
-      res.end(Buffer.from(arrayBuf))
+      const ctype = (webRes.headers.get('content-type') || '').toLowerCase()
+      if (ctype.includes('text/event-stream') && webRes.body) {
+        res.flushHeaders?.()
+        const reader = webRes.body.getReader()
+        try {
+          while (true) {
+            const { done, value } = await reader.read()
+            if (done) break
+            if (value && value.length > 0) {
+              res.write(Buffer.from(value))
+            }
+          }
+        } finally {
+          reader.releaseLock()
+          res.end()
+        }
+      } else {
+        const arrayBuf = await webRes.arrayBuffer()
+        res.end(Buffer.from(arrayBuf))
+      }
     } catch (err) {
       console.error('Local API middleware error:', err)
       if (!res.headersSent) {

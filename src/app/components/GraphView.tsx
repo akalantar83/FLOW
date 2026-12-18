@@ -1013,7 +1013,7 @@ export function GraphView({ articles, loading, onRefresh }: Props) {
           <button
             onClick={openAndGenerateSituationBrief}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-lg shadow-sm font-medium transition"
-            title="نگارش خودکار گزارش تحلیلی یک‌صفحه‌ای از وضعیت فعلی گراف با هوش مصنوعی (gpt-6.1-sol)"
+            title="نگارش خودکار گزارش تحلیلی یک‌صفحه‌ای از وضعیت فعلی گراف با هوش مصنوعی (gpt-6-astra)"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>گزارش وضعیت گراف (AI)</span>
@@ -1513,7 +1513,7 @@ export function GraphView({ articles, loading, onRefresh }: Props) {
                   <div className="p-3 rounded-xl bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/40 dark:to-violet-950/30 border border-indigo-200 dark:border-indigo-900/50">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-semibold text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5" /> کالبدشکافی اختلاف روایت (gpt-6.1-sol)
+                        <Sparkles className="w-3.5 h-3.5" /> کالبدشکافی اختلاف روایت (gpt-6-astra)
                       </span>
                       <button
                         onClick={() => runAiClusterDivergence(selectedCluster)}
@@ -2435,11 +2435,11 @@ export function GraphView({ articles, loading, onRefresh }: Props) {
                 <span className="text-sm font-semibold">{briefData.headline}</span>
                 {briefLoading ? (
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                    <Loader2 className="w-3 h-3 animate-spin" /> در حال تکمیل با gpt-6.1-sol...
+                    <Loader2 className="w-3 h-3 animate-spin" /> در حال تکمیل با gpt-6-astra...
                   </span>
                 ) : (
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                    {briefData.isAi ? "تولیدشده با gpt-6.1-sol" : "تحلیل ساختاریافته گراف"}
+                    {briefData.isAi ? "تولیدشده با gpt-6-astra" : "تحلیل ساختاریافته گراف"}
                   </span>
                 )}
               </div>

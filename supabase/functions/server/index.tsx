@@ -22,7 +22,9 @@ import {
 } from "./feedParser";
 import {
   aiChat,
+  aiChatStream,
   type ChatMsg,
+  getAiConfig,
   getDefaultAiSettings,
   getPublicAiStatus,
   verifyAiCredentials,
@@ -544,31 +546,46 @@ async function freeTranslate(text: string, to = "fa"): Promise<string> {
   return out.join(" ");
 }
 
-// Cache-first translate: KV cache → free engine → AI fallback. Always caches.
+// Cache-first translate: KV cache → active AI model (gpt-6-astra) → free engine fallback.
 async function cachedTranslate(text: string, to: string, userId?: string): Promise<string> {
   const src = String(text || "");
   if (!src.trim()) return src;
-  const key = `tr2:${to}:${src.length}:${simpleHash(src)}`;
+  const key = `tr3:${to}:${src.length}:${simpleHash(src)}`;
   try {
     const cached = await kv.get(key);
     if (typeof cached === "string" && cached) return cached;
   } catch { /* ignore cache read errors */ }
 
   let tr = "";
-  try {
-    tr = await freeTranslate(src, to);
-  } catch {
-    // Last resort: token-based AI (only when every free engine failed).
+  const cfg = await getAiConfig(userId);
+  if (cfg.key) {
     try {
-      const target = to === "fa" ? "فارسی" : "انگلیسی";
+      const target = to === "fa" ? "فارسی روان و حرفه‌ای روزنامه‌نگاری" : "English";
       tr = await aiChat(
         [
-          { role: "system", content: `تو یک مترجم حرفه‌ای هستی. متن ورودی را به ${target} ترجمه کن و فقط متن ترجمه‌شده را با حفظ پاراگراف‌بندی برگردان.` },
+          {
+            role: "system",
+            content:
+              `تو مترجم ارشد تحریریه هستی. متن ورودی را با دقت اصطلاحات سیاسی، اقتصادی و فناوری به ${target} ترجمه کن. ` +
+              "فقط متن ترجمه‌شده را با حفظ پاراگراف‌بندی برگردان و هیچ توضیح اضافه‌ای ننویس.",
+          },
           { role: "user", content: clampText(src, 8000) },
         ],
-        { maxTokens: 2000, temperature: 0.2, userId },
+        { maxTokens: 2400, temperature: 0.2, userId, timeoutMs: 60000 },
       );
-    } catch (e) { console.log("translate AI fallback failed:", String(e)); tr = ""; }
+    } catch (e) {
+      console.log("ai translate primary failed, falling back to freeTranslate:", String(e));
+      tr = "";
+    }
+  }
+
+  if (!tr || !tr.trim()) {
+    try {
+      tr = await freeTranslate(src, to);
+    } catch (e) {
+      console.log("freeTranslate fallback failed:", String(e));
+      tr = "";
+    }
   }
 
   if (tr && tr.trim()) {
@@ -619,8 +636,8 @@ function extractJsonArray(text: string): any[] {
   return Array.isArray(parsed) ? parsed : [];
 }
 
-// Batch-translate many short strings (e.g. headlines). Each item goes through
-// the free engine + KV cache (cachedTranslate), run with bounded concurrency.
+// Batch-translate strings (headlines or article paragraphs) using KV cache first,
+// then single-shot batched gpt-6-astra translation per chunk, with per-item fallback.
 app.post(`${BASE}/ai/translate-batch`, async (c) => {
   try {
     const { texts = [], to = "fa" } = await c.req.json();
@@ -628,10 +645,323 @@ app.post(`${BASE}/ai/translate-batch`, async (c) => {
     if (arr.length === 0) return c.json({ texts: [] });
     const target = to === "en" ? "en" : "fa";
     const uid = studioUser(c);
-    const results = await mapPool(arr, 6, (t) => (t.trim() ? cachedTranslate(t, target, uid) : Promise.resolve(t)));
-    return c.json({ texts: results });
+    const out: string[] = [...arr];
+    const missingIdx: number[] = [];
+
+    // Check KV cache for every non-empty string first
+    await mapPool(arr, 8, async (t, i) => {
+      if (!t.trim()) return;
+      const key = `tr3:${target}:${t.length}:${simpleHash(t)}`;
+      try {
+        const cached = await kv.get(key);
+        if (typeof cached === "string" && cached) {
+          out[i] = cached;
+          return;
+        }
+      } catch { /* ignore */ }
+      missingIdx.push(i);
+    });
+
+    const cfg = await getAiConfig(uid);
+    if (missingIdx.length > 0 && cfg.key) {
+      const targetLabel = target === "fa" ? "فارسی روان و دقیق روزنامه‌نگاری" : "English";
+      for (let offset = 0; offset < missingIdx.length; offset += 12) {
+        const chunkIndices = missingIdx.slice(offset, offset + 12);
+        const chunkTexts = chunkIndices.map((idx) => clampText(arr[idx], 1500));
+        try {
+          const reply = await aiChat(
+            [
+              {
+                role: "system",
+                content:
+                  `تو مترجم ارشد خبر هستی. یک آرایهٔ JSON از رشته‌ها دریافت می‌کنی. ` +
+                  `هر عنصر را به ${targetLabel} ترجمه کن و فقط و فقط یک آرایهٔ JSON با دقیقاً همان تعداد و ترتیب برگردان (بدون هیچ توضیح اضافه).`,
+              },
+              { role: "user", content: JSON.stringify(chunkTexts) },
+            ],
+            { maxTokens: 3200, temperature: 0.2, userId: uid, timeoutMs: 75000 },
+          );
+          const translatedArr = extractJsonArray(reply);
+          if (translatedArr.length === chunkIndices.length) {
+            await Promise.all(
+              chunkIndices.map(async (origIdx, j) => {
+                const tr = String(translatedArr[j] || "").trim();
+                if (tr) {
+                  out[origIdx] = tr;
+                  const key = `tr3:${target}:${arr[origIdx].length}:${simpleHash(arr[origIdx])}`;
+                  try { await kv.set(key, tr); } catch { /* ignore */ }
+                }
+              }),
+            );
+            continue;
+          }
+        } catch (e) {
+          console.log("batch AI translate chunk failed, falling back per item:", String(e));
+        }
+
+        await mapPool(chunkIndices, 4, async (origIdx) => {
+          out[origIdx] = await cachedTranslate(arr[origIdx], target, uid);
+        });
+      }
+    } else if (missingIdx.length > 0) {
+      await mapPool(missingIdx, 6, async (origIdx) => {
+        out[origIdx] = await cachedTranslate(arr[origIdx], target, uid);
+      });
+    }
+
+    return c.json({ texts: out });
   } catch (e) {
     console.log("ai/translate-batch error:", String(e));
+    return c.json({ error: String(e) }, 500);
+  }
+});
+
+// Unified Article Explanation (ترجمه/توضیح یکپارچه خبر با gpt-6-astra)
+app.post(`${BASE}/ai/explain`, async (c) => {
+  try {
+    const {
+      title = "",
+      content = "",
+      source = "",
+      date = "",
+      category = "",
+      related = [],
+    } = await c.req.json();
+    const cleanTitle = String(title || "").trim();
+    const body = clampText(String(content || ""), 6500);
+    if (!cleanTitle && !body) return c.json({ error: "title or content required" }, 400);
+
+    const relatedLines = (Array.isArray(related) ? related : [])
+      .slice(0, 5)
+      .map((r: any, i: number) => `${i + 1}. [${String(r?.source || "").slice(0, 40)}] ${String(r?.title || "").slice(0, 180)}`)
+      .join("\n");
+
+    const sys =
+      "تو سردبیر و تحلیلگر ارشد رسانه در پلتفرم کیان هستی. دربارهٔ خبر ورودی (به هر زبانی که باشد)، یک «توضیح یکپارچه و جامع» به فارسی روان و حرفه‌ای بنویس که هم ترجمه و معنای دقیق خبر، هم زمینه و ریشه، هم پیامدهای تحلیلی و هم زاویه دید رسانه‌ای آن را پوشش دهد.\n" +
+      "فقط و فقط یک شیء JSON معتبر برگردان با ساختار دقیق زیر:\n" +
+      "{\n" +
+      '  "headlineFa": "عنوان دقیق و طبیعی خبر به فارسی",\n' +
+      '  "executiveSummary": "خلاصهٔ یکپارچه و هستهٔ اصلی خبر در ۲ تا ۳ جملهٔ روشن",\n' +
+      '  "contextAndBackground": "پیشینه، زمینه و چرایی شکل‌گیری این رویداد",\n' +
+      '  "analyticalTakeaways": ["نکته یا پیامد تحلیلی ۱", "نکته یا پیامد تحلیلی ۲", "نکته یا پیامد تحلیلی ۳"],\n' +
+      '  "entitiesAndActors": [{"name": "نام شخص/نهاد/کشور", "role": "نقش کوتاه در این خبر"}],\n' +
+      '  "crossSourceAngle": "تحلیل لحن، سوگیری احتمالی و مقایسه با پوشش سایر منابع",\n' +
+      '  "sentimentTone": "مثبت | منفی | خنثی | انتقادی | هشداردهنده"\n' +
+      "}";
+
+    const user =
+      `منبع: ${String(source || "نامشخص").slice(0, 80)} | زمان: ${String(date || "—").slice(0, 40)} | دسته: ${String(category || "عمومی").slice(0, 50)}\n` +
+      `عنوان: ${cleanTitle}\n\n` +
+      `متن:\n${body}` +
+      (relatedLines ? `\n\nخبرهای مرتبط در رصد:\n${relatedLines}` : "");
+
+    const reply = await aiChat(
+      [{ role: "system", content: sys }, { role: "user", content: user }],
+      { maxTokens: 2000, temperature: 0.3, userId: studioUser(c), timeoutMs: 75000 },
+    );
+    const parsed = extractJson(reply);
+    const cfg = await getAiConfig(studioUser(c));
+    return c.json({
+      explanation: {
+        headlineFa: String(parsed?.headlineFa || cleanTitle).trim(),
+        executiveSummary: String(parsed?.executiveSummary || "").trim(),
+        contextAndBackground: String(parsed?.contextAndBackground || "").trim(),
+        analyticalTakeaways: Array.isArray(parsed?.analyticalTakeaways)
+          ? parsed.analyticalTakeaways.map((x: any) => String(x).trim()).filter(Boolean).slice(0, 5)
+          : [],
+        entitiesAndActors: Array.isArray(parsed?.entitiesAndActors)
+          ? parsed.entitiesAndActors.slice(0, 6).map((e: any) => ({
+              name: String(e?.name || "").trim(),
+              role: String(e?.role || "").trim(),
+            })).filter((e: any) => e.name)
+          : [],
+        crossSourceAngle: String(parsed?.crossSourceAngle || "").trim(),
+        sentimentTone: String(parsed?.sentimentTone || "خنثی").trim(),
+        model: cfg.model,
+        generatedAt: Date.now(),
+      },
+    });
+  } catch (e) {
+    console.log("ai/explain error:", String(e));
+    return c.json({ error: String(e) }, 500);
+  }
+});
+
+// Operational AI Dataset & Media Analytics Synthesis (تحلیل هوشمند داده‌های رصد با gpt-6-astra)
+app.post(`${BASE}/ai/analyze-data`, async (c) => {
+  try {
+    const body = await c.req.json();
+    const {
+      period = 30,
+      focusQuestion = "",
+      metrics = {},
+      topSources = [],
+      topTopics = [],
+      headlines = [],
+    } = body || {};
+
+    const sourceSummary = (Array.isArray(topSources) ? topSources : [])
+      .slice(0, 10)
+      .map((s: any) => `${String(s?.name || "").slice(0, 50)}: ${Number(s?.count || 0)}`)
+      .join("، ");
+    const topicSummary = (Array.isArray(topTopics) ? topTopics : [])
+      .slice(0, 10)
+      .map((t: any) => `${String(t?.name || "").slice(0, 40)}: ${Number(t?.count || 0)}`)
+      .join("، ");
+    const headlineList = (Array.isArray(headlines) ? headlines : [])
+      .slice(0, 40)
+      .map((h: any, i: number) => `${i + 1}. [${String(h?.source || "").slice(0, 35)} | ${String(h?.sentiment || "خنثی")}] ${String(h?.title || "").slice(0, 180)}`)
+      .join("\n");
+
+    const sys =
+      "تو دانشمند ارشد داده و تحلیلگر اتاق وضعیت رسانه در پلتفرم کیان هستی. داده‌های کمّی (KPIها، توزیع منابع، موضوعات و نسبت احساسات) و نمونه تیترها به تو داده می‌شود.\n" +
+      "وظیفه تو ارائهٔ یک تحلیل یکپارچه و داده‌محور به فارسی دقیق است. فقط و فقط یک شیء JSON معتبر با ساختار دقیق زیر برگردان:\n" +
+      "{\n" +
+      '  "headline": "تیتر کوتاه و گویای وضعیت داده‌ها",\n' +
+      '  "unifiedNarrative": "توضیح یکپارچه که آمار کمّی و جهت‌گیری محتوایی تیترها را به هم پیوند می‌دهد (۳ تا ۴ جمله)",\n' +
+      '  "dataDrivers": ["الگو یا محرک آماری ۱", "الگو یا محرک آماری ۲", "الگو یا محرک آماری ۳"],\n' +
+      '  "anomaliesAndRisks": ["ریسک، ناهنجاری یا نقطهٔ کور ۱", "ریسک، ناهنجاری یا نقطهٔ کور ۲"],\n' +
+      '  "recommendations": ["توصیهٔ عملیاتی ۱", "توصیهٔ عملیاتی ۲", "توصیهٔ عملیاتی ۳"],\n' +
+      '  "mood": "positive" | "negative" | "neutral"\n' +
+      "}";
+
+    const user =
+      `بازهٔ تحلیل: ${period} روز اخیر\n` +
+      `شاخص‌ها: حجم کل=${metrics.totalArticles ?? 0} | منابع فعال=${metrics.activeSources ?? 0} | احساسات خالص=${metrics.netSentiment ?? 0} | نسبت مثبت=${metrics.positiveRatio ?? 0}% | نسبت منفی=${metrics.negativeRatio ?? 0}%\n` +
+      `منابع پربسامد: ${sourceSummary || "—"}\n` +
+      `موضوعات داغ: ${topicSummary || "—"}\n` +
+      (focusQuestion ? `سؤال محوری کاربر: ${String(focusQuestion).slice(0, 300)}\n` : "") +
+      `\nنمونه تیترها:\n${clampText(headlineList, 5000)}`;
+
+    const reply = await aiChat(
+      [{ role: "system", content: sys }, { role: "user", content: user }],
+      { maxTokens: 2000, temperature: 0.3, userId: studioUser(c), timeoutMs: 75000 },
+    );
+    const parsed = extractJson(reply);
+    const cfg = await getAiConfig(studioUser(c));
+    return c.json({
+      analysis: {
+        headline: String(parsed?.headline || "تحلیل یکپارچهٔ داده‌های رصد رسانه‌ای").trim(),
+        unifiedNarrative: String(parsed?.unifiedNarrative || "").trim(),
+        dataDrivers: Array.isArray(parsed?.dataDrivers) ? parsed.dataDrivers.map((x: any) => String(x).trim()).filter(Boolean).slice(0, 5) : [],
+        anomaliesAndRisks: Array.isArray(parsed?.anomaliesAndRisks) ? parsed.anomaliesAndRisks.map((x: any) => String(x).trim()).filter(Boolean).slice(0, 4) : [],
+        recommendations: Array.isArray(parsed?.recommendations) ? parsed.recommendations.map((x: any) => String(x).trim()).filter(Boolean).slice(0, 4) : [],
+        mood: ["positive", "negative", "neutral"].includes(parsed?.mood) ? parsed.mood : "neutral",
+        model: cfg.model,
+        generatedAt: Date.now(),
+      },
+    });
+  } catch (e) {
+    console.log("ai/analyze-data error:", String(e));
+    return c.json({ error: String(e) }, 500);
+  }
+});
+
+// Domain-Expert Streaming AI Assistant for کیان (FLOW)
+app.post(`${BASE}/ai/assistant`, async (c) => {
+  try {
+    const body = await c.req.json();
+    const message = clampText(String(body?.message || "").trim(), 6000);
+    if (!message) return c.json({ error: "message required" }, 400);
+
+    const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
+    const ctx = body?.context || {};
+    const wantStream = body?.stream !== false;
+    const uid = studioUser(c);
+    const cfg = await getAiConfig(uid);
+
+    const contextLines: string[] = [];
+    if (ctx.workspaceLabel) contextLines.push(`بخش فعال کاربر در برنامه: ${String(ctx.workspaceLabel).slice(0, 80)}`);
+    if (ctx.scope) contextLines.push(`محدودهٔ تمرکز انتخاب‌شده: ${String(ctx.scope).slice(0, 40)}`);
+    if (ctx.feedStats) {
+      const fs = ctx.feedStats;
+      contextLines.push(
+        `آمار جریان فعلی: ${fs.total ?? 0} مقاله کل، ${fs.unread ?? 0} خوانده‌نشده، ${fs.starred ?? 0} نشان‌شده، ${fs.sources ?? 0} منبع فعال` +
+          (fs.topSources?.length ? ` | منابع برتر: ${fs.topSources.slice(0, 6).join("، ")}` : "") +
+          (fs.topCategories?.length ? ` | دسته‌های غالب: ${fs.topCategories.slice(0, 6).join("، ")}` : ""),
+      );
+    }
+    if (ctx.activeArticle && (ctx.activeArticle.title || ctx.activeArticle.content)) {
+      const art = ctx.activeArticle;
+      contextLines.push(
+        `خبرِ بازشده توسط کاربر:\n` +
+          `- منبع: ${String(art.source || "نامشخص").slice(0, 60)} | زمان: ${String(art.date || "—").slice(0, 40)}\n` +
+          `- عنوان: ${String(art.title || "").slice(0, 260)}\n` +
+          `- متن/چکیده: ${clampText(String(art.content || art.preview || ""), 3200)}`,
+      );
+    }
+    if (Array.isArray(ctx.topHeadlines) && ctx.topHeadlines.length > 0) {
+      const list = ctx.topHeadlines
+        .slice(0, 25)
+        .map((h: any, i: number) => `${i + 1}. [${String(h?.source || "").slice(0, 35)}] ${String(h?.title || "").slice(0, 180)}`)
+        .join("\n");
+      contextLines.push(`آخرین تیترهای موجود در نمای فعلی:\n${clampText(list, 3800)}`);
+    }
+
+    const sysPrompt =
+      "تو «دستیار هوشمند کیان» هستی؛ تحلیلگر ارشد اخبار، رصد رسانه‌ای، روزنامه‌نگاری داده، ترجمهٔ دقیق چندزبانه (انگلیسی/عربی/عبری/فارسی) و سردبیر تولید محتوای چندسکویی در پلتفرم «کیان (FLOW)».\n" +
+      "تخصص‌های محوری تو:\n" +
+      "۱. تحلیل عمیق داده‌های خبری، شناسایی روندها، احساسات، الگوهای پوشش و نقاط کور رسانه‌ای.\n" +
+      "۲. مقایسهٔ روایت رسانه‌های داخلی و بین‌المللی و کشف واژگان جهت‌دار.\n" +
+      "۳. ترجمهٔ دقیق و حرفه‌ای خبرها به فارسی روان و ارائهٔ «توضیح یکپارچه» شامل هسته خبر، پیشینه، بازیگران و پیامدها.\n" +
+      "۴. ایده‌پردازی و نگارش پیش‌نویس استاندارد برای کانال‌های تلگرام، بله، ایتا، روبیکا، لینکدین، X، اینستاگرام و وب‌سایت.\n\n" +
+      "اصول پاسخ‌گویی:\n" +
+      "- همیشه به زبان پرسش کاربر (به‌طور پیش‌فرض فارسی حرفه‌ای، دقیق و خوش‌خوان) پاسخ بده.\n" +
+      "- مستقیماً به داده‌ها، تیترها و خبر واقعی موجود در زمینهٔ پیوست‌شده استناد کن و از کلی‌گویی پرهیز کن.\n" +
+      "- اگر برای ساختاردهی بهتر است، از تیترهای کوتاه (###) و بولت‌پوینت‌های تمیز استفاده کن.\n\n" +
+      (contextLines.length > 0 ? `=== زمینهٔ زندهٔ برنامه ===\n${contextLines.join("\n\n")}` : "");
+
+    const msgs: ChatMsg[] = [{ role: "system", content: sysPrompt }];
+    for (const h of history) {
+      const role = h?.role === "assistant" || h?.role === "ai" ? "assistant" : "user";
+      const txt = clampText(String(h?.text || h?.content || "").trim(), 2500);
+      if (txt) msgs.push({ role, content: txt });
+    }
+    msgs.push({ role: "user", content: message });
+
+    if (!wantStream) {
+      const reply = await aiChat(msgs, { maxTokens: 2800, temperature: 0.35, userId: uid, timeoutMs: 90000 });
+      return c.json({ reply, model: cfg.model });
+    }
+
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream({
+      async start(controller) {
+        const sendEvent = (obj: Record<string, any>) => {
+          try {
+            controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
+          } catch { /* controller already closed */ }
+        };
+        try {
+          sendEvent({ type: "meta", model: cfg.model });
+          const full = await aiChatStream(msgs, {
+            maxTokens: 3000,
+            temperature: 0.35,
+            userId: uid,
+            timeoutMs: 95000,
+            signal: c.req.raw.signal,
+            onStatus: (phase) => sendEvent({ type: "status", phase }),
+            onDelta: (delta) => sendEvent({ type: "delta", delta }),
+          });
+          sendEvent({ type: "done", text: full, model: cfg.model });
+        } catch (err: any) {
+          sendEvent({ type: "error", error: String(err?.message || err) });
+        } finally {
+          try { controller.close(); } catch { /* ignore */ }
+        }
+      },
+    });
+
+    return new Response(stream, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "Connection": "keep-alive",
+      },
+    });
+  } catch (e) {
+    console.log("ai/assistant error:", String(e));
     return c.json({ error: String(e) }, 500);
   }
 });

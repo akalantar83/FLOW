@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import * as kv from "./kv_store.tsx";
 
-export const DEFAULT_AI_BASE = "https://api.artbloom.tech/v1";
-export const DEFAULT_AI_MODEL = "gpt-6.1-sol";
+export const DEFAULT_AI_BASE = "https://jarvisai.to/v1";
+export const DEFAULT_AI_MODEL = "gpt-6-astra";
 
 export type ChatMsg = { role: "system" | "user" | "assistant"; content: string };
 
@@ -49,13 +49,15 @@ export function parseDotEnv(raw: string): Record<string, string> {
 }
 
 let cachedDotEnv: Record<string, string> | null = null;
+let cachedDotEnvCwd: string | null = null;
 
 export function resetDotEnvCacheForTests(): void {
   cachedDotEnv = null;
+  cachedDotEnvCwd = null;
 }
 
 export function loadDotEnvFiles(cwd = process.cwd()): Record<string, string> {
-  if (cachedDotEnv) return cachedDotEnv;
+  if (cachedDotEnv && cachedDotEnvCwd === cwd) return cachedDotEnv;
   const merged: Record<string, string> = {};
   for (const filename of [".env", ".env.local"]) {
     try {
@@ -69,6 +71,7 @@ export function loadDotEnvFiles(cwd = process.cwd()): Record<string, string> {
     }
   }
   cachedDotEnv = merged;
+  cachedDotEnvCwd = cwd;
   return merged;
 }
 
@@ -93,6 +96,11 @@ export function normalizeAiBase(raw?: string, fallbackBase = DEFAULT_AI_BASE): s
 
 export function toDisplayBase(raw?: string): string {
   return normalizeAiBase(raw).replace(/\/v\d+\/?$/, "");
+}
+
+export function shouldUseResponsesApi(baseUrl: string): boolean {
+  const normalized = String(baseUrl || "").toLowerCase();
+  return normalized.includes("jarvisai.to") || normalized.includes("/responses");
 }
 
 export function getDefaultAiSettings(envMap?: Record<string, string | undefined>): {
@@ -175,13 +183,38 @@ export async function getPublicAiStatus(
   };
 }
 
+function extractTextFromResponseObject(obj: any): string {
+  if (!obj || typeof obj !== "object") return "";
+  if (typeof obj.output_text === "string" && obj.output_text.trim()) {
+    return obj.output_text.trim();
+  }
+  if (Array.isArray(obj.output)) {
+    const parts: string[] = [];
+    for (const item of obj.output) {
+      if (item?.type === "message" && Array.isArray(item.content)) {
+        for (const c of item.content) {
+          if (typeof c?.text === "string") parts.push(c.text);
+        }
+      } else if (typeof item?.text === "string") {
+        parts.push(item.text);
+      }
+    }
+    const joined = parts.join("").trim();
+    if (joined) return joined;
+  }
+  return "";
+}
+
 export function extractAssistantContent(rawText: string): string {
   const raw = String(rawText || "").trim();
   if (!raw) throw new Error("AI upstream returned empty body");
 
-  // Support SSE streamed responses ("data: {...}") if an upstream streams chunks.
-  if (raw.startsWith("data:") || raw.includes("\ndata:")) {
-    let assembled = "";
+  // Support SSE streamed responses ("data: {...}") for both Chat Completions and Responses APIs.
+  if (raw.startsWith("data:") || raw.startsWith("event:") || raw.includes("\ndata:")) {
+    let assembledDelta = "";
+    let doneText = "";
+    let completedText = "";
+
     for (const line of raw.split(/\r?\n/)) {
       const trimmed = line.trim();
       if (!trimmed.startsWith("data:")) continue;
@@ -189,13 +222,26 @@ export function extractAssistantContent(rawText: string): string {
       if (!payload || payload === "[DONE]") continue;
       try {
         const chunk = JSON.parse(payload);
-        const delta = chunk?.choices?.[0]?.delta?.content ?? chunk?.choices?.[0]?.message?.content;
-        if (typeof delta === "string") assembled += delta;
+        // Responses API events
+        if (chunk?.type === "response.output_text.delta" && typeof chunk?.delta === "string") {
+          assembledDelta += chunk.delta;
+        } else if (chunk?.type === "response.output_text.done" && typeof chunk?.text === "string" && chunk.text.trim()) {
+          doneText = chunk.text.trim();
+        } else if (chunk?.type === "response.completed" && chunk?.response) {
+          const fromCompleted = extractTextFromResponseObject(chunk.response);
+          if (fromCompleted) completedText = fromCompleted;
+        } else {
+          // Standard Chat Completions SSE
+          const delta = chunk?.choices?.[0]?.delta?.content ?? chunk?.choices?.[0]?.message?.content;
+          if (typeof delta === "string") assembledDelta += delta;
+        }
       } catch {
         // Ignore malformed partial SSE frames
       }
     }
-    if (assembled.trim()) return assembled.trim();
+
+    const best = doneText || completedText || assembledDelta.trim();
+    if (best) return best;
   }
 
   let data: any;
@@ -204,6 +250,9 @@ export function extractAssistantContent(rawText: string): string {
   } catch {
     throw new Error(`AI upstream returned non-JSON: ${raw.slice(0, 200)}`);
   }
+
+  const fromResp = extractTextFromResponseObject(data);
+  if (fromResp) return fromResp;
 
   const msgContent = data?.choices?.[0]?.message?.content;
   if (typeof msgContent === "string" && msgContent.trim()) {
@@ -215,9 +264,6 @@ export function extractAssistantContent(rawText: string): string {
       .join("")
       .trim();
     if (joined) return joined;
-  }
-  if (typeof data?.output_text === "string" && data.output_text.trim()) {
-    return data.output_text.trim();
   }
 
   throw new Error(`AI upstream returned empty content: ${raw.slice(0, 200)}`);
@@ -246,9 +292,146 @@ export function buildChatPayload(
   return body;
 }
 
-export async function aiChat(
+export function buildResponsesPayload(
+  model: string,
   messages: ChatMsg[],
-  opts: { model?: string; maxTokens?: number; temperature?: number; userId?: string; timeoutMs?: number } = {},
+  opts: { stream?: boolean; maxOutputTokens?: number } = {},
+): Record<string, any> {
+  const sysParts: string[] = [];
+  const inputTurns: Array<{ role: "user" | "assistant"; content: string }> = [];
+
+  for (const m of messages) {
+    const txt = String(m?.content || "").trim();
+    if (!txt) continue;
+    if (m.role === "system") {
+      sysParts.push(txt);
+    } else {
+      inputTurns.push({
+        role: m.role === "assistant" ? "assistant" : "user",
+        content: txt,
+      });
+    }
+  }
+
+  if (inputTurns.length === 0) {
+    inputTurns.push({ role: "user", content: sysParts.join("\n\n") || "سلام" });
+  }
+
+  const payload: Record<string, any> = {
+    model,
+    stream: opts.stream ?? true,
+    input: inputTurns,
+  };
+  if (sysParts.length > 0) {
+    payload.instructions = sysParts.join("\n\n");
+  }
+  if (typeof opts.maxOutputTokens === "number" && opts.maxOutputTokens > 0) {
+    payload.max_output_tokens = opts.maxOutputTokens;
+  }
+  return payload;
+}
+
+async function consumeStreamingSse(
+  res: Response,
+  callbacks?: {
+    onDelta?: (delta: string) => void;
+    onStatus?: (phase: "thinking" | "writing") => void;
+  },
+): Promise<string> {
+  if (!res.body) {
+    const raw = await res.text();
+    return extractAssistantContent(raw);
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let assembledDelta = "";
+  let doneText = "";
+  let completedText = "";
+  let writingSignaled = false;
+  let thinkingSignaled = false;
+
+  const processLine = (line: string) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("data:")) return;
+    const payload = trimmed.slice(5).trim();
+    if (!payload || payload === "[DONE]") return;
+    try {
+      const chunk = JSON.parse(payload);
+      if (chunk?.type === "response.reasoning_summary_text.delta" || chunk?.type === "response.reasoning_text.delta") {
+        if (!thinkingSignaled && !writingSignaled) {
+          thinkingSignaled = true;
+          callbacks?.onStatus?.("thinking");
+        }
+        return;
+      }
+      if (chunk?.type === "response.output_text.delta" && typeof chunk?.delta === "string") {
+        if (!writingSignaled) {
+          writingSignaled = true;
+          callbacks?.onStatus?.("writing");
+        }
+        assembledDelta += chunk.delta;
+        callbacks?.onDelta?.(chunk.delta);
+        return;
+      }
+      if (chunk?.type === "response.output_text.done" && typeof chunk?.text === "string" && chunk.text.trim()) {
+        doneText = chunk.text.trim();
+        return;
+      }
+      if (chunk?.type === "response.completed" && chunk?.response) {
+        const txt = extractTextFromResponseObject(chunk.response);
+        if (txt) completedText = txt;
+        return;
+      }
+      const chatDelta = chunk?.choices?.[0]?.delta?.content;
+      if (typeof chatDelta === "string" && chatDelta) {
+        if (!writingSignaled) {
+          writingSignaled = true;
+          callbacks?.onStatus?.("writing");
+        }
+        assembledDelta += chatDelta;
+        callbacks?.onDelta?.(chatDelta);
+      }
+    } catch {
+      // Ignore partial or non-JSON SSE lines
+    }
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let nlIdx: number;
+    while ((nlIdx = buffer.indexOf("\n")) >= 0) {
+      const line = buffer.slice(0, nlIdx);
+      buffer = buffer.slice(nlIdx + 1);
+      processLine(line);
+    }
+  }
+  if (buffer.trim()) {
+    for (const line of buffer.split(/\r?\n/)) processLine(line);
+  }
+
+  const finalText = doneText || completedText || assembledDelta.trim();
+  if (!finalText) {
+    throw new Error("AI stream completed without assistant text");
+  }
+  return finalText;
+}
+
+export async function aiChatStream(
+  messages: ChatMsg[],
+  opts: {
+    model?: string;
+    maxTokens?: number;
+    temperature?: number;
+    userId?: string;
+    timeoutMs?: number;
+    signal?: AbortSignal;
+    onDelta?: (delta: string) => void;
+    onStatus?: (phase: "thinking" | "writing") => void;
+  } = {},
 ): Promise<string> {
   const cfg = await getAiConfig(opts.userId);
   if (!cfg.key) {
@@ -256,50 +439,120 @@ export async function aiChat(
   }
 
   const targetModel = String(opts.model || cfg.model).trim() || cfg.model;
-  const timeoutMs = opts.timeoutMs ?? 45000;
+  const timeoutMs = opts.timeoutMs ?? 90000;
+  const useResponses = shouldUseResponsesApi(cfg.base);
 
-  const sendRequest = async (useMaxCompletionTokens: boolean) => {
+  const sendResponses = async () => {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const onExtAbort = () => ctrl.abort();
+    opts.signal?.addEventListener("abort", onExtAbort, { once: true });
+
     try {
-      const res = await fetch(`${cfg.base}/chat/completions`, {
+      opts.onStatus?.("thinking");
+      const res = await fetch(`${cfg.base}/responses`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${cfg.key}`,
         },
         body: JSON.stringify(
-          buildChatPayload(targetModel, messages, {
-            maxTokens: opts.maxTokens,
-            temperature: opts.temperature,
-            useMaxCompletionTokens,
+          buildResponsesPayload(targetModel, messages, {
+            stream: true,
+            maxOutputTokens: opts.maxTokens,
           }),
         ),
         signal: ctrl.signal,
       });
-      const raw = await res.text();
-      return { res, raw };
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        throw new Error(`AI upstream error ${res.status}: ${errBody.slice(0, 400)}`);
+      }
+      return await consumeStreamingSse(res, {
+        onDelta: opts.onDelta,
+        onStatus: opts.onStatus,
+      });
     } finally {
       clearTimeout(timer);
+      opts.signal?.removeEventListener("abort", onExtAbort);
     }
   };
 
-  let { res, raw } = await sendRequest(false);
+  if (useResponses) {
+    return await sendResponses();
+  }
 
-  // Automatic parameter compatibility fallback for newer GPT-style endpoints that
-  // reject `max_tokens` or custom `temperature` with HTTP 400.
+  const sendChatCompletions = async (useMaxCompletionTokens: boolean) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const onExtAbort = () => ctrl.abort();
+    opts.signal?.addEventListener("abort", onExtAbort, { once: true });
+
+    try {
+      const payload = buildChatPayload(targetModel, messages, {
+        maxTokens: opts.maxTokens,
+        temperature: opts.temperature,
+        useMaxCompletionTokens,
+      });
+      if (opts.onDelta) payload.stream = true;
+
+      const res = await fetch(`${cfg.base}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${cfg.key}`,
+        },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+
+      if (res.ok && opts.onDelta && res.headers.get("content-type")?.includes("text/event-stream")) {
+        return { res, raw: "", streamedText: await consumeStreamingSse(res, opts) };
+      }
+
+      const raw = await res.text();
+      return { res, raw, streamedText: null as string | null };
+    } finally {
+      clearTimeout(timer);
+      opts.signal?.removeEventListener("abort", onExtAbort);
+    }
+  };
+
+  let result = await sendChatCompletions(false);
+
   if (
-    res.status === 400 &&
-    /max_completion_tokens|unsupported.*parameter|temperature/i.test(raw)
+    result.res.status === 404 &&
+    /responses|wire_api|unsupported_endpoint/i.test(result.raw)
   ) {
-    ({ res, raw } = await sendRequest(true));
+    return await sendResponses();
   }
 
-  if (!res.ok) {
-    throw new Error(`AI upstream error ${res.status}: ${raw.slice(0, 400)}`);
+  if (
+    result.res.status === 400 &&
+    /max_completion_tokens|unsupported.*parameter|temperature/i.test(result.raw)
+  ) {
+    result = await sendChatCompletions(true);
   }
 
-  return extractAssistantContent(raw);
+  if (!result.res.ok) {
+    throw new Error(`AI upstream error ${result.res.status}: ${result.raw.slice(0, 400)}`);
+  }
+
+  if (result.streamedText !== null) {
+    return result.streamedText;
+  }
+
+  const text = extractAssistantContent(result.raw);
+  opts.onDelta?.(text);
+  return text;
+}
+
+export async function aiChat(
+  messages: ChatMsg[],
+  opts: { model?: string; maxTokens?: number; temperature?: number; userId?: string; timeoutMs?: number } = {},
+): Promise<string> {
+  return await aiChatStream(messages, opts);
 }
 
 export async function verifyAiCredentials(params: {
@@ -312,6 +565,27 @@ export async function verifyAiCredentials(params: {
   const displayBase = toDisplayBase(base);
   const model = String(params.model || defaults.model).trim() || defaults.model;
   const key = String(params.apiKey || "").trim();
+
+  if (shouldUseResponsesApi(base)) {
+    try {
+      const r = await fetch(`${base}/responses`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+        body: JSON.stringify(
+          buildResponsesPayload(model, [{ role: "user", content: "ping" }], { stream: true }),
+        ),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (r.ok) {
+        await r.body?.cancel().catch(() => {});
+        return { ok: true, base, displayBase, model };
+      }
+      const raw = await r.text().catch(() => "");
+      return { ok: false, detail: `${r.status}: ${raw.slice(0, 200)}`, base, displayBase, model };
+    } catch (e) {
+      return { ok: false, detail: String(e), base, displayBase, model };
+    }
+  }
 
   let detail = "";
   try {

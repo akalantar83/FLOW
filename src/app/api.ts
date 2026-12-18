@@ -153,6 +153,133 @@ export const api = {
         },
     ),
 
+  aiExplain: (
+    payload: {
+      title: string;
+      content: string;
+      source?: string;
+      date?: string;
+      category?: string;
+      related?: { title: string; source: string }[];
+    },
+    u?: string,
+  ) =>
+    req(`/ai/explain${u ? `?u=${encodeURIComponent(u)}` : ""}`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }).then(r => r.explanation as UnifiedExplanation),
+
+  aiAnalyzeData: (
+    payload: {
+      period: number;
+      focusQuestion?: string;
+      metrics: {
+        totalArticles: number;
+        unreadCount?: number;
+        starredCount?: number;
+        activeSources: number;
+        netSentiment: number;
+        positiveRatio: number;
+        negativeRatio: number;
+      };
+      topSources: { name: string; count: number }[];
+      topTopics: { name: string; count: number }[];
+      headlines: { title: string; source: string; category?: string; sentiment?: string }[];
+    },
+    u?: string,
+  ) =>
+    req(`/ai/analyze-data${u ? `?u=${encodeURIComponent(u)}` : ""}`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }).then(r => r.analysis as DatasetAiAnalysis),
+
+  aiAssistantStream: async (
+    payload: {
+      message: string;
+      history?: { role: "user" | "assistant"; text: string }[];
+      context?: Record<string, any>;
+    },
+    handlers: {
+      u?: string;
+      signal?: AbortSignal;
+      onMeta?: (model: string) => void;
+      onStatus?: (phase: "thinking" | "writing") => void;
+      onDelta?: (delta: string) => void;
+    } = {},
+  ): Promise<{ text: string; model?: string }> => {
+    const u = handlers.u;
+    const res = await fetch(`${BASE}/ai/assistant${u ? `?u=${encodeURIComponent(u)}` : ""}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${publicAnonKey}`,
+      },
+      body: JSON.stringify({ ...payload, stream: true }),
+      signal: handlers.signal,
+    });
+    if (!res.ok) {
+      const errTxt = await res.text().catch(() => "");
+      throw new Error(`API /ai/assistant failed: ${res.status} ${errTxt}`);
+    }
+    const ctype = (res.headers.get("content-type") || "").toLowerCase();
+    if (!ctype.includes("text/event-stream") || !res.body) {
+      const json = await res.json();
+      const reply = String(json?.reply || "");
+      if (reply) handlers.onDelta?.(reply);
+      return { text: reply, model: json?.model };
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let full = "";
+    let model = "";
+
+    const handleLine = (line: string) => {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) return;
+      const raw = trimmed.slice(5).trim();
+      if (!raw || raw === "[DONE]") return;
+      let ev: any;
+      try {
+        ev = JSON.parse(raw);
+      } catch {
+        return;
+      }
+      if (ev.type === "meta" && ev.model) {
+        model = String(ev.model);
+        handlers.onMeta?.(model);
+      } else if (ev.type === "status" && (ev.phase === "thinking" || ev.phase === "writing")) {
+        handlers.onStatus?.(ev.phase);
+      } else if (ev.type === "delta" && typeof ev.delta === "string") {
+        full += ev.delta;
+        handlers.onDelta?.(ev.delta);
+      } else if (ev.type === "done") {
+        if (typeof ev.text === "string" && ev.text.trim()) full = ev.text;
+        if (ev.model) model = String(ev.model);
+      } else if (ev.type === "error") {
+        throw new Error(String(ev.error || "خطا در پاسخ دستیار هوشمند"));
+      }
+    };
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let nlIdx: number;
+      while ((nlIdx = buffer.indexOf("\n")) >= 0) {
+        const line = buffer.slice(0, nlIdx);
+        buffer = buffer.slice(nlIdx + 1);
+        handleLine(line);
+      }
+    }
+    if (buffer.trim()) {
+      for (const l of buffer.split(/\r?\n/)) handleLine(l);
+    }
+
+    return { text: full, model };
+  },
+
   // ── Per-user AI key (BYO) ──
   aiGetConfig: (u: string) =>
     req(`/ai/config?u=${encodeURIComponent(u)}`).then(r => r.config as AiConfigStatus),
@@ -713,3 +840,27 @@ export type ConnectionInput = {
   /** Instagram Business account id. */
   igUserId?: string;
 };
+
+export type UnifiedExplanation = {
+  headlineFa: string;
+  executiveSummary: string;
+  contextAndBackground: string;
+  analyticalTakeaways: string[];
+  entitiesAndActors: { name: string; role: string }[];
+  crossSourceAngle: string;
+  sentimentTone: string;
+  model: string;
+  generatedAt: number;
+};
+
+export type DatasetAiAnalysis = {
+  headline: string;
+  unifiedNarrative: string;
+  dataDrivers: string[];
+  anomaliesAndRisks: string[];
+  recommendations: string[];
+  mood: "positive" | "negative" | "neutral";
+  model: string;
+  generatedAt: number;
+};
+

@@ -16,6 +16,7 @@ import { DailyDigest } from "./DailyDigest";
 import { KioskMode } from "./KioskMode";
 import { ExportShare } from "./ExportShare";
 import { StatsDashboard } from "../StatsDashboard";
+import { AiDataAnalysisPanel } from "./AiDataAnalysisPanel";
 
 // ════════════════════════════════════════════════════════════════════
 // داشبورد آنالیتیک رسانه‌ای — سه سطح دید از یک منبع دادهٔ واحد.
@@ -156,6 +157,7 @@ export function MediaAnalyticsDashboard({ articles, savedIds, onClose }: Props) 
           />
           <KpiCards kpis={kpis} />
           <DailyDigest articles={articles} period={period} />
+          <AiDataAnalysisPanel articles={articles} period={period} />
           <CoverageTimeline articles={articles} period={period} />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <AlertsPanel articles={articles} period={period} />
@@ -171,6 +173,7 @@ export function MediaAnalyticsDashboard({ articles, savedIds, onClose }: Props) 
             desc="کارگاه کامل کاوش داده: همهٔ نمودارهای تعاملی، تفکیک منابع و موضوعات، مقایسهٔ رقبا، تحلیل جغرافیایی و مطالب برتر."
           />
           <KpiCards kpis={kpis} />
+          <AiDataAnalysisPanel articles={articles} period={period} />
           <CoverageTimeline articles={articles} period={period} />
           <SentimentTone articles={articles} period={period} />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

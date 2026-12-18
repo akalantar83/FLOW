@@ -16,6 +16,7 @@ import { studioUserId } from "./mobile/studio/studio";
 import { extractFullContent, getFullContent, getArticleFa, setArticleFa } from "../translationCache";
 import type { DuplicateHit } from "../duplicates";
 import { EASE_OUT_EXPO, SPRING_TACTILE, progressToScaleX, detectTextDir } from "../motionChoreography";
+import { UnifiedExplanationPanel } from "./UnifiedExplanationPanel";
 
 type Props = {
   article: Article | null;
@@ -545,6 +546,14 @@ export function ArticleView({
                 />
               </figure>
             )}
+
+            {/* AI Unified Explanation & Deep Synthesis */}
+            <UnifiedExplanationPanel
+              article={article}
+              contentText={baseContent}
+              related={related}
+              variant="desktop"
+            />
 
             {/* Translation Banner */}
             {trans && (
