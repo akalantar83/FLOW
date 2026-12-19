@@ -8,10 +8,12 @@ import { api } from "./api";
 import { studioUserId } from "./components/mobile/studio/studio";
 
 const TITLE_KEY = "flw.tcache.titles.v1";     // originalTitle -> faTitle
+const PREVIEW_KEY = "flw.tcache.previews.v1"; // originalPreview -> faPreview
 const CONTENT_KEY = "flw.tcache.content.v1";   // sourceUrl -> full readable text
 const ARTICLE_KEY = "flw.tcache.articlefa.v1"; // articleId -> { title, content } (full translation)
 
 const TITLE_CAP = 3000;   // headlines are small
+const PREVIEW_CAP = 2000; // summaries are short
 const CONTENT_CAP = 40;    // full bodies are large
 const ARTICLE_CAP = 40;
 
@@ -30,14 +32,16 @@ function persist<T>(key: string, d: Dict<T>, cap: number) {
 }
 
 let titleMem: Dict<string> | null = null;
+let previewMem: Dict<string> | null = null;
 let contentMem: Dict<string> | null = null;
 let articleMem: Dict<{ title: string; content: string }> | null = null;
 
 function titles() { return (titleMem ??= load<string>(TITLE_KEY)); }
+function previews() { return (previewMem ??= load<string>(PREVIEW_KEY)); }
 function contents() { return (contentMem ??= load<string>(CONTENT_KEY)); }
 function articles() { return (articleMem ??= load<{ title: string; content: string }>(ARTICLE_KEY)); }
 
-// ── Headline translations ──
+// ── Headline & summary translations ──
 export function getTitleFa(text: string): string | undefined {
   if (!text) return undefined;
   return titles()[text];
@@ -47,6 +51,17 @@ export function setTitleFa(text: string, fa: string) {
   const d = titles();
   d[text] = fa;
   persist(TITLE_KEY, d, TITLE_CAP);
+}
+
+export function getPreviewFa(text: string): string | undefined {
+  if (!text) return undefined;
+  return previews()[text];
+}
+export function setPreviewFa(text: string, fa: string) {
+  if (!text || !fa) return;
+  const d = previews();
+  d[text] = fa;
+  persist(PREVIEW_KEY, d, PREVIEW_CAP);
 }
 
 /**
@@ -117,12 +132,13 @@ export function setArticleFa(id: string, value: { title: string; content: string
   persist(ARTICLE_KEY, d, ARTICLE_CAP);
 }
 
-// ── Global preference: auto-translate all non-Persian headlines ──
+// ── Global preference: auto-translate all non-Persian headlines & summaries ──
+// Defaults to ON so international feeds read seamlessly in Persian unless turned off.
 const AUTO_KEY = "flw.autoTranslateTitles.v1";
 const AUTO_EVENT = "flw:autotranslate";
 
 export function getAutoTranslate(): boolean {
-  try { return localStorage.getItem(AUTO_KEY) === "1"; } catch { return false; }
+  try { return localStorage.getItem(AUTO_KEY) !== "0"; } catch { return true; }
 }
 export function setAutoTranslate(on: boolean) {
   try { localStorage.setItem(AUTO_KEY, on ? "1" : "0"); } catch { /* ignore */ }

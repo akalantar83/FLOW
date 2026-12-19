@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Columns3, Network, Workflow } from "lucide-react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, Columns3, Network, Sunrise, Workflow } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { DensityProvider, SkeletonStyles } from "./components/kian";
 import { EASE_OUT_EXPO, SPRING_PILL, computeRtlStageDelta } from "./motionChoreography";
@@ -13,29 +13,9 @@ import {
 import { Sidebar } from "./components/Sidebar";
 import { ArticleList } from "./components/ArticleList";
 import { ArticleView } from "./components/ArticleView";
-import { AddFeedDialog } from "./components/AddFeedDialog";
-import { OpmlDialog } from "./components/OpmlDialog";
-import { ShortcutsDialog } from "./components/ShortcutsDialog";
-import { RulesDialog } from "./components/RulesDialog";
-import { GraphView } from "./components/GraphView";
-import { MonitoringRoom } from "./components/room/MonitoringRoom";
-import { InternationalView } from "./components/InternationalView";
-import { SocialListening } from "./components/SocialListening";
-import { WatchView } from "./components/WatchView";
-import { NewspackBuilder } from "./components/newspack/NewspackBuilder";
-import { NewspackScreen } from "./components/mobile/screens/NewspackScreen";
 import { useKeyboardShortcuts } from "./components/useKeyboardShortcuts";
-import { CommandPalette } from "./components/CommandPalette";
-import { ReadingMode } from "./components/ReadingMode";
-import { StatsDashboard } from "./components/StatsDashboard";
-import { MediaAnalyticsDashboard } from "./components/analytics/MediaAnalyticsDashboard";
-import { DailyDigest } from "./components/DailyDigest";
-import { SourceHub } from "./components/SourceHub";
-import { SavedSearches } from "./components/SavedSearches";
-import { applySearch, type SavedSearch } from "./savedSearches";
-import { KnowledgePanel } from "./components/KnowledgePanel";
-import { Notes } from "./components/Notes";
-import { TimelineView } from "./components/TimelineView";
+import type { SavedSearch } from "./savedSearches";
+import { applySearch } from "./savedSearches";
 import type { TopicQuery } from "./timeline";
 import { relatedArticles } from "./knowledge";
 import { buildIndex, semanticSearch } from "./semanticSearch";
@@ -46,7 +26,17 @@ import { useTheme } from "./components/ThemeToggle";
 import type { SortMode } from "./components/ArticleList";
 import { api, RemoteArticle, RemoteFeed } from "./api";
 import { Toaster, toast } from "sonner";
-import { useAutoTranslateTitles, getAutoTranslate, setAutoTranslate, useDedupeArticles } from "./translationCache";
+import {
+  useAutoTranslateTitles,
+  getAutoTranslate,
+  setAutoTranslate,
+  useDedupeArticles,
+  getTitleFa,
+  setTitleFa,
+  getPreviewFa,
+  setPreviewFa,
+} from "./translationCache";
+import { articleNeedsPersianTranslation, hydrateArticlesWithTranslationCache } from "./translationHelpers";
 import { studioUserId } from "./components/mobile/studio/studio";
 import { seedMediaDirectory, directorySeeded } from "./seedDirectory";
 import { articles as sampleArticles } from "./data";
@@ -67,21 +57,54 @@ import {
   loadCombinator, saveCombinator,
   type FocusMode, type Topic, type Combinator,
 } from "./topics";
-import { TopicBuilder } from "./components/TopicBuilder";
 import { FloatingAiAssistant } from "./components/FloatingAiAssistant";
-import {
-  MobileShell, HomeScreen, DiscoverScreen, SavedScreen, TopicsScreen, MeScreen, NotesScreen, NoteEditorScreen, SettingsScreen, HistoryScreen, NotificationsScreen, ProfileSettingsScreen, CategoryScreen, DailyBriefingScreen, ReadingStatsScreen, SourceScreen, InternationalNewsScreen,
-  MobileReader, useIsMobile, SearchSheet,
-  OnboardingSheet, hasOnboarded, MobileOnboardingV2, AuthScreen, loadUser, clearUser, type KianUser,
-  InstallSheet, wasInstallDismissedRecently, useInstallPrompt,
-  ActionSheet, type ActionItem,
-  ArticleContextSheet, ShareSheet, WidgetPreviewSheet, WhatsNewSheet, hasSeenWhatsNew,
-  QuickNoteSheet, StudioScreen, DesktopStudio, SocialScreen,
-} from "./components/mobile";
+import { useIsMobile } from "./components/mobile/hooks/useBreakpoint";
 import {
   applySmartFilter, applyMute, loadMuteWords, saveMuteWords,
   loadActiveSmart, saveActiveSmart, type SmartFilterId,
 } from "./smartFilters";
+import {
+  buildFeedLookup,
+  extractTagFacets,
+  inferArticleTopicTags,
+  matchesCategoryFilters,
+  matchesTagFilters,
+  mergeTagIntoArticleTags,
+  normalizeTagLabel,
+  type RegionFilter,
+  type TagMatchMode,
+} from "./articleTaggingFilters";
+
+const DesktopStudio = lazy(() => import("./components/mobile/studio/DesktopStudio").then(m => ({ default: m.DesktopStudio })));
+const MobileAppExperience = lazy(() => import("./components/MobileAppExperience").then(m => ({ default: m.MobileAppExperience })));
+const DailyDigest = lazy(() => import("./components/DailyDigest").then(m => ({ default: m.DailyDigest })));
+const MediaAnalyticsDashboard = lazy(() => import("./components/analytics/MediaAnalyticsDashboard").then(m => ({ default: m.MediaAnalyticsDashboard })));
+const GraphView = lazy(() => import("./components/GraphView").then(m => ({ default: m.GraphView })));
+const InternationalView = lazy(() => import("./components/InternationalView").then(m => ({ default: m.InternationalView })));
+const MonitoringRoom = lazy(() => import("./components/room/MonitoringRoom").then(m => ({ default: m.MonitoringRoom })));
+const SocialListening = lazy(() => import("./components/SocialListening").then(m => ({ default: m.SocialListening })));
+const WatchView = lazy(() => import("./components/WatchView").then(m => ({ default: m.WatchView })));
+const NewspackBuilder = lazy(() => import("./components/newspack/NewspackBuilder").then(m => ({ default: m.NewspackBuilder })));
+const ReadingMode = lazy(() => import("./components/ReadingMode").then(m => ({ default: m.ReadingMode })));
+const AddFeedDialog = lazy(() => import("./components/AddFeedDialog").then(m => ({ default: m.AddFeedDialog })));
+const OpmlDialog = lazy(() => import("./components/OpmlDialog").then(m => ({ default: m.OpmlDialog })));
+const ShortcutsDialog = lazy(() => import("./components/ShortcutsDialog").then(m => ({ default: m.ShortcutsDialog })));
+const RulesDialog = lazy(() => import("./components/RulesDialog").then(m => ({ default: m.RulesDialog })));
+const CommandPalette = lazy(() => import("./components/CommandPalette").then(m => ({ default: m.CommandPalette })));
+const SourceHub = lazy(() => import("./components/SourceHub").then(m => ({ default: m.SourceHub })));
+const SavedSearches = lazy(() => import("./components/SavedSearches").then(m => ({ default: m.SavedSearches })));
+const TimelineView = lazy(() => import("./components/TimelineView").then(m => ({ default: m.TimelineView })));
+const KnowledgePanel = lazy(() => import("./components/KnowledgePanel").then(m => ({ default: m.KnowledgePanel })));
+const Notes = lazy(() => import("./components/Notes").then(m => ({ default: m.Notes })));
+const TopicBuilder = lazy(() => import("./components/TopicBuilder").then(m => ({ default: m.TopicBuilder })));
+
+function LazyStageFallback() {
+  return (
+    <div className="flex-1 flex items-center justify-center p-8 text-xs text-[var(--foreground-subtle)]">
+      در حال بارگذاری بخش…
+    </div>
+  );
+}
 
 function toArticle(a: RemoteArticle & { category?: string }): Article {
   const ms = a.date ? Date.parse(a.date) || undefined : undefined;
@@ -108,50 +131,7 @@ function toArticle(a: RemoteArticle & { category?: string }): Article {
   };
 }
 
-// Fallback language guess for cached/legacy articles that lack a server `lang`.
-function guessNonPersian(title: string): boolean {
-  const t = String(title || "");
-  if (!t.trim()) return false;
-  const arabicScript = (t.match(/[؀-ۿ]/g) || []).length;
-  const latin = (t.match(/[A-Za-zЀ-ӿͰ-Ͽ]/g) || []).length;
-  return latin > 0 && latin >= arabicScript;
-}
-
-// Content signature used to collapse the same story republished by several feeds.
-function articleSig(a: Article): string {
-  const link = (a.link || "")
-    .trim()
-    .replace(/^https?:\/\//i, "")
-    .replace(/^www\./i, "")
-    .replace(/[#?].*$/, "")
-    .replace(/\/+$/, "")
-    .toLowerCase();
-  if (link) return "l:" + link;
-  const t = (a.titleOriginal || a.title || "")
-    .toLowerCase()
-    .replace(/[ً-ْ]/g, "")
-    .replace(/ی/g, "ي").replace(/ک/g, "ك")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-  return "t:" + t.slice(0, 90);
-}
-
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
-
-function buildArticleActions(
-  a: Article,
-  ctx: { isSaved: boolean; toggleSave: (id: string) => void; toggleStar: (id: string) => void; open: (a: Article) => void },
-): ActionItem[] {
-  return [
-    { id: "open",  label: "باز کردن", onSelect: () => ctx.open(a) },
-    { id: "save",  label: ctx.isSaved ? "حذف از ذخیره" : "ذخیره برای بعد", onSelect: () => ctx.toggleSave(a.id) },
-    { id: "star",  label: a.starred ? "حذف ستاره" : "ستاره‌دار کردن", onSelect: () => ctx.toggleStar(a.id) },
-    { id: "share", label: "اشتراک‌گذاری", onSelect: () => {
-      if (navigator.share) navigator.share({ title: a.title, url: a.link ?? location.href }).catch(() => {});
-    }},
-    ...(a.link ? [{ id: "source", label: "مشاهده در منبع اصلی", onSelect: () => window.open(a.link!, "_blank") } as ActionItem] : []),
-  ];
-}
 
 export default function App() {
   const { theme, toggle: toggleTheme } = useTheme();
@@ -279,8 +259,29 @@ export default function App() {
         ),
       ]);
       setFeeds(feedsList);
-      const mapped = remote.map(toArticle);
+      const mapped = hydrateArticlesWithTranslationCache(
+        remote.map(toArticle),
+        getTitleFa,
+        getPreviewFa,
+      );
       // Dedupe by id, then collapse cross-feed duplicates (same story, many outlets).
+      const articleSig = (a: Article): string => {
+        const link = (a.link || "")
+          .trim()
+          .replace(/^https?:\/\//i, "")
+          .replace(/^www\./i, "")
+          .replace(/[#?].*$/, "")
+          .replace(/\/+$/, "")
+          .toLowerCase();
+        if (link) return "l:" + link;
+        const t = (a.titleOriginal || a.title || "")
+          .toLowerCase()
+          .replace(/[ً-ْ]/g, "")
+          .replace(/ی/g, "ي").replace(/ک/g, "ك")
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim();
+        return "t:" + t.slice(0, 90);
+      };
       const dedupe = (arr: Article[]) => {
         const seenId = new Set<string>();
         const seenSig = new Set<string>();
@@ -353,60 +354,121 @@ export default function App() {
     offlineCache.prune().catch(() => {});
   }, []);
 
-  // AI-translate non-Persian headlines to Persian — USER-CONTROLLED.
-  // Titles are only translated when the user turns on "ترجمه همه" (bulk, applied
-  // progressively as rows scroll into view) or taps the per-title translate
-  // button (selective). The original headline is preserved in `titleOriginal`;
-  // every view that reads `title` then shows Persian automatically.
-  // App-wide "auto-translate all non-Persian headlines" preference, shared with
-  // the mobile Settings toggle via the translation cache module. Toggling here or
-  // on mobile stays in sync (custom event + storage listener inside the hook).
+  // Seamless headline + summary auto-translation (default ON, persisted in client + server caches).
   const translateAll = useAutoTranslateTitles();
   const toggleTranslateAll = useCallback(() => {
     setAutoTranslate(!getAutoTranslate());
   }, []);
 
-  // App-wide "collapse near-duplicate headlines" preference (defaults on),
-  // shared live with the mobile & desktop Settings toggles.
   const dedupeOn = useDedupeArticles();
 
-  const triedTitlesRef = useRef<Set<string>>(new Set());
+  const triedTextsRef = useRef<Set<string>>(new Set());
   const [translatingIds, setTranslatingIds] = useState<Set<string>>(new Set());
 
-  // Translate the given article ids' titles to Persian (batched + server-cached).
+  // Translate both headlines and card summaries to Persian (batched + cached).
   const translateTitlesByIds = useCallback(async (ids: string[]) => {
     const wanted = new Set(ids);
-    const pending = items.filter(a =>
-      wanted.has(a.id)
-      && !a.titleTranslated
-      && a.title
-      && (a.lang ? a.lang !== "fa" : guessNonPersian(a.title))
-      && !triedTitlesRef.current.has(a.title));
+    const pending: { id: string; needTitle: boolean; needPreview: boolean; titleSrc: string; previewSrc: string }[] = [];
+    for (const a of items) {
+      if (!wanted.has(a.id)) continue;
+      const { needTitle, needPreview } = articleNeedsPersianTranslation(a);
+      const titleSrc = a.titleOriginal || a.title || "";
+      const previewSrc = a.previewOriginal || a.preview || "";
+      const wantTitle = needTitle && !triedTextsRef.current.has(titleSrc);
+      const wantPreview = needPreview && !triedTextsRef.current.has(previewSrc);
+      if (wantTitle || wantPreview) {
+        pending.push({ id: a.id, needTitle: wantTitle, needPreview: wantPreview, titleSrc, previewSrc });
+      }
+    }
     if (pending.length === 0) return;
-    const titles = Array.from(new Set(pending.map(a => a.title)));
-    titles.forEach(t => triedTitlesRef.current.add(t));
-    const pendingIds = new Set(pending.map(a => a.id));
+
+    const toFetchSet = new Set<string>();
+    const titleMap: Record<string, string> = {};
+    const previewMap: Record<string, string> = {};
+
+    for (const p of pending) {
+      if (p.needTitle) {
+        const cached = getTitleFa(p.titleSrc);
+        if (cached) titleMap[p.titleSrc] = cached;
+        else {
+          triedTextsRef.current.add(p.titleSrc);
+          toFetchSet.add(p.titleSrc);
+        }
+      }
+      if (p.needPreview) {
+        const cached = getPreviewFa(p.previewSrc);
+        if (cached) previewMap[p.previewSrc] = cached;
+        else {
+          triedTextsRef.current.add(p.previewSrc);
+          toFetchSet.add(p.previewSrc);
+        }
+      }
+    }
+
+    const pendingIds = new Set(pending.map(p => p.id));
+    const applyMaps = (tMap: Record<string, string>, pMap: Record<string, string>) => {
+      if (Object.keys(tMap).length === 0 && Object.keys(pMap).length === 0) return;
+      setItems(prev => prev.map(a => {
+        if (!pendingIds.has(a.id)) return a;
+        const tSrc = a.titleOriginal || a.title;
+        const prSrc = a.previewOriginal || a.preview;
+        const nextTitle = !a.titleTranslated && tMap[tSrc] ? tMap[tSrc] : null;
+        const nextPreview = !a.previewTranslated && pMap[prSrc] ? pMap[prSrc] : null;
+        if (!nextTitle && !nextPreview) return a;
+        return {
+          ...a,
+          ...(nextTitle ? { titleOriginal: tSrc, title: nextTitle, titleTranslated: true } : {}),
+          ...(nextPreview ? { previewOriginal: prSrc, preview: nextPreview, previewTranslated: true } : {}),
+        };
+      }));
+    };
+
+    // Apply any already-cached entries immediately before network work.
+    applyMaps(titleMap, previewMap);
+
+    const toFetch = Array.from(toFetchSet);
+    if (toFetch.length === 0) return;
+
     setTranslatingIds(prev => { const n = new Set(prev); pendingIds.forEach(id => n.add(id)); return n; });
     try {
-      const map: Record<string, string> = {};
-      for (let i = 0; i < titles.length; i += 30) {
-        const chunk = titles.slice(i, i + 30);
+      const fetchedMap: Record<string, string> = {};
+      for (let i = 0; i < toFetch.length; i += 24) {
+        const chunk = toFetch.slice(i, i + 24);
         const out = await api.aiTranslateBatch({ texts: chunk, to: "fa" }, studioUserId());
-        chunk.forEach((t, j) => { if (out[j] && out[j].trim()) map[t] = out[j].trim(); });
+        chunk.forEach((src, j) => {
+          const fa = out[j]?.trim();
+          if (fa) {
+            fetchedMap[src] = fa;
+            if (pending.some(p => p.titleSrc === src)) setTitleFa(src, fa);
+            if (pending.some(p => p.previewSrc === src)) setPreviewFa(src, fa);
+          }
+        });
       }
-      if (Object.keys(map).length > 0) {
-        setItems(prev => prev.map(a => (
-          !a.titleTranslated && pendingIds.has(a.id) && map[a.title]
-            ? { ...a, titleOriginal: a.title, title: map[a.title], titleTranslated: true }
-            : a
-        )));
-      }
+      applyMaps(fetchedMap, fetchedMap);
     } catch (e) {
-      console.log("headline translation failed:", e);
+      console.log("headline/summary translation failed:", e);
     } finally {
       setTranslatingIds(prev => { const n = new Set(prev); pendingIds.forEach(id => n.delete(id)); return n; });
     }
   }, [items]);
+
+  // Eagerly translate the top visible headlines/summaries whenever auto-translate is ON
+  // (covers mobile shell views as well as initial desktop paint).
+  useEffect(() => {
+    if (!translateAll || items.length === 0) return;
+    const topNeeds = items
+      .slice(0, 18)
+      .filter((a) => {
+        const { needTitle, needPreview } = articleNeedsPersianTranslation(a);
+        const tSrc = a.titleOriginal || a.title || "";
+        const pSrc = a.previewOriginal || a.preview || "";
+        return (needTitle && !triedTextsRef.current.has(tSrc)) || (needPreview && !triedTextsRef.current.has(pSrc));
+      })
+      .map((a) => a.id);
+    if (topNeeds.length > 0) {
+      translateTitlesByIds(topNeeds);
+    }
+  }, [translateAll, items, translateTitlesByIds]);
 
   // Live health-check the whole feed directory and remove dead feeds, looping in
   // bounded batches until the sweep completes, then reload.
@@ -538,6 +600,44 @@ export default function App() {
     } catch {}
   }, [activeTopicIds, focusMode, combinator]);
 
+  const [selectedListCategories, setSelectedListCategories] = useState<string[]>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("flw.list.categories.v1") || "[]");
+      return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+    } catch { return []; }
+  });
+  const [regionFilter, setRegionFilter] = useState<RegionFilter>(() => {
+    try {
+      const raw = localStorage.getItem("flw.list.region.v1");
+      return raw === "domestic" || raw === "international" ? raw : "all";
+    } catch { return "all"; }
+  });
+  const [selectedListTags, setSelectedListTags] = useState<string[]>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("flw.list.tags.v1") || "[]");
+      return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+    } catch { return []; }
+  });
+  const [tagMatchMode, setTagMatchMode] = useState<TagMatchMode>(() => {
+    try {
+      return localStorage.getItem("flw.list.tagMode.v1") === "all" ? "all" : "any";
+    } catch { return "any"; }
+  });
+  const [untaggedOnly, setUntaggedOnly] = useState(false);
+
+  useEffect(() => {
+    try { localStorage.setItem("flw.list.categories.v1", JSON.stringify(selectedListCategories)); } catch {}
+  }, [selectedListCategories]);
+  useEffect(() => {
+    try { localStorage.setItem("flw.list.region.v1", regionFilter); } catch {}
+  }, [regionFilter]);
+  useEffect(() => {
+    try { localStorage.setItem("flw.list.tags.v1", JSON.stringify(selectedListTags)); } catch {}
+  }, [selectedListTags]);
+  useEffect(() => {
+    try { localStorage.setItem("flw.list.tagMode.v1", tagMatchMode); } catch {}
+  }, [tagMatchMode]);
+
   const allTopicsForFilter = useMemo(
     () => [...BUILT_IN_TOPICS, ...customTopics],
     [customTopics]
@@ -545,6 +645,11 @@ export default function App() {
   const activeTopics = useMemo(
     () => allTopicsForFilter.filter(t => activeTopicIds.includes(t.id)),
     [allTopicsForFilter, activeTopicIds]
+  );
+  const feedLookup = useMemo(() => buildFeedLookup(feeds), [feeds]);
+  const availableListTags = useMemo(
+    () => extractTagFacets(items, allTopicsForFilter).filter(t => t.kind === "user").map(t => t.tag),
+    [items, allTopicsForFilter]
   );
 
   const saveCustomTopic = useCallback((t: Topic) => {
@@ -615,7 +720,12 @@ export default function App() {
   const filtered = useMemo(() => {
     if (searchResults && search.trim().length >= 3) {
       const byId = new Map(items.map(a => [a.id, a]));
-      return searchResults.map(r => byId.get(r.id) || r);
+      return searchResults
+        .map(r => byId.get(r.id) || r)
+        .filter(a =>
+          matchesCategoryFilters(a, selectedListCategories, regionFilter, feeds, feedLookup) &&
+          matchesTagFilters(a, selectedListTags, tagMatchMode, untaggedOnly, allTopicsForFilter)
+        );
     }
     let list = items;
     if (activeView === 'starred') list = list.filter(a => a.starred);
@@ -638,6 +748,12 @@ export default function App() {
       // Persian-aware fuzzy full-text search (ی/ي, ک/ك, ZWNJ, digits normalized).
       list = searchArticles(list, search.trim());
     }
+    if (selectedListCategories.length > 0 || regionFilter !== "all") {
+      list = list.filter(a => matchesCategoryFilters(a, selectedListCategories, regionFilter, feeds, feedLookup));
+    }
+    if (selectedListTags.length > 0 || untaggedOnly) {
+      list = list.filter(a => matchesTagFilters(a, selectedListTags, tagMatchMode, untaggedOnly, allTopicsForFilter));
+    }
     if (activeTopics.length && focusMode === "filter") {
       list = list.filter(a => {
         const s = topicScores.get(a.id);
@@ -650,7 +766,11 @@ export default function App() {
     // the preference is on. Skip while searching so every match stays visible.
     if (dedupeOn && !search.trim()) list = dedupeArticles(list);
     return list;
-  }, [items, activeView, selectedFeed, selectedCategory, savedIds, search, feeds, searchResults, activeSearch, activeTopics, focusMode, topicScores, smartActive, muteWords, dedupeOn]);
+  }, [
+    items, activeView, selectedFeed, selectedCategory, savedIds, search, feeds, feedLookup,
+    searchResults, activeSearch, activeTopics, focusMode, topicScores, smartActive, muteWords, dedupeOn,
+    selectedListCategories, regionFilter, selectedListTags, tagMatchMode, untaggedOnly, allTopicsForFilter,
+  ]);
 
   const title = useMemo(() => {
     if (activeView === 'starred') return 'نشان شده‌ها';
@@ -726,10 +846,78 @@ export default function App() {
     try { await api.setStar(id, next); } catch (e) { console.log("star error:", e); }
   };
 
-  const setArticleTags = async (id: string, tags: string[]) => {
-    setItems(items.map(a => a.id === id ? { ...a, tags } : a));
+  const setArticleTags = useCallback(async (id: string, tags: string[]) => {
+    setItems(prev => prev.map(a => a.id === id ? { ...a, tags } : a));
     try { await api.setTags(id, tags); } catch (e) { console.log("tags error:", e); }
-  };
+  }, []);
+
+  const toggleListCategory = useCallback((cat: string) => {
+    setSelectedListCategories(prev => prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]);
+  }, []);
+  const clearCategoryFilters = useCallback(() => {
+    setSelectedListCategories([]);
+    setRegionFilter("all");
+  }, []);
+
+  const toggleListTag = useCallback((tag: string) => {
+    const clean = normalizeTagLabel(tag);
+    if (!clean) return;
+    setUntaggedOnly(false);
+    setSelectedListTags(prev => prev.includes(clean) ? prev.filter(t => t !== clean) : [...prev, clean]);
+  }, []);
+  const clearTagFilters = useCallback(() => {
+    setSelectedListTags([]);
+    setUntaggedOnly(false);
+  }, []);
+  const clearAllListFilters = useCallback(() => {
+    setSelectedListCategories([]);
+    setRegionFilter("all");
+    setSelectedListTags([]);
+    setUntaggedOnly(false);
+    setActiveTopicIds([]);
+    setSmartActive(null);
+  }, []);
+
+  const bulkTagVisibleArticles = useCallback(async (rawTag: string) => {
+    const clean = normalizeTagLabel(rawTag);
+    if (!clean || filtered.length === 0) return;
+    const targets = filtered.slice(0, 100);
+    const updates = new Map<string, string[]>();
+    for (const a of targets) {
+      const next = mergeTagIntoArticleTags(a.tags, clean);
+      if (next.length !== (a.tags?.length || 0)) {
+        updates.set(a.id, next);
+      }
+    }
+    if (updates.size === 0) {
+      toast.info(`همهٔ ${targets.length.toLocaleString("fa-IR")} خبر فعلی از قبل برچسب «#${clean}» دارند`);
+      return;
+    }
+    setItems(prev => prev.map(a => updates.has(a.id) ? { ...a, tags: updates.get(a.id)! } : a));
+    await Promise.all(Array.from(updates.entries()).map(([id, tags]) => api.setTags(id, tags).catch(() => {})));
+    toast.success(`برچسب «#${clean}» به ${updates.size.toLocaleString("fa-IR")} خبر افزوده شد`);
+  }, [filtered]);
+
+  const autoTagVisibleArticles = useCallback(async () => {
+    if (filtered.length === 0) return;
+    const targets = filtered.slice(0, 60);
+    const updates = new Map<string, string[]>();
+    for (const a of targets) {
+      const top = inferArticleTopicTags(a, allTopicsForFilter, 1)[0];
+      if (!top) continue;
+      const next = mergeTagIntoArticleTags(a.tags, top.name);
+      if (next.length !== (a.tags?.length || 0)) {
+        updates.set(a.id, next);
+      }
+    }
+    if (updates.size === 0) {
+      toast.info("برچسب موضوعی تازه‌ای برای این مجموعه پیشنهاد نشد");
+      return;
+    }
+    setItems(prev => prev.map(a => updates.has(a.id) ? { ...a, tags: updates.get(a.id)! } : a));
+    await Promise.all(Array.from(updates.entries()).map(([id, tags]) => api.setTags(id, tags).catch(() => {})));
+    toast.success(`${updates.size.toLocaleString("fa-IR")} خبر بر اساس موضوع هوشمندانه برچسب‌گذاری شدند`);
+  }, [filtered, allTopicsForFilter]);
 
   const removeFeed = async (id: string) => {
     if (!confirm("حذف این خوراک؟")) return;
@@ -768,59 +956,7 @@ export default function App() {
   const closeMobileDrawer = () => setMobileDrawer(false);
 
   const isMobile = useIsMobile();
-  const [mobileHiddenIds, setMobileHiddenIds] = useState<Set<string>>(() => {
-    try { return new Set(JSON.parse(localStorage.getItem("kian.mobile.hidden") || "[]")); } catch { return new Set(); }
-  });
-  const hideMobileArticle = (a: Article) => {
-    setMobileHiddenIds((prev) => {
-      const next = new Set(prev); next.add(a.id);
-      try { localStorage.setItem("kian.mobile.hidden", JSON.stringify([...next])); } catch {}
-      return next;
-    });
-  };
-  const mobileItems = useMemo(
-    () => items
-      .filter((a) => !mobileHiddenIds.has(a.id))
-      .map((a) => ({ ...a, starred: savedIds.has(a.id) })),
-    [items, savedIds, mobileHiddenIds],
-  );
-  const mobileSelected = useMemo(
-    () => (selected ? { ...selected, starred: savedIds.has(selected.id) } : null),
-    [selected, savedIds],
-  );
 
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-  const [mobileOnboardOpen, setMobileOnboardOpen] = useState(false);
-  const [mobileActionFor, setMobileActionFor] = useState<Article | null>(null);
-  const [mobileShareFor, setMobileShareFor] = useState<Article | null>(null);
-  const [mobileWidgetPreviewOpen, setMobileWidgetPreviewOpen] = useState(false);
-  const [mobileWhatsNewOpen, setMobileWhatsNewOpen] = useState(false);
-  const [mobileInstallOpen, setMobileInstallOpen] = useState(false);
-  const [mobileQuickNoteOpen, setMobileQuickNoteOpen] = useState(false);
-  const [mobileNotesOpen, setMobileNotesOpen] = useState(false);
-  const [mobileEditingNote, setMobileEditingNote] = useState<import("./notes").Note | null>(null);
-  const [mobileSettingsOpen, setMobileSettingsOpen] = useState(false);
-  const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
-  const [mobileStatsOpen, setMobileStatsOpen] = useState(false);
-  const [mobileTopicsOpen, setMobileTopicsOpen] = useState(false);
-  const [mobileStudioOpen, setMobileStudioOpen] = useState(false);
-  const [mobileSocialOpen, setMobileSocialOpen] = useState(false);
-  const [mobileNewspackOpen, setMobileNewspackOpen] = useState(false);
-  const [mobileAuthOpen, setMobileAuthOpen] = useState(false);
-  const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
-  const [mobileCategoryOpen, setMobileCategoryOpen] = useState<string | null>(null);
-  const [mobileSourceOpen, setMobileSourceOpen] = useState<string | null>(null);
-  const [mobileBriefingOpen, setMobileBriefingOpen] = useState(false);
-  const [mobileUser, setMobileUser] = useState<KianUser | null>(() => loadUser());
-  const [mobileNotifsOpen, setMobileNotifsOpen] = useState(false);
-  const [mobileUnreadNotifs, setMobileUnreadNotifs] = useState(0);
-  useEffect(() => {
-    if (!isMobile) return;
-    import("./components/mobile/utils/notifications").then((m) => {
-      const list = m.seedFromArticles(mobileItems);
-      setMobileUnreadNotifs(list.filter((n) => !n.read).length);
-    });
-  }, [isMobile, mobileItems, mobileNotifsOpen]);
   // Social Listening — unread burst/emerging alert count, folded into the inbox.
   const [socialUnread, setSocialUnread] = useState(0);
   useEffect(() => {
@@ -830,11 +966,6 @@ export default function App() {
         const r = await api.socialGetAlerts({});
         if (!alive) return;
         setSocialUnread(r.unread);
-        if (isMobile && r.alerts.length) {
-          const m = await import("./components/mobile/utils/notifications");
-          m.addSocialAlertNotifs(r.alerts);
-          setMobileUnreadNotifs(m.unreadCount());
-        }
       } catch (e) {
         console.log("social alerts sync error:", e);
       }
@@ -842,11 +973,9 @@ export default function App() {
     run();
     const t = setInterval(run, 90_000);
     return () => { alive = false; clearInterval(t); };
-  }, [isMobile, mobileSocialOpen, mobileNotifsOpen, activeView]);
+  }, [isMobile, activeView]);
 
-  // Page Change Monitoring — unread change count + in-app notification on new
-  // changes. "Seen" is tracked by a timestamp in localStorage; opening the watch
-  // view marks everything up to now as seen.
+  // Page Change Monitoring — unread change count.
   const [watchUnread, setWatchUnread] = useState(0);
   useEffect(() => {
     let alive = true;
@@ -859,17 +988,12 @@ export default function App() {
         const fresh = allChanges.filter(x => x.c.ts > lastSeen);
         setWatchUnread(fresh.length);
         if (fresh.length) {
-          // In-app toast for the most recent change (desktop + mobile).
           const newest = fresh.sort((a, b) => b.c.ts - a.c.ts)[0];
           toast(`تغییر در «${newest.w.label}»`, {
             description: newest.c.summary || String(newest.c.diff || "").split("\n")[0] || "محتوای صفحه تغییر کرد",
             icon: "🎯",
             action: { label: "مشاهده", onClick: () => setActiveView("watch") },
           });
-          // Fold into the mobile inbox as well.
-          const m = await import("./components/mobile/utils/notifications");
-          m.addWatchChangeNotifs(list);
-          if (isMobile) setMobileUnreadNotifs(m.unreadCount());
         }
       } catch (e) {
         console.log("watch changes sync error:", e);
@@ -878,327 +1002,37 @@ export default function App() {
     run();
     const t = setInterval(run, 90_000);
     return () => { alive = false; clearInterval(t); };
-  }, [isMobile]);
+  }, []);
 
-  // When the watch view is opened, mark all current changes as seen.
   useEffect(() => {
     if (activeView !== "watch") return;
     try { localStorage.setItem("flw.watch.lastSeen", String(Date.now())); } catch { /* ignore */ }
     setWatchUnread(0);
   }, [activeView]);
-  const { canInstall: mobileCanInstall } = useInstallPrompt();
-  useEffect(() => {
-    if (!isMobile || !mobileCanInstall || mobileOnboardOpen) return;
-    if (wasInstallDismissedRecently()) return;
-    const t = setTimeout(() => setMobileInstallOpen(true), 4000);
-    return () => clearTimeout(t);
-  }, [isMobile, mobileCanInstall, mobileOnboardOpen]);
 
   if (isMobile) {
     return (
-      <>
-        <DensityProvider />
-        <SkeletonStyles />
-        <Toaster position="top-center" dir="rtl" theme={theme} richColors closeButton />
-        <MobileShell
-          renderTab={(tab) => {
-            switch (tab) {
-              case "home":
-                return (
-                  <HomeScreen
-                    headerSlot={
-                      <div
-                        dir="rtl"
-                        className="flex items-center gap-2 px-3 py-2 bg-[var(--background-subtle)] border-b border-[var(--border-subtle)] overflow-x-auto scrollbar-none"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => { setStudioInitialView("visual_flow"); setMobileStudioOpen(true); }}
-                          data-testid="mobile-top-open-visual-flow"
-                          className="shrink-0 h-8 px-3 rounded-[var(--radius-sm)] bg-[var(--card)] text-[var(--foreground)] border border-[var(--border-subtle)] text-[11.5px] font-medium inline-flex items-center gap-1.5 shadow-[var(--shadow-xs)] active:scale-[0.98] transition-transform"
-                        >
-                          <Workflow className="size-3.5 text-[var(--brand-600)]" />
-                          <span>بوم بصری اتوماسیون</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => { setStudioInitialView("workspace"); setMobileStudioOpen(true); }}
-                          data-testid="mobile-top-open-workspace"
-                          className="shrink-0 h-8 px-3 rounded-[var(--radius-sm)] bg-[var(--card)] text-[var(--foreground)] border border-[var(--border-subtle)] text-[11.5px] font-medium inline-flex items-center gap-1.5 shadow-[var(--shadow-xs)] active:scale-[0.98] transition-transform"
-                        >
-                          <Columns3 className="size-3.5 text-[var(--brand-600)]" />
-                          <span>میز کار تحریریه</span>
-                        </button>
-                      </div>
-                    }
-                    articles={mobileItems}
-                    onOpen={(a) => setSelectedId(a.id)}
-                    onToggleSave={(a) => toggleSave(a.id)}
-                    onLongPress={(a) => setMobileActionFor(a)}
-                    onRefresh={() => loadAll(selectedFeed ? { feedId: selectedFeed } : {})}
-                    onSearch={() => setMobileSearchOpen(true)}
-                    onCompose={() => setMobileQuickNoteOpen(true)}
-                  />
-                );
-              case "discover":
-                return (
-                  <DiscoverScreen
-                    articles={mobileItems}
-                    onOpen={(a) => setSelectedId(a.id)}
-                    onToggleSave={(a) => toggleSave(a.id)}
-                    onLongPress={(a) => setMobileActionFor(a)}
-                    onPickCategory={(name) => setMobileCategoryOpen(name)}
-                  />
-                );
-              case "saved":
-                return (
-                  <SavedScreen
-                    articles={mobileItems}
-                    onOpen={(a) => setSelectedId(a.id)}
-                    onToggleSave={(a) => toggleSave(a.id)}
-                    onLongPress={(a) => setMobileActionFor(a)}
-                  />
-                );
-              case "international":
-                return (
-                  <InternationalNewsScreen
-                    embedded
-                    onOpenArticle={(a) => {
-                      setItems((prev) => prev.some((p) => p.id === a.id) ? prev : [a, ...prev]);
-                      setSelectedId(a.id);
-                    }}
-                  />
-                );
-              case "me":
-                return <MeScreen
-                  name={mobileUser?.name}
-                  email={mobileUser?.email}
-                  isAuthed={!!mobileUser}
-                  onOpenAuth={() => setMobileAuthOpen(true)}
-                  onOpenProfile={() => setMobileProfileOpen(true)}
-                  onOpenBriefing={() => setMobileBriefingOpen(true)}
-                  onSignOut={() => { clearUser(); setMobileUser(null); }}
-                  onToggleTheme={() => toggleTheme()}
-                  onOpenNotes={() => setMobileNotesOpen(true)}
-                  onOpenSettings={() => setMobileSettingsOpen(true)}
-                  onOpenHistory={() => setMobileHistoryOpen(true)}
-                  onOpenStats={() => setMobileStatsOpen(true)}
-                  onOpenTopics={() => setMobileTopicsOpen(true)}
-                  onOpenStudio={() => { setStudioInitialView("hub"); setMobileStudioOpen(true); }}
-                  onOpenSocial={() => setMobileSocialOpen(true)}
-                  onOpenNewspack={() => setMobileNewspackOpen(true)}
-                  socialUnread={socialUnread}
-                  onOpenNotifications={() => setMobileNotifsOpen(true)}
-                  unreadNotifs={mobileUnreadNotifs}
-                />;
-            }
-          }}
-          badges={{ saved: savedIds.size || undefined }}
-          overlays={
-            <>
-              <MobileReader
-                article={mobileSelected}
-                onClose={() => setSelectedId(null)}
-                onToggleSave={(a) => toggleSave(a.id)}
-                onAddNote={() => setMobileQuickNoteOpen(true)}
-                pool={mobileItems}
-                onOpenArticle={(a) => setSelectedId(a.id)}
-              />
-              <SearchSheet
-                open={mobileSearchOpen}
-                onClose={() => setMobileSearchOpen(false)}
-                articles={mobileItems}
-                onOpenArticle={(a) => setSelectedId(a.id)}
-                onToggleSave={(a) => toggleSave(a.id)}
-              />
-              <MobileOnboardingV2 open={mobileOnboardOpen} onDone={() => setMobileOnboardOpen(false)} />
-              <InstallSheet open={mobileInstallOpen} onClose={() => setMobileInstallOpen(false)} />
-              <QuickNoteSheet
-                open={mobileQuickNoteOpen}
-                onClose={() => setMobileQuickNoteOpen(false)}
-                articleId={mobileSelected?.id}
-              />
-              {mobileNotesOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <NotesScreen
-                    onClose={() => setMobileNotesOpen(false)}
-                    onOpenNote={(n) => setMobileEditingNote(n)}
-                  />
-                </div>
-              )}
-              {mobileEditingNote && (
-                <div className="fixed inset-0 z-[calc(var(--z-mobile-reader)+1)] bg-[var(--background)]">
-                  <NoteEditorScreen
-                    note={mobileEditingNote}
-                    onClose={() => setMobileEditingNote(null)}
-                  />
-                </div>
-              )}
-              {mobileSettingsOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <SettingsScreen
-                    onClose={() => setMobileSettingsOpen(false)}
-                    onToggleTheme={() => toggleTheme()}
-                    onOpenWidgetPreview={() => setMobileWidgetPreviewOpen(true)}
-                  />
-                </div>
-              )}
-              {mobileStudioOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <StudioScreen
-                    articles={mobileItems}
-                    initialView={studioInitialView}
-                    onClose={() => setMobileStudioOpen(false)}
-                  />
-                </div>
-              )}
-              {mobileSocialOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <SocialScreen
-                    onClose={() => setMobileSocialOpen(false)}
-                    onOpenStudio={() => { setMobileSocialOpen(false); setMobileStudioOpen(true); }}
-                  />
-                </div>
-              )}
-              {mobileNewspackOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <NewspackScreen onClose={() => setMobileNewspackOpen(false)} />
-                </div>
-              )}
-              <AuthScreen
-                open={mobileAuthOpen}
-                onClose={() => setMobileAuthOpen(false)}
-                onSuccess={(u) => { setMobileUser(u); setMobileAuthOpen(false); }}
-              />
-              {mobileBriefingOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <DailyBriefingScreen
-                    articles={mobileItems}
-                    onClose={() => setMobileBriefingOpen(false)}
-                    onOpenArticle={(a) => { setMobileBriefingOpen(false); setSelectedId(a.id); }}
-                  />
-                </div>
-              )}
-              {mobileCategoryOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <CategoryScreen
-                    category={mobileCategoryOpen}
-                    articles={mobileItems}
-                    onClose={() => setMobileCategoryOpen(null)}
-                    onOpen={(a) => setSelectedId(a.id)}
-                    onToggleSave={(a) => toggleSave(a.id)}
-                    onLongPress={(a) => setMobileActionFor(a)}
-                  />
-                </div>
-              )}
-              {mobileSourceOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <SourceScreen
-                    source={mobileSourceOpen}
-                    articles={mobileItems}
-                    onClose={() => setMobileSourceOpen(null)}
-                    onOpen={(a) => setSelectedId(a.id)}
-                    onToggleSave={(a) => toggleSave(a.id)}
-                    onLongPress={(a) => setMobileActionFor(a)}
-                  />
-                </div>
-              )}
-              {mobileProfileOpen && mobileUser && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <ProfileSettingsScreen
-                    user={mobileUser}
-                    onClose={() => setMobileProfileOpen(false)}
-                    onUpdated={(u) => setMobileUser(u)}
-                    onDelete={() => { clearUser(); setMobileUser(null); setMobileProfileOpen(false); }}
-                  />
-                </div>
-              )}
-              {mobileNotifsOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <NotificationsScreen
-                    onClose={() => setMobileNotifsOpen(false)}
-                    articles={mobileItems}
-                    onOpenArticle={(id) => setSelectedId(id)}
-                  />
-                </div>
-              )}
-              {mobileHistoryOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <HistoryScreen
-                    onClose={() => setMobileHistoryOpen(false)}
-                    articles={mobileItems}
-                    onOpen={(a) => setSelectedId(a.id)}
-                    onToggleSave={(a) => toggleSave(a.id)}
-                    onLongPress={(a) => setMobileActionFor(a)}
-                  />
-                </div>
-              )}
-              {mobileStatsOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <ReadingStatsScreen
-                    onClose={() => setMobileStatsOpen(false)}
-                    articles={mobileItems}
-                    savedCount={savedIds.size}
-                  />
-                </div>
-              )}
-              {mobileTopicsOpen && (
-                <div className="fixed inset-0 z-[var(--z-mobile-reader)] bg-[var(--background)]">
-                  <TopicsScreen
-                    onClose={() => setMobileTopicsOpen(false)}
-                    onSelectCategory={(id) => {
-                      setSelectedCategory(id);
-                      setActiveView("category");
-                      setMobileTopicsOpen(false);
-                      setMobileCategoryOpen(id);
-                    }}
-                    onSelectFeed={(id) => {
-                      setSelectedFeed(id);
-                      setActiveView("feed");
-                      setMobileTopicsOpen(false);
-                    }}
-                  />
-                </div>
-              )}
-              <ArticleContextSheet
-                open={!!mobileActionFor}
-                onClose={() => setMobileActionFor(null)}
-                article={mobileActionFor}
-                onToggleSave={(a) => toggleSave(a.id)}
-                onShare={(a) => { setMobileActionFor(null); setMobileShareFor(a); }}
-                onAskAI={(a) => { setMobileActionFor(null); setSelectedId(a.id); }}
-                onHide={(a) => { hideMobileArticle(a); }}
-                onOpenSource={(s) => { setMobileActionFor(null); setMobileSourceOpen(s); }}
-              />
-              <ShareSheet
-                open={!!mobileShareFor}
-                onClose={() => setMobileShareFor(null)}
-                article={mobileShareFor}
-              />
-              <WidgetPreviewSheet
-                open={mobileWidgetPreviewOpen}
-                onClose={() => setMobileWidgetPreviewOpen(false)}
-                articles={mobileItems}
-              />
-              <WhatsNewSheet
-                open={mobileWhatsNewOpen}
-                onClose={() => setMobileWhatsNewOpen(false)}
-              />
-              <FloatingAiAssistant
-                variant="mobile"
-                workspaceTab={workspaceTab}
-                activeView={activeView}
-                showStats={mobileStatsOpen}
-                showDigest={mobileBriefingOpen}
-                articles={mobileItems}
-                selectedArticle={mobileSelected}
-                activeAiModel={activeAiModel}
-                onOpenNotes={() => setMobileNotesOpen(true)}
-              />
-            </>
-          }
+      <Suspense fallback={<LazyStageFallback />}>
+        <MobileAppExperience
+          items={items}
+          setItems={setItems}
+          savedIds={savedIds}
+          selectedId={selectedId}
+          setSelectedId={setSelectedId}
+          toggleSave={toggleSave}
+          loadAll={loadAll}
+          selectedFeed={selectedFeed}
+          setSelectedFeed={setSelectedFeed}
+          setSelectedCategory={setSelectedCategory}
+          activeView={activeView}
+          setActiveView={setActiveView}
+          workspaceTab={workspaceTab}
+          theme={theme}
+          toggleTheme={toggleTheme}
+          activeAiModel={activeAiModel}
+          socialUnread={socialUnread}
         />
-      </>
+      </Suspense>
     );
   }
 
@@ -1320,10 +1154,30 @@ export default function App() {
             </div>
           </LayoutGroup>
 
-          <div className="hidden lg:flex items-center gap-2 text-[11px] text-[var(--foreground-subtle)] shrink-0 tabular-nums">
-            <span>{(feeds.length || 47).toLocaleString("fa-IR")} منبع فعال</span>
-            <span>·</span>
-            <span data-testid="ai-model-status" className="text-[var(--foreground-muted)] font-medium">مدل پردازشی {activeAiModel}</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              data-testid="topbar-open-digest"
+              onClick={() => {
+                selectWorkspaceTab("reader");
+                setShowDigest(v => !v);
+                setShowStats(false);
+              }}
+              aria-pressed={showDigest}
+              className={`h-7 px-2.5 rounded-[var(--radius-sm)] text-xs font-medium inline-flex items-center gap-1.5 border transition-colors cursor-pointer whitespace-nowrap ${
+                showDigest
+                  ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                  : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border-subtle)] hover:bg-[var(--background-muted)]"
+              }`}
+            >
+              <Sunrise className="size-3.5" />
+              <span>گزارش روزانه</span>
+            </button>
+            <div className="hidden lg:flex items-center gap-2 text-[11px] text-[var(--foreground-subtle)] shrink-0 tabular-nums">
+              <span>{(feeds.length || 47).toLocaleString("fa-IR")} منبع فعال</span>
+              <span>·</span>
+              <span data-testid="ai-model-status" className="text-[var(--foreground-muted)] font-medium">مدل پردازشی {activeAiModel}</span>
+            </div>
           </div>
         </div>
       <div className="flex-1 flex min-w-0 min-h-0 overflow-hidden">
@@ -1336,6 +1190,7 @@ export default function App() {
         transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
         className="flex-1 flex min-w-0 min-h-0"
       >
+      <Suspense fallback={<LazyStageFallback />}>
       {workspaceTab === "editorial" ? (
         <DesktopStudio
           key="embedded-editorial"
@@ -1402,6 +1257,8 @@ export default function App() {
           subHeader={
             <TopicFocusBar
               articles={items}
+              feeds={feeds}
+              filteredCount={filtered.length}
               activeIds={activeTopicIds}
               onToggle={toggleTopic}
               onClear={clearTopics}
@@ -1416,9 +1273,30 @@ export default function App() {
               onSmartChange={setSmartActive}
               muteWords={muteWords}
               onMuteChange={setMuteWords}
+              selectedCategories={selectedListCategories}
+              onToggleCategory={toggleListCategory}
+              regionFilter={regionFilter}
+              onRegionChange={setRegionFilter}
+              onClearCategories={clearCategoryFilters}
+              selectedTags={selectedListTags}
+              onToggleTag={toggleListTag}
+              tagMatchMode={tagMatchMode}
+              onTagMatchModeChange={setTagMatchMode}
+              untaggedOnly={untaggedOnly}
+              onUntaggedOnlyChange={setUntaggedOnly}
+              onClearTags={clearTagFilters}
+              onBulkTagVisible={bulkTagVisibleArticles}
+              onAutoTagVisible={autoTagVisibleArticles}
+              onClearAllFilters={clearAllListFilters}
             />
           }
           articles={filtered}
+          feeds={feeds}
+          topics={allTopicsForFilter}
+          allTags={availableListTags}
+          selectedTags={selectedListTags}
+          onToggleTagFilter={toggleListTag}
+          onArticleTagsChange={setArticleTags}
           selectedId={selectedId}
           setSelectedId={handleSelect}
           viewMode={viewMode}
@@ -1441,6 +1319,7 @@ export default function App() {
       </div>
       </>
       )}
+      </Suspense>
       </motion.div>
       </AnimatePresence>
       </div>
@@ -1461,6 +1340,8 @@ export default function App() {
           </button>
         ))}
       </nav>
+      <Suspense fallback={null}>
+      {paletteOpen && (
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
@@ -1488,6 +1369,7 @@ export default function App() {
           toggleFocus: () => { if (selected) setReadingMode(true); },
         }}
       />
+      )}
       <AnimatePresence>
         {readingMode && selected && (
           <ReadingMode
@@ -1502,25 +1384,30 @@ export default function App() {
           />
         )}
       </AnimatePresence>
-      <AddFeedDialog open={addOpen} onClose={() => setAddOpen(false)} onDone={() => loadAll()} />
-      <SourceHub open={hubOpen} onClose={() => setHubOpen(false)} feeds={feeds} onChanged={() => loadAll()} />
-      <SavedSearches open={savedSearchesOpen} onClose={() => setSavedSearchesOpen(false)} articles={items} feeds={feeds}
-        onApply={(s) => { setActiveSearch(s); setActiveView('savedsearch'); setSelectedId(null); setSavedSearchesOpen(false); }} />
-      <TimelineView open={timelineOpen} onClose={() => setTimelineOpen(false)} articles={items} initialTopic={timelineTopic} onSelectArticle={(id) => { setTimelineOpen(false); handleSelect(id); }} />
-      <KnowledgePanel open={knowledgeOpen} onClose={() => setKnowledgeOpen(false)} articles={items} onSelect={(id) => { setKnowledgeOpen(false); handleSelect(id); }} onOpenTimeline={(topic) => { setKnowledgeOpen(false); setTimelineTopic(topic); setTimelineOpen(true); }} />
-      <Notes open={notesOpen} onClose={() => setNotesOpen(false)} onOpenArticle={(id) => { setNotesOpen(false); handleSelect(id); }} currentArticle={selected ? { id: selected.id, title: selected.title } : null} />
+      {addOpen && <AddFeedDialog open={addOpen} onClose={() => setAddOpen(false)} onDone={() => loadAll()} />}
+      {hubOpen && <SourceHub open={hubOpen} onClose={() => setHubOpen(false)} feeds={feeds} onChanged={() => loadAll()} />}
+      {savedSearchesOpen && (
+        <SavedSearches open={savedSearchesOpen} onClose={() => setSavedSearchesOpen(false)} articles={items} feeds={feeds}
+          onApply={(s) => { setActiveSearch(s); setActiveView('savedsearch'); setSelectedId(null); setSavedSearchesOpen(false); }} />
+      )}
+      {timelineOpen && <TimelineView open={timelineOpen} onClose={() => setTimelineOpen(false)} articles={items} initialTopic={timelineTopic} onSelectArticle={(id) => { setTimelineOpen(false); handleSelect(id); }} />}
+      {knowledgeOpen && <KnowledgePanel open={knowledgeOpen} onClose={() => setKnowledgeOpen(false)} articles={items} onSelect={(id) => { setKnowledgeOpen(false); handleSelect(id); }} onOpenTimeline={(topic) => { setKnowledgeOpen(false); setTimelineTopic(topic); setTimelineOpen(true); }} />}
+      {notesOpen && <Notes open={notesOpen} onClose={() => setNotesOpen(false)} onOpenArticle={(id) => { setNotesOpen(false); handleSelect(id); }} currentArticle={selected ? { id: selected.id, title: selected.title } : null} />}
       {studioOpen && <DesktopStudio articles={items} initialView={studioInitialView} onClose={() => setStudioOpen(false)} />}
-      <OpmlDialog open={opmlOpen} onClose={() => setOpmlOpen(false)} onDone={() => loadAll()} />
-      <ShortcutsDialog open={helpOpen} onClose={() => setHelpOpen(false)} />
-      <RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} onDone={() => loadAll(selectedFeed ? { feedId: selectedFeed } : {})} />
-      <TopicBuilder
-        open={builderOpen}
-        onClose={() => setBuilderOpen(false)}
-        articles={items}
-        onSave={saveCustomTopic}
-        onDelete={deleteCustomTopic}
-        initial={builderInitial}
-      />
+      {opmlOpen && <OpmlDialog open={opmlOpen} onClose={() => setOpmlOpen(false)} onDone={() => loadAll()} />}
+      {helpOpen && <ShortcutsDialog open={helpOpen} onClose={() => setHelpOpen(false)} />}
+      {rulesOpen && <RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} onDone={() => loadAll(selectedFeed ? { feedId: selectedFeed } : {})} />}
+      {builderOpen && (
+        <TopicBuilder
+          open={builderOpen}
+          onClose={() => setBuilderOpen(false)}
+          articles={items}
+          onSave={saveCustomTopic}
+          onDelete={deleteCustomTopic}
+          initial={builderInitial}
+        />
+      )}
+      </Suspense>
       {searching && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/80 text-white text-xs px-3 py-1.5 rounded-full z-20">
           در حال جستجو در متن مقالات...

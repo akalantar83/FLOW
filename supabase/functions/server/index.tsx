@@ -31,6 +31,7 @@ import {
 } from "./aiClient.ts";
 import { SEED_FEEDS } from "../../../src/app/feedsData.ts";
 import { INTL_FEEDS } from "../../../src/app/internationalFeeds.ts";
+import { sanitizeVisitorId, visitorStateKeys } from "../../../src/app/visitor.ts";
 
 const app = new Hono();
 
@@ -67,7 +68,7 @@ app.use(
   "/*",
   cors({
     origin: "*",
-    allowHeaders: ["Content-Type", "Authorization"],
+    allowHeaders: ["Content-Type", "Authorization", "X-Kian-Visitor"],
     allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     exposeHeaders: ["Content-Length"],
     maxAge: 600,
@@ -76,11 +77,13 @@ app.use(
 
 const BASE = "/make-server-a2e7e82a";
 const FEEDS_KEY = "feeds:list";
-const READ_KEY = "state:read";
-const STARRED_KEY = "state:starred";
-const TAGS_KEY = "state:tags";
 const FEED_STATUS_KEY = "feeds:status";
 const RULES_KEY = "state:rules";
+
+function getVisitorKeys(c: any) {
+  const raw = c.req.query("u") || c.req.header("X-Kian-Visitor") || "anon";
+  return visitorStateKeys(raw);
+}
 
 type TagRule = {
   id: string;
@@ -311,6 +314,177 @@ app.post(`${BASE}/ai/digest`, async (c) => {
     return c.json({ digest });
   } catch (e) {
     console.log("ai/digest error:", String(e));
+    return c.json({ error: String(e) }, 500);
+  }
+});
+
+// Automatic Daily Briefing across top domestic + global stories (translated to Persian + cached daily)
+app.post(`${BASE}/ai/daily-briefing`, async (c) => {
+  try {
+    const body = await c.req.json();
+    const domestic = (Array.isArray(body?.domestic) ? body.domestic : []).slice(0, 20);
+    const global = (Array.isArray(body?.global) ? body.global : []).slice(0, 20);
+    const dayKey = String(body?.dayKey || new Date().toISOString().slice(0, 10)).replace(/[^0-9-]/g, "").slice(0, 16) || new Date().toISOString().slice(0, 10);
+    const forceRefresh = Boolean(body?.forceRefresh);
+    const cacheKey = `digest:daily:v1:${dayKey}`;
+
+    if (!forceRefresh) {
+      try {
+        const cached = await kv.get(cacheKey);
+        if (cached && cached.dayKey === dayKey && Date.now() - Number(cached.generatedAt || 0) < 3 * 60 * 60 * 1000) {
+          return c.json({ digest: cached, cached: true });
+        }
+      } catch { /* ignore */ }
+    }
+
+    if (domestic.length === 0 && global.length === 0) {
+      return c.json({ error: "domestic or global articles required" }, 400);
+    }
+
+    const uid = studioUser(c);
+    const cfg = await getAiConfig(uid);
+    let parsed: any = null;
+    let aiGenerated = false;
+
+    if (cfg.key) {
+      const formatList = (arr: any[]) =>
+        arr
+          .map(
+            (a: any) =>
+              `- id="${String(a.id || "")}" | منبع: ${String(a.source || "").slice(0, 40)} | دسته: ${String(a.category || "").slice(0, 35)} | تیتر: ${String(a.title || "").slice(0, 200)}${a.preview ? ` | خلاصه: ${String(a.preview).slice(0, 180)}` : ""}`,
+          )
+          .join("\n");
+
+      const sys =
+        "تو سردبیر ارشد بولتن خبری کیان هستی. بر اساس خبرهای منتخب «داخلی (ایران)» و «بین‌المللی (جهان)»، یک خلاصهٔ روزانهٔ یکپارچه و هوشمند بساز. " +
+        "همهٔ خروجی‌ها — به‌ویژه تیترها و خلاصه‌های بخش بین‌الملل — باید به فارسی روان، دقیق و روزنامه‌نگارانه باشد (حتی اگر ورودی انگلیسی باشد). " +
+        "برای هر مورد برجسته، دقیقاً همان articleId ورودی را حفظ کن. " +
+        "فقط یک شیء JSON معتبر برگردان با این ساختار دقیق: " +
+        "{\"executiveOverview\": string, \"domesticHighlights\": [{\"articleId\": string, \"title\": string, \"summary\": string, \"source\": string, \"importance\": \"high\"|\"medium\"}], " +
+        "\"globalHighlights\": [{\"articleId\": string, \"title\": string, \"summary\": string, \"source\": string, \"importance\": \"high\"|\"medium\"}], " +
+        "\"keyThemes\": string[], \"actionableTakeaway\": string, \"mood\": \"positive\"|\"negative\"|\"neutral\"}. " +
+        "در هر بخش بین ۳ تا ۵ خبر مهم‌تر را انتخاب کن، summary هر خبر یک تا دو جملهٔ شفاف باشد، keyThemes چهار تا شش محور کلیدی روز، و executiveOverview یک جمع‌بندی ۲ تا ۳ جمله‌ای.";
+
+      const user =
+        `تاریخ روز: ${dayKey}\n\n` +
+        `=== اخبار داخلی ===\n${clampText(formatList(domestic) || "موردی نیست", 4500)}\n\n` +
+        `=== اخبار بین‌المللی ===\n${clampText(formatList(global) || "موردی نیست", 4500)}`;
+
+      try {
+        const reply = await aiChat(
+          [{ role: "system", content: sys }, { role: "user", content: user }],
+          { maxTokens: 2200, temperature: 0.35, userId: uid, timeoutMs: 75000 },
+        );
+        parsed = extractJson(reply);
+        aiGenerated = true;
+      } catch (aiErr) {
+        console.log("ai/daily-briefing LLM skipped, using translated synthesis:", String(aiErr));
+      }
+    }
+
+    const validDomesticIds = new Map(domestic.map((a: any) => [String(a.id), a]));
+    const validGlobalIds = new Map(global.map((a: any) => [String(a.id), a]));
+
+    const buildTranslatedHighlights = async (fallbackArr: any[], region: "domestic" | "global") => {
+      const top = fallbackArr.slice(0, 4);
+      if (region === "domestic") {
+        return top.map((orig: any, idx: number) => ({
+          articleId: String(orig.id),
+          title: String(orig.title || ""),
+          summary: String(orig.preview || orig.source || ""),
+          source: String(orig.source || ""),
+          category: String(orig.category || ""),
+          region,
+          importance: idx === 0 ? "high" : "medium",
+        }));
+      }
+      return await mapPool(top, 4, async (orig: any, idx: number) => {
+        const rawTitle = String(orig.title || "").trim();
+        const rawPreview = String(orig.preview || "").trim();
+        const hasEnoughPersian = (s: string) => (s.match(/[؀-ۿ]/g) || []).length >= 6 && (s.match(/[A-Za-z]/g) || []).length < 8;
+        const title = hasEnoughPersian(rawTitle) ? rawTitle : await cachedTranslate(rawTitle, "fa", uid);
+        const summary = !rawPreview
+          ? String(orig.source || "")
+          : hasEnoughPersian(rawPreview)
+            ? rawPreview
+            : await cachedTranslate(clampText(rawPreview, 240), "fa", uid);
+        return {
+          articleId: String(orig.id),
+          title,
+          summary,
+          source: String(orig.source || ""),
+          category: String(orig.category || ""),
+          region,
+          importance: idx === 0 ? "high" : "medium",
+        };
+      });
+    };
+
+    const normalizeHighlights = async (arr: any[], idMap: Map<string, any>, fallbackArr: any[], region: "domestic" | "global") => {
+      const cleaned = (Array.isArray(arr) ? arr : [])
+        .map((h: any) => {
+          const id = String(h?.articleId || "").trim();
+          const orig = idMap.get(id);
+          if (!orig) return null;
+          return {
+            articleId: id,
+            title: String(h?.title || orig.title || "").trim(),
+            summary: String(h?.summary || orig.preview || "").trim(),
+            source: String(h?.source || orig.source || "").trim(),
+            category: String(orig.category || "").trim(),
+            region,
+            importance: h?.importance === "high" ? "high" : "medium",
+          };
+        })
+        .filter(Boolean)
+        .slice(0, 5);
+      if (cleaned.length > 0) return cleaned;
+      return await buildTranslatedHighlights(fallbackArr, region);
+    };
+
+    const domesticHighlights = await normalizeHighlights(parsed?.domesticHighlights, validDomesticIds, domestic, "domestic");
+    const globalHighlights = await normalizeHighlights(parsed?.globalHighlights, validGlobalIds, global, "global");
+    const derivedThemes = Array.from(
+      new Set(
+        [...domestic, ...global]
+          .map((x: any) => String(x?.category || "").replace(/^(داخلی|بین‌الملل)\s*[·—-]\s*/, "").trim())
+          .filter(Boolean),
+      ),
+    ).slice(0, 5);
+
+    const sourcesCount = new Set([...domestic, ...global].map((x: any) => x.source).filter(Boolean)).size;
+    const digest = {
+      executiveOverview:
+        String(parsed?.executiveOverview || "").trim() ||
+        `خلاصهٔ یکپارچهٔ امروز بر پایهٔ ${(domestic.length + global.length).toLocaleString("fa-IR")} خبر شاخص از ${sourcesCount.toLocaleString("fa-IR")} رسانهٔ داخلی و بین‌المللی تنظیم شده و مهم‌ترین سرخط‌های ایران و جهان را هم‌زمان در اختیار شما می‌گذارد.`,
+      domesticHighlights,
+      globalHighlights,
+      keyThemes:
+        Array.isArray(parsed?.keyThemes) && parsed.keyThemes.length > 0
+          ? parsed.keyThemes.map((t: any) => String(t).trim()).filter(Boolean).slice(0, 6)
+          : derivedThemes,
+      actionableTakeaway:
+        String(parsed?.actionableTakeaway || "").trim() ||
+        (domesticHighlights[0]
+          ? `پیشنهاد مطالعه: مرور سرخط «${domesticHighlights[0].title}» از ${domesticHighlights[0].source} در کنار تحولات برگزیدهٔ بین‌الملل.`
+          : "مهم‌ترین تیترهای داخلی و بین‌المللی امروز آمادهٔ مرور است."),
+      mood: ["positive", "negative", "neutral"].includes(parsed?.mood) ? parsed.mood : "neutral",
+      stats: {
+        domesticCount: domestic.length,
+        globalCount: global.length,
+        sourcesCount,
+      },
+      generatedAt: Date.now(),
+      dayKey,
+      aiGenerated,
+    };
+
+    if (aiGenerated) {
+      try { await kv.set(cacheKey, digest); } catch { /* ignore */ }
+    }
+    return c.json({ digest, cached: false });
+  } catch (e) {
+    console.log("ai/daily-briefing error:", String(e));
     return c.json({ error: String(e) }, 500);
   }
 });
@@ -2830,7 +3004,6 @@ function triggerBackgroundWarm(pool: any[]) {
       );
       // Merge atomically against latest KV state
       const latestStatus: Record<string, any> = (await kv.get(FEED_STATUS_KEY)) || {};
-      const latestTags: Record<string, string[]> = (await kv.get(TAGS_KEY)) || {};
       const latestRules: TagRule[] = (await kv.get(RULES_KEY)) || [];
       const latestCacheObj = (await kv.get(ARTICLES_CACHE_KEY)) || { items: [] };
       const cacheMap = new Map<string, any>(
@@ -2848,10 +3021,9 @@ function triggerBackgroundWarm(pool: any[]) {
               category: r.feed.category || "",
             };
             const autoTags = applyRules(enriched, latestRules);
-            const userTags = latestTags[it.id] || [];
             cacheMap.set(it.id, {
               ...enriched,
-              tags: Array.from(new Set([...userTags, ...autoTags])),
+              tags: autoTags,
               autoTags,
               readTime: `${Math.max(1, Math.ceil((it.content || "").length / 800))} دقیقه`,
             });
@@ -2934,7 +3106,8 @@ app.post(`${BASE}/feeds`, async (c) => {
       status[id] = { ok: true, lastOk: Date.now() };
       await kv.set(FEED_STATUS_KEY, status);
 
-      const tags: Record<string, string[]> = (await kv.get(TAGS_KEY)) || {};
+      const { tagsKey } = getVisitorKeys(c);
+      const tags: Record<string, string[]> = (await kv.get(tagsKey)) || {};
       const rules: TagRule[] = (await kv.get(RULES_KEY)) || [];
       const cacheObj = (await kv.get(ARTICLES_CACHE_KEY)) || { items: [] };
       const cached: any[] = Array.isArray(cacheObj.items) ? cacheObj.items : [];
@@ -2949,10 +3122,9 @@ app.post(`${BASE}/feeds`, async (c) => {
           category: feed.category || "",
         };
         const autoTags = applyRules(enriched, rules);
-        const userTags = tags[enriched.id] || [];
         cacheMap.set(enriched.id, {
           ...enriched,
-          tags: Array.from(new Set([...userTags, ...autoTags])),
+          tags: autoTags,
           autoTags,
           readTime: `${Math.max(1, Math.ceil((it.content || "").length / 800))} دقیقه`,
         });
@@ -3024,15 +3196,16 @@ app.delete(`${BASE}/feeds/:id`, async (c) => {
 
 app.get(`${BASE}/articles`, async (c) => {
   const list: any[] = await ensureVerifiedDirectorySynced();
+  const { readKey, starredKey, tagsKey } = getVisitorKeys(c);
 
-  const readIds = new Set((await kv.get(READ_KEY)) || []);
-  const starredIds = new Set((await kv.get(STARRED_KEY)) || []);
+  const readIds = new Set((await kv.get(readKey)) || []);
+  const starredIds = new Set((await kv.get(starredKey)) || []);
   const limitParam = Number(c.req.query("limit") || "60");
   const offsetParam = Number(c.req.query("offset") || "0");
   const feedIdParam = c.req.query("feedId");
   const categoryParam = c.req.query("category");
 
-  const tags: Record<string, string[]> = (await kv.get(TAGS_KEY)) || {};
+  const tags: Record<string, string[]> = (await kv.get(tagsKey)) || {};
   const rules: TagRule[] = (await kv.get(RULES_KEY)) || [];
   const status: Record<string, { ok: boolean; error?: string; lastOk?: number; lastFail?: number }> =
     (await kv.get(FEED_STATUS_KEY)) || {};
@@ -3099,10 +3272,9 @@ app.get(`${BASE}/articles`, async (c) => {
             category: feed.category || "",
           };
           const autoTags = applyRules(enriched, rules);
-          const userTags = tags[it.id] || [];
           cacheMap.set(it.id, {
             ...enriched,
-            tags: Array.from(new Set([...userTags, ...autoTags])),
+            tags: autoTags,
             autoTags,
             readTime: `${Math.max(1, Math.ceil((it.content || "").length / 800))} دقیقه`,
           });
@@ -3144,11 +3316,16 @@ app.get(`${BASE}/articles`, async (c) => {
   }
 
   const total = scoped.length;
-  const page = scoped.slice(offsetParam, offsetParam + limitParam).map((it: any) => ({
-    ...it,
-    read: readIds.has(it.id),
-    starred: starredIds.has(it.id),
-  }));
+  const page = scoped.slice(offsetParam, offsetParam + limitParam).map((it: any) => {
+    const visitorTags = tags[it.id] || [];
+    const baseTags = Array.isArray(it.autoTags) ? it.autoTags : (Array.isArray(it.tags) ? it.tags : []);
+    return {
+      ...it,
+      tags: Array.from(new Set([...visitorTags, ...baseTags])),
+      read: readIds.has(it.id),
+      starred: starredIds.has(it.id),
+    };
+  });
 
   const hasUntested = pool.some((f: any) => !status[f.id]?.lastOk && !status[f.id]?.lastFail);
   if (hasUntested && !feedIdParam) {
@@ -3220,17 +3397,19 @@ app.post(`${BASE}/feeds/prune`, async (c) => {
 });
 
 app.get(`${BASE}/tags`, async (c) => {
-  const tags = (await kv.get(TAGS_KEY)) || {};
+  const { tagsKey } = getVisitorKeys(c);
+  const tags = (await kv.get(tagsKey)) || {};
   return c.json({ tags });
 });
 
 app.post(`${BASE}/tags`, async (c) => {
   const { id, tags: newTags } = await c.req.json();
   if (!id || !Array.isArray(newTags)) return c.json({ error: "id and tags required" }, 400);
-  const tags: Record<string, string[]> = (await kv.get(TAGS_KEY)) || {};
+  const { tagsKey } = getVisitorKeys(c);
+  const tags: Record<string, string[]> = (await kv.get(tagsKey)) || {};
   if (newTags.length === 0) delete tags[id];
   else tags[id] = Array.from(new Set(newTags.map((t: string) => String(t).trim()).filter(Boolean)));
-  await kv.set(TAGS_KEY, tags);
+  await kv.set(tagsKey, tags);
   return c.json({ ok: true, tags: tags[id] || [] });
 });
 
@@ -3301,18 +3480,20 @@ app.post(`${BASE}/opml`, async (c) => {
 
 app.post(`${BASE}/state/read`, async (c) => {
   const { id } = await c.req.json();
-  const list: string[] = (await kv.get(READ_KEY)) || [];
+  const { readKey } = getVisitorKeys(c);
+  const list: string[] = (await kv.get(readKey)) || [];
   if (!list.includes(id)) list.push(id);
-  await kv.set(READ_KEY, list);
+  await kv.set(readKey, list);
   return c.json({ ok: true });
 });
 
 app.post(`${BASE}/state/star`, async (c) => {
   const { id, starred } = await c.req.json();
-  const list: string[] = (await kv.get(STARRED_KEY)) || [];
+  const { starredKey } = getVisitorKeys(c);
+  const list: string[] = (await kv.get(starredKey)) || [];
   const set = new Set(list);
   if (starred) set.add(id); else set.delete(id);
-  await kv.set(STARRED_KEY, Array.from(set));
+  await kv.set(starredKey, Array.from(set));
   return c.json({ ok: true });
 });
 
@@ -3352,9 +3533,10 @@ app.get(`${BASE}/search`, async (c) => {
   const q = (c.req.query("q") || "").trim().toLowerCase();
   if (!q) return c.json({ results: [] });
   const list = (await kv.get(FEEDS_KEY)) || [];
-  const readIds = new Set((await kv.get(READ_KEY)) || []);
-  const starredIds = new Set((await kv.get(STARRED_KEY)) || []);
-  const tags: Record<string, string[]> = (await kv.get(TAGS_KEY)) || {};
+  const { readKey, starredKey, tagsKey } = getVisitorKeys(c);
+  const readIds = new Set((await kv.get(readKey)) || []);
+  const starredIds = new Set((await kv.get(starredKey)) || []);
+  const tags: Record<string, string[]> = (await kv.get(tagsKey)) || {};
   const rules: TagRule[] = (await kv.get(RULES_KEY)) || [];
 
   // Search cached articles first for instant results
@@ -3367,8 +3549,11 @@ app.get(`${BASE}/search`, async (c) => {
     const hay = `${it.title || ""} ${it.preview || ""} ${it.content || ""} ${it.source || ""}`.toLowerCase();
     if (!hay.includes(q)) continue;
     seenIds.add(it.id);
+    const visitorTags = tags[it.id] || [];
+    const baseTags = Array.isArray(it.autoTags) ? it.autoTags : (Array.isArray(it.tags) ? it.tags : []);
     results.push({
       ...it,
+      tags: Array.from(new Set([...visitorTags, ...baseTags])),
       read: readIds.has(it.id),
       starred: starredIds.has(it.id),
     });

@@ -50,6 +50,7 @@ export function ArticleView({
   const [trans, setTrans] = useState<{ title: string; content: string } | null>(null);
   const [translating, setTranslating] = useState(false);
   const [showOriginal, setShowOriginal] = useState(false);
+  const [showOriginalHeadline, setShowOriginalHeadline] = useState(false);
   const [transFromCache, setTransFromCache] = useState(false);
   const [imgUnavailable, setImgUnavailable] = useState(false);
   const [imgVerified, setImgVerified] = useState(false);
@@ -57,6 +58,7 @@ export function ArticleView({
     setTrans(null);
     setTranslating(false);
     setShowOriginal(false);
+    setShowOriginalHeadline(false);
     setTransFromCache(false);
     setImgUnavailable(false);
     const local = Boolean(article?.image && (article.image.startsWith("/") || article.image.startsWith("data:")));
@@ -443,7 +445,7 @@ export function ArticleView({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-            className="max-w-[65ch] mx-auto w-full px-6 sm:px-8 py-7"
+            className="max-w-[65ch] mx-auto w-full px-6 sm:px-8 pt-7 pb-24"
           >
             {/* Kicker: Source + Author */}
             <div className="flex items-center gap-2 text-xs text-[var(--foreground-subtle)] mb-3 flex-wrap">
@@ -471,17 +473,31 @@ export function ArticleView({
 
             {/* Editorial Headline */}
             {(() => {
-              const activeTitle = trans && !showOriginal ? trans.title : article.title;
+              const activeTitle = trans
+                ? (showOriginal ? (article.titleOriginal || article.title) : trans.title)
+                : (showOriginalHeadline && article.titleOriginal ? article.titleOriginal : article.title);
               const titleDir = detectTextDir(activeTitle);
               return (
-                <h1
-                  dir={titleDir}
-                  className={`text-[23px] sm:text-[26px] font-display font-bold text-[var(--foreground)] leading-[1.38] mb-3.5 ${
-                    titleDir === 'ltr' ? 'text-left' : 'text-right'
-                  }`}
-                >
-                  {activeTitle}
-                </h1>
+                <div className="mb-3.5">
+                  <h1
+                    dir={titleDir}
+                    className={`text-[23px] sm:text-[26px] font-display font-bold text-[var(--foreground)] leading-[1.38] ${
+                      titleDir === 'ltr' ? 'text-left' : 'text-right'
+                    }`}
+                  >
+                    {activeTitle}
+                  </h1>
+                  {!trans && article.titleTranslated && article.titleOriginal && (
+                    <button
+                      type="button"
+                      onClick={() => setShowOriginalHeadline(v => !v)}
+                      className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-[var(--foreground-subtle)] hover:text-[var(--brand-600)] transition-colors cursor-pointer"
+                    >
+                      <Languages className="w-3 h-3" />
+                      <span>{showOriginalHeadline ? "بازگشت به تیتر فارسی" : "مشاهده تیتر اصلی"}</span>
+                    </button>
+                  )}
+                </div>
               );
             })()}
 

@@ -1,13 +1,22 @@
 import { publicAnonKey } from "../../utils/supabase/info";
+import { getVisitorId } from "./visitor";
+import type { DailyAiDigestResult } from "./dailyDigestHelpers";
 
 const BASE = "/make-server-a2e7e82a";
 
+function appendVisitor(path: string, visitorId = getVisitorId()): string {
+  if (!visitorId || visitorId === "anon" || path.includes("u=")) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}u=${encodeURIComponent(visitorId)}`;
+}
+
 async function req(path: string, options: RequestInit = {}) {
+  const visitorId = getVisitorId();
   const res = await fetch(`${BASE}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${publicAnonKey}`,
+      ...(visitorId && visitorId !== "anon" ? { "X-Kian-Visitor": visitorId } : {}),
       ...(options.headers || {}),
     },
   });
@@ -63,7 +72,7 @@ export const api = {
     if (opts.category) p.set("category", opts.category);
     if (opts.offset) p.set("offset", String(opts.offset));
     const qs = p.toString();
-    return req(`/articles${qs ? `?${qs}` : ""}`).then(r => r.articles as RemoteArticle[]);
+    return req(appendVisitor(`/articles${qs ? `?${qs}` : ""}`)).then(r => r.articles as RemoteArticle[]);
   },
   listArticlesPage: (opts: { limit?: number; feedId?: string; category?: string; offset?: number } = {}) => {
     const p = new URLSearchParams();
@@ -72,17 +81,17 @@ export const api = {
     if (opts.category) p.set("category", opts.category);
     if (opts.offset) p.set("offset", String(opts.offset));
     const qs = p.toString();
-    return req(`/articles${qs ? `?${qs}` : ""}`).then(r => r as { articles: RemoteArticle[]; total: number; fetched: number });
+    return req(appendVisitor(`/articles${qs ? `?${qs}` : ""}`)).then(r => r as { articles: RemoteArticle[]; total: number; fetched: number });
   },
   /** Fetch the full readable text of an article from its source URL (server-side extraction + cache). */
   extractArticle: (url: string) =>
     req(`/article/extract?url=${encodeURIComponent(url)}`).then(r => r as { title: string; content: string; image?: string }),
-  markRead: (id: string) => req("/state/read", { method: "POST", body: JSON.stringify({ id }) }),
+  markRead: (id: string) => req(appendVisitor("/state/read"), { method: "POST", body: JSON.stringify({ id }) }),
   setStar: (id: string, starred: boolean) =>
-    req("/state/star", { method: "POST", body: JSON.stringify({ id, starred }) }),
+    req(appendVisitor("/state/star"), { method: "POST", body: JSON.stringify({ id, starred }) }),
   setTags: (id: string, tags: string[]) =>
-    req("/tags", { method: "POST", body: JSON.stringify({ id, tags }) }),
-  listTags: () => req("/tags").then(r => r.tags as Record<string, string[]>),
+    req(appendVisitor("/tags"), { method: "POST", body: JSON.stringify({ id, tags }) }),
+  listTags: () => req(appendVisitor("/tags")).then(r => r.tags as Record<string, string[]>),
   feedStatus: () => req("/feeds/status").then(r => r.status as Record<string, { ok: boolean; error?: string; lastOk?: number; lastFail?: number }>),
   /** Live health-check a bounded batch of feeds and remove dead ones. Returns `remaining` for looping. */
   pruneFeeds: (limit = 60) =>
@@ -92,7 +101,7 @@ export const api = {
   listRules: () => req("/rules").then(r => r.rules as TagRule[]),
   saveRule: (rule: Partial<TagRule>) => req("/rules", { method: "POST", body: JSON.stringify(rule) }).then(r => r.rules as TagRule[]),
   deleteRule: (id: string) => req(`/rules/${id}`, { method: "DELETE" }),
-  search: (q: string) => req(`/search?q=${encodeURIComponent(q)}`).then(r => r.results as RemoteArticle[]),
+  search: (q: string) => req(appendVisitor(`/search?q=${encodeURIComponent(q)}`)).then(r => r.results as RemoteArticle[]),
   opmlUrl: `${BASE}/opml`,
   opmlAuth: `Bearer ${publicAnonKey}`,
 
@@ -105,6 +114,19 @@ export const api = {
   aiDigest: (payload: { headlines: { title: string; source: string; sentiment?: string }[]; stats?: Record<string, any>; period?: number }, u?: string) =>
     req(`/ai/digest${u ? `?u=${encodeURIComponent(u)}` : ""}`, { method: "POST", body: JSON.stringify(payload) })
       .then(r => r.digest as { bigPicture: string; keyPoints: string[]; action: string; mood: "positive" | "negative" | "neutral"; generatedAt: number }),
+  aiDailyBriefing: (
+    payload: {
+      domestic: { id: string; title: string; preview?: string; source: string; category?: string }[];
+      global: { id: string; title: string; preview?: string; source: string; category?: string }[];
+      dayKey?: string;
+      forceRefresh?: boolean;
+    },
+    u?: string,
+  ) =>
+    req(`/ai/daily-briefing${u ? `?u=${encodeURIComponent(u)}` : ""}`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }).then(r => r.digest as DailyAiDigestResult),
   aiTranslate: (payload: { text: string; to: "en" | "fa" }, u?: string) =>
     req(`/ai/translate${u ? `?u=${encodeURIComponent(u)}` : ""}`, { method: "POST", body: JSON.stringify(payload) }).then(r => r.text as string),
   aiTranslateBatch: (payload: { texts: string[]; to: "en" | "fa" }, u?: string) =>

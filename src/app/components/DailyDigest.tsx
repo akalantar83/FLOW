@@ -1,6 +1,26 @@
-import { useMemo } from "react";
-import { Sunrise, Sparkles, ChevronLeft, Star, Clock, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Sunrise,
+  Sparkles,
+  ChevronLeft,
+  RefreshCw,
+  Globe2,
+  MapPin,
+  X,
+  Target,
+  Newspaper,
+} from "lucide-react";
 import type { Article } from "../data";
+import { api } from "../api";
+import { studioUserId } from "./mobile/studio/studio";
+import {
+  buildLocalFallbackDigest,
+  getDailyDigestDayKey,
+  isDigestCacheFresh,
+  selectDigestCandidates,
+  type DailyAiDigestResult,
+  type DailyDigestHighlight,
+} from "../dailyDigestHelpers";
 
 type Props = {
   articles: Article[];
@@ -8,138 +28,313 @@ type Props = {
   onClose: () => void;
 };
 
-function parseDate(s: string): number {
-  const t = new Date(s).getTime();
-  return isNaN(t) ? 0 : t;
+const DIGEST_STORAGE_KEY = "kian.dailyDigest.v1";
+
+const MOOD_STYLES: Record<DailyAiDigestResult["mood"], { label: string; cls: string }> = {
+  positive: {
+    label: "فضای کلی مثبت",
+    cls: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25",
+  },
+  negative: {
+    label: "فضای کلی ملتهب",
+    cls: "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25",
+  },
+  neutral: {
+    label: "فضای کلی متعادل",
+    cls: "bg-[var(--background-muted)] text-[var(--foreground-muted)] border-[var(--border-subtle)]",
+  },
+};
+
+function readCachedDigest(dayKey: string): DailyAiDigestResult | null {
+  try {
+    const raw = localStorage.getItem(DIGEST_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return isDigestCacheFresh(parsed, dayKey) ? parsed : null;
+  } catch {
+    return null;
+  }
 }
 
-const STOP = new Set("و در از به با که این آن یک را برای تا هم می است شد بود کرد گفت بر یا اما هر اگر همان همه نیز چه چون".split(" "));
-
-function tokenize(t: string): string[] {
-  return t.toLowerCase().replace(/[\u200c]/g, "").replace(/[^\u0600-\u06FFa-z0-9\s]/gi, " ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+function saveCachedDigest(digest: DailyAiDigestResult) {
+  try {
+    localStorage.setItem(DIGEST_STORAGE_KEY, JSON.stringify(digest));
+  } catch {
+    // ignore quota errors
+  }
 }
 
 export function DailyDigest({ articles, onSelect, onClose }: Props) {
-  const digest = useMemo(() => {
-    const now = Date.now();
-    const day = 24 * 60 * 60 * 1000;
-    const fresh = articles.filter(a => now - parseDate(a.date) < day * 2);
-    const pool = fresh.length > 5 ? fresh : articles.slice(0, 200);
+  const dayKey = useMemo(() => getDailyDigestDayKey(), []);
+  const [digest, setDigest] = useState<DailyAiDigestResult | null>(() => readCachedDigest(dayKey));
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorNote, setErrorNote] = useState<string>("");
 
-    // doc frequencies for TF-IDF importance
-    const df = new Map<string, number>();
-    const docs = pool.map(a => {
-      const toks = tokenize(`${a.title} ${a.preview}`);
-      const set = new Set(toks);
-      for (const t of set) df.set(t, (df.get(t) || 0) + 1);
-      return { a, toks };
-    });
-    const N = Math.max(1, docs.length);
+  const candidates = useMemo(() => selectDigestCandidates(articles, Date.now(), 16), [articles]);
 
-    // score articles
-    const scored = docs.map(({ a, toks }) => {
-      const tf = new Map<string, number>();
-      for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
-      let s = 0;
-      for (const [t, f] of tf) s += f * Math.log(N / (df.get(t) || 1));
-      const recency = Math.max(0, 1 - (now - parseDate(a.date)) / (day * 3));
-      const star = a.starred ? 1.5 : 1;
-      return { a, score: s * (0.5 + recency) * star };
-    }).sort((x, y) => y.score - x.score);
-
-    const topPicks = scored.slice(0, 6).map(x => x.a);
-
-    // group by source for breadth
-    const bySource = new Map<string, Article[]>();
-    for (const { a } of scored) {
-      if (!bySource.has(a.source)) bySource.set(a.source, []);
-      const arr = bySource.get(a.source)!;
-      if (arr.length < 2) arr.push(a);
-    }
-    const fromAround = [...bySource.entries()].slice(0, 6);
-
-    // trending keywords
-    const wordScore = new Map<string, number>();
-    for (const { toks } of docs) {
-      const seen = new Set<string>();
-      for (const t of toks) {
-        if (seen.has(t)) continue;
-        seen.add(t);
-        wordScore.set(t, (wordScore.get(t) || 0) + Math.log(N / (df.get(t) || 1)));
+  const loadDigest = useCallback(
+    async (forceRefresh = false) => {
+      if (articles.length === 0) return;
+      if (!forceRefresh) {
+        const cached = readCachedDigest(dayKey);
+        if (cached && cached.domesticHighlights.length + cached.globalHighlights.length > 0) {
+          setDigest(cached);
+          return;
+        }
       }
-    }
-    const trending = [...wordScore.entries()].filter(([w]) => (df.get(w) || 0) >= 3).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      setLoading(true);
+      setErrorNote("");
+      try {
+        const res = await api.aiDailyBriefing(
+          {
+            dayKey,
+            forceRefresh,
+            domestic: candidates.domestic.map((a) => ({
+              id: a.id,
+              title: a.title,
+              preview: a.preview,
+              source: a.source,
+              category: a.category,
+            })),
+            global: candidates.global.map((a) => ({
+              id: a.id,
+              title: a.title,
+              preview: a.preview,
+              source: a.source,
+              category: a.category,
+            })),
+          },
+          studioUserId(),
+        );
+        const normalized: DailyAiDigestResult = {
+          ...res,
+          dayKey: res.dayKey || dayKey,
+          generatedAt: res.generatedAt || Date.now(),
+          aiGenerated: res.aiGenerated ?? false,
+        };
+        setDigest(normalized);
+        if (normalized.aiGenerated) saveCachedDigest(normalized);
+      } catch (e) {
+        console.log("Daily AI briefing fallback used:", String(e));
+        const fallback = buildLocalFallbackDigest(articles);
+        setDigest(fallback);
+        setErrorNote("خلاصه با الگوریتم محلی ساخته شد (اتصال لحظه‌ای به سرویس تحلیل برقرار نشد).");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [articles, candidates, dayKey],
+  );
 
-    return { topPicks, fromAround, trending, totalFresh: fresh.length };
-  }, [articles]);
+  useEffect(() => {
+    loadDigest(false);
+  }, [dayKey, articles.length > 0]);
 
-  const today = new Date().toLocaleDateString("fa-IR", { weekday: "long", month: "long", day: "numeric" });
+  const todayFa = new Date().toLocaleDateString("fa-IR", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+
+  const activeDigest = digest ?? (articles.length > 0 ? buildLocalFallbackDigest(articles) : null);
+
+  const renderHighlightCard = (item: DailyDigestHighlight, index: number) => (
+    <button
+      key={`${item.region}-${item.articleId}-${index}`}
+      type="button"
+      onClick={() => onSelect(item.articleId)}
+      className="group w-full text-right p-4 rounded-[var(--radius-lg)] bg-[var(--card)] border border-[var(--border-subtle)] hover:border-[var(--brand-400)] transition-colors cursor-pointer flex items-start gap-3"
+    >
+      <span
+        className={`w-6 h-6 shrink-0 rounded-[var(--radius-sm)] text-[11px] font-semibold grid place-items-center tabular-nums mt-0.5 ${
+          item.importance === "high"
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--background-muted)] text-[var(--foreground-muted)]"
+        }`}
+      >
+        {(index + 1).toLocaleString("fa-IR")}
+      </span>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 text-[11.5px] text-[var(--foreground-subtle)] mb-1">
+          <span className="font-medium text-[var(--foreground-muted)] truncate">{item.source}</span>
+          {item.category && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="truncate">{item.category.replace(/^بین‌الملل\s*—\s*/, "")}</span>
+            </>
+          )}
+        </div>
+        <div className="text-[14px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-600)] dark:group-hover:text-[var(--brand-400)] leading-snug line-clamp-2 transition-colors">
+          {item.title}
+        </div>
+        {item.summary && (
+          <p className="text-xs text-[var(--foreground-muted)] leading-relaxed mt-1.5 line-clamp-2">
+            {item.summary}
+          </p>
+        )}
+      </div>
+      <ChevronLeft className="w-4 h-4 text-[var(--foreground-subtle)] group-hover:-translate-x-0.5 transition-transform shrink-0 self-center" />
+    </button>
+  );
 
   return (
-    <div className="flex-1 overflow-y-auto bg-gradient-to-b from-amber-50 via-white to-emerald-50 dark:from-slate-950 dark:via-slate-950 dark:to-emerald-950/40">
-      <div className="max-w-4xl mx-auto p-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center text-white shadow-lg">
-            <Sunrise className="w-6 h-6" />
+    <div
+      data-testid="daily-digest-view"
+      className="flex-1 overflow-y-auto bg-[var(--background)] text-[var(--foreground)]"
+    >
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-6 space-y-6">
+        {/* Editorial Header */}
+        <header className="flex flex-wrap items-center gap-3 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="size-11 rounded-[var(--radius-lg)] bg-[var(--primary)] text-[var(--primary-foreground)] grid place-items-center shrink-0">
+            <Sunrise className="w-5 h-5" />
           </div>
-          <div className="flex-1">
-            <h2 className="text-lg">گزارش روزانه</h2>
-            <div className="text-xs text-slate-500">{today} · {digest.totalFresh.toLocaleString("fa-IR")} مقالهٔ تازه</div>
-          </div>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {digest.trending.length > 0 && (
-          <div className="bg-white/70 dark:bg-slate-900/70 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-800 mb-5">
-            <div className="flex items-center gap-2 mb-2 text-sm"><Sparkles className="w-4 h-4 text-amber-500" /> داغ‌ترین کلمات</div>
-            <div className="flex flex-wrap gap-1.5">
-              {digest.trending.map(([w, s], i) => (
-                <span key={w} className="px-2.5 py-1 rounded-full bg-gradient-to-l from-amber-100 to-rose-100 dark:from-amber-900/40 dark:to-rose-900/40 text-amber-900 dark:text-amber-100 text-[11px]">
-                  {w}
-                  <span className="opacity-50 mr-1">{Math.round(s).toLocaleString("fa-IR")}</span>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-lg font-display font-bold text-[var(--foreground)]">
+                گزارش روزانه هوشمند
+              </h2>
+              {activeDigest?.aiGenerated && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-medium bg-[var(--accent)] text-[var(--accent-foreground)]">
+                  <Sparkles className="w-3 h-3" /> تحلیل یکپارچه داخلی و جهان
                 </span>
-              ))}
+              )}
             </div>
+            <div className="text-xs text-[var(--foreground-subtle)] mt-0.5 tabular-nums">
+              {todayFa} · بررسی {candidates.domestic.length.toLocaleString("fa-IR")} خبر داخلی و{" "}
+              {candidates.global.length.toLocaleString("fa-IR")} خبر بین‌الملل از{" "}
+              {candidates.sourcesCount.toLocaleString("fa-IR")} منبع
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => loadDigest(true)}
+              disabled={loading || articles.length === 0}
+              data-testid="digest-regenerate-btn"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-md)] text-xs font-medium bg-[var(--card)] border border-[var(--border-subtle)] hover:bg-[var(--background-muted)] text-[var(--foreground)] disabled:opacity-50 transition-colors cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[var(--brand-500)]" : ""}`} />
+              <span>{loading ? "در حال تحلیل…" : "بروزرسانی تحلیل روز"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="بستن گزارش روزانه"
+              className="p-2 rounded-[var(--radius-md)] hover:bg-[var(--background-muted)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </header>
+
+        {errorNote && (
+          <div className="px-3.5 py-2 rounded-[var(--radius-md)] bg-[var(--background-subtle)] border border-[var(--border-subtle)] text-xs text-[var(--foreground-muted)]">
+            {errorNote}
           </div>
         )}
 
-        <h3 className="text-sm mb-3 text-slate-700 dark:text-slate-300 px-1">برترین‌های امروز</h3>
-        <div className="space-y-2 mb-6">
-          {digest.topPicks.map((a, i) => (
-            <button key={a.id} onClick={() => onSelect(a.id)}
-              className="w-full text-right bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-md transition flex gap-3">
-              <div className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-violet-500 flex items-center justify-center text-white text-xs">{(i + 1).toLocaleString("fa-IR")}</div>
-              <div className="flex-1 min-w-0">
-                <div className="text-xs text-slate-500 mb-1 flex items-center gap-2">
-                  <span>{a.source}</span><span>·</span><Clock className="w-3 h-3" /><span>{a.readTime}</span>
-                  {a.starred && <Star className="w-3 h-3 text-amber-500 fill-amber-500" />}
-                </div>
-                <div className="line-clamp-2">{a.title}</div>
-                {a.preview && <div className="text-xs text-slate-500 line-clamp-2 mt-1">{a.preview}</div>}
-              </div>
-              <ChevronLeft className="w-4 h-4 text-slate-400 self-center" />
-            </button>
-          ))}
-        </div>
+        {loading && !digest && (
+          <div className="p-6 rounded-[var(--radius-lg)] bg-[var(--card)] border border-[var(--border-subtle)] space-y-3 animate-pulse">
+            <div className="h-4 w-48 rounded bg-[var(--background-muted)]" />
+            <div className="h-3.5 w-full rounded bg-[var(--background-muted)]" />
+            <div className="h-3.5 w-5/6 rounded bg-[var(--background-muted)]" />
+          </div>
+        )}
 
-        <h3 className="text-sm mb-3 text-slate-700 dark:text-slate-300 px-1">از منابع مختلف</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          {digest.fromAround.map(([source, arr]) => (
-            <div key={source} className="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200 dark:border-slate-800">
-              <div className="text-xs text-slate-500 mb-2">{source}</div>
-              <div className="space-y-1.5">
-                {arr.map(a => (
-                  <button key={a.id} onClick={() => onSelect(a.id)}
-                    className="w-full text-right text-sm hover:text-emerald-600 dark:hover:text-emerald-400 line-clamp-2">
-                    {a.title}
-                  </button>
-                ))}
+        {activeDigest && (
+          <>
+            {/* Executive Overview Card */}
+            <section className="p-5 rounded-[var(--radius-lg)] bg-[var(--background-subtle)] border border-[var(--border-subtle)] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--foreground)]">
+                  <Newspaper className="w-4 h-4 text-[var(--brand-500)]" />
+                  <span>تصویر کلان امروز</span>
+                </div>
+                <span
+                  className={`text-[11px] px-2.5 py-0.5 rounded-[var(--radius-sm)] border font-medium ${MOOD_STYLES[activeDigest.mood].cls}`}
+                >
+                  {MOOD_STYLES[activeDigest.mood].label}
+                </span>
               </div>
-            </div>
-          ))}
-        </div>
+
+              <p className="text-[14.5px] leading-[1.85] text-[var(--foreground)]">
+                {activeDigest.executiveOverview}
+              </p>
+
+              {activeDigest.keyThemes.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[11px] text-[var(--foreground-subtle)] ml-1">محورهای اصلی:</span>
+                  {activeDigest.keyThemes.map((themeLabel) => (
+                    <span
+                      key={themeLabel}
+                      className="px-2.5 py-1 rounded-[var(--radius-sm)] bg-[var(--card)] border border-[var(--border-subtle)] text-xs text-[var(--foreground-muted)]"
+                    >
+                      {themeLabel}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {activeDigest.actionableTakeaway && (
+                <div className="flex items-start gap-2 pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--foreground-muted)] leading-relaxed">
+                  <Target className="w-4 h-4 text-[var(--brand-500)] shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-[var(--foreground)] font-semibold">نکتهٔ سردبیری: </strong>
+                    {activeDigest.actionableTakeaway}
+                  </span>
+                </div>
+              )}
+            </section>
+
+            {/* Dual Column Highlights: Domestic vs Global */}
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {/* Domestic Iran Section */}
+              <div className="space-y-3" data-testid="digest-domestic-section">
+                <div className="flex items-center justify-between px-1">
+                  <h3 className="text-sm font-display font-bold text-[var(--foreground)] flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-[var(--brand-500)]" />
+                    <span>مهم‌ترین‌های ایران</span>
+                  </h3>
+                  <span className="text-[11px] text-[var(--foreground-subtle)] tabular-nums">
+                    {activeDigest.domesticHighlights.length.toLocaleString("fa-IR")} تیتر منتخب
+                  </span>
+                </div>
+                {activeDigest.domesticHighlights.length > 0 ? (
+                  <div className="space-y-2.5">
+                    {activeDigest.domesticHighlights.map((item, idx) => renderHighlightCard(item, idx))}
+                  </div>
+                ) : (
+                  <div className="p-6 rounded-[var(--radius-lg)] bg-[var(--background-subtle)] border border-[var(--border-subtle)] text-xs text-[var(--foreground-subtle)] text-center">
+                    هنوز خبر داخلی در جریان فعلی نیست.
+                  </div>
+                )}
+              </div>
+
+              {/* International Section */}
+              <div className="space-y-3" data-testid="digest-global-section">
+                <div className="flex items-center justify-between px-1">
+                  <h3 className="text-sm font-display font-bold text-[var(--foreground)] flex items-center gap-2">
+                    <Globe2 className="w-4 h-4 text-[var(--brand-500)]" />
+                    <span>مهم‌ترین‌های جهان</span>
+                  </h3>
+                  <span className="text-[11px] text-[var(--foreground-subtle)] tabular-nums">
+                    {activeDigest.globalHighlights.length.toLocaleString("fa-IR")} تیتر منتخب (فارسی)
+                  </span>
+                </div>
+                {activeDigest.globalHighlights.length > 0 ? (
+                  <div className="space-y-2.5">
+                    {activeDigest.globalHighlights.map((item, idx) => renderHighlightCard(item, idx))}
+                  </div>
+                ) : (
+                  <div className="p-6 rounded-[var(--radius-lg)] bg-[var(--background-subtle)] border border-[var(--border-subtle)] text-xs text-[var(--foreground-subtle)] text-center">
+                    هنوز خبر بین‌المللی در جریان فعلی نیست.
+                  </div>
+                )}
+              </div>
+            </section>
+          </>
+        )}
       </div>
     </div>
   );

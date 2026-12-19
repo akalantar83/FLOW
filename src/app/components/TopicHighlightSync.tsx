@@ -3,8 +3,6 @@ import type { TopicScore } from "../topics";
 
 type Props = { scores: Map<string, TopicScore>; active: boolean };
 
-const ORIG_ATTR = "data-th-orig";
-
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, c =>
     c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === '"' ? "&quot;" : "&#39;"
@@ -54,26 +52,54 @@ function buildHighlighted(original: string, terms: string[]): string {
   return out;
 }
 
+const ORIG_ATTR = "data-th-orig";
+const APPLIED_ATTR = "data-th-applied";
+
 export function TopicHighlightSync({ scores, active }: Props) {
   useEffect(() => {
     const rows = document.querySelectorAll<HTMLElement>("[data-aid]");
     rows.forEach(row => {
       const candidates = row.querySelectorAll<HTMLElement>("h3, .truncate, p.line-clamp-2, p.line-clamp-3");
       candidates.forEach(el => {
-        const orig = el.getAttribute(ORIG_ATTR) ?? el.textContent ?? "";
-        if (!el.hasAttribute(ORIG_ATTR)) el.setAttribute(ORIG_ATTR, orig);
+        const hasMarks = Boolean(el.querySelector("mark.th-mark"));
+        const wasApplied = el.getAttribute(APPLIED_ATTR) === "1";
 
         if (!active) {
-          if (el.innerHTML !== escapeHtml(orig)) el.textContent = orig;
+          if (wasApplied && hasMarks) {
+            const orig = el.getAttribute(ORIG_ATTR) ?? el.textContent ?? "";
+            el.textContent = orig;
+          }
+          if (el.hasAttribute(ORIG_ATTR)) el.removeAttribute(ORIG_ATTR);
+          if (el.hasAttribute(APPLIED_ATTR)) el.removeAttribute(APPLIED_ATTR);
           return;
         }
+
+        const currentText = el.textContent ?? "";
+        const prevOrig = el.getAttribute(ORIG_ATTR);
+        const orig = !wasApplied || !hasMarks ? currentText : (prevOrig ?? currentText);
+
         const id = row.getAttribute("data-aid")!;
         const s = scores.get(id);
         if (!s || s.level === "none" || !s.matchedTerms.length) {
-          if (el.innerHTML !== escapeHtml(orig)) el.textContent = orig;
+          if (wasApplied && hasMarks) {
+            el.textContent = orig;
+          }
+          if (el.hasAttribute(ORIG_ATTR)) el.removeAttribute(ORIG_ATTR);
+          if (el.hasAttribute(APPLIED_ATTR)) el.removeAttribute(APPLIED_ATTR);
           return;
         }
+
         const html = buildHighlighted(orig, s.matchedTerms);
+        const hasHighlightOutput = html.includes("th-mark");
+        if (!hasHighlightOutput) {
+          if (wasApplied && hasMarks) el.textContent = orig;
+          if (el.hasAttribute(ORIG_ATTR)) el.removeAttribute(ORIG_ATTR);
+          if (el.hasAttribute(APPLIED_ATTR)) el.removeAttribute(APPLIED_ATTR);
+          return;
+        }
+
+        el.setAttribute(ORIG_ATTR, orig);
+        el.setAttribute(APPLIED_ATTR, "1");
         if (el.innerHTML !== html) el.innerHTML = html;
       });
     });
